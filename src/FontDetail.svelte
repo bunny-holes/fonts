@@ -1,7 +1,18 @@
 <script lang="ts">
+  import Ban from "@lucide/svelte/icons/ban";
+  import CircleQuestionMark from "@lucide/svelte/icons/circle-question-mark";
+  import LockKeyhole from "@lucide/svelte/icons/lock-keyhole";
+  import TriangleExclamationPoint from "@lucide/svelte/icons/triangle-exclamation-point";
   import type { FontFamily } from "./fonts/types";
 
   const { font }: { font: FontFamily } = $props();
+
+  const usageIcons = {
+    conditional: TriangleExclamationPoint,
+    prohibited: Ban,
+    required: LockKeyhole,
+    unverified: CircleQuestionMark,
+  };
 </script>
 
 <section class="hero" aria-labelledby="font-name">
@@ -15,10 +26,13 @@
     {#if font.usageTerms}
       <dl class="usage-summary" aria-label="글꼴 이용조건 요약">
         {#each font.usageTerms.summary as { label, value, status } (label)}
+          {@const StatusIcon = usageIcons[status]}
           <div>
-            <dt>{label}</dt>
+            <dt>
+              <StatusIcon class="usage-symbol" size={22} strokeWidth={1.8} aria-hidden="true" />
+              <span>{label}</span>
+            </dt>
             <dd>
-              <span class="usage-symbol" data-status={status} aria-hidden="true"></span>
               <span>{value}</span>
             </dd>
           </div>
