@@ -39,10 +39,7 @@
     <a class="wordmark" href="https://github.com/bunny-holes" lang="en">Bunny Holes</a>
     <div class="credit">
       {#if font}
-        <a href={font.source}>{font.publisher} 공식 자료</a>
-        {#if font.usageTerms}
-          <a href={font.usageTerms}>글꼴 이용조건</a>
-        {/if}
+        <a href={font.source}>{font.publisher} 공식 배포</a>
       {:else}
         <a href="https://github.com/bunny-holes/fonts">GitHub</a>
       {/if}

@@ -3,6 +3,11 @@ interface Coverage {
   detail: string;
 }
 
+interface UsageTerms {
+  rules: readonly string[];
+  reference: { name: string; href: string };
+}
+
 export interface FontFamily {
   id: string;
   name: string;
@@ -16,7 +21,7 @@ export interface FontFamily {
   description: string;
   archive: string;
   source: string;
-  usageTerms?: string;
+  usageTerms?: UsageTerms;
   specimen: string;
   thumbnail: string;
   weights: readonly { label: string; value: number }[];

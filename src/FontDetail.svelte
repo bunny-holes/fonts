@@ -13,6 +13,19 @@
     <p class="english-name" lang="en">{font.family}</p>
     <p class="lead">{font.description}</p>
     <a class="download-link" href={font.archive}>공식 TTF 다운로드</a>
+    {#if font.usageTerms}
+      <details class="usage-terms">
+        <summary>글꼴 이용조건 요약</summary>
+        <ul>
+          {#each font.usageTerms.rules as rule (rule)}
+            <li>{rule}</li>
+          {/each}
+        </ul>
+        <a class="inline-link" href={font.usageTerms.reference.href}
+          >{font.usageTerms.reference.name}</a
+        >
+      </details>
+    {/if}
   </div>
 
   <figure class="specimen" id="preview">

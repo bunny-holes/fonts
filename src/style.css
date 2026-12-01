@@ -399,6 +399,26 @@ h1 {
   outline-color: var(--accent);
 }
 
+.usage-terms {
+  margin-block-start: 0.4rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.usage-terms summary {
+  inline-size: fit-content;
+  padding-block: 0.7rem;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.usage-terms ul {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0 0 0.5rem;
+  padding-inline-start: 1.2rem;
+}
+
 .inline-link {
   color: var(--accent);
 }
