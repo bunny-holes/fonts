@@ -100,7 +100,7 @@
   <section class="hero" aria-labelledby="font-name">
     <div class="intro">
       <p class="origin">아모레퍼시픽 · 원본 4.00</p>
-      <h1 id="font-name">아리따 돋움<span> KR</span></h1>
+      <h1 id="font-name">아리따 돋움&nbsp;<span lang="en">KR</span></h1>
       <p class="lead">현대 한글 11,172자와 다섯 굵기를 담은 본문용 글꼴입니다.</p>
       <div class="actions">
         <a class="primary-link" href={original}>공식 TTF 다운로드</a>

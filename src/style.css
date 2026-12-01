@@ -102,7 +102,6 @@ h1 {
 
 h1 span {
   display: inline-block;
-  margin-inline-start: 0.14em;
   color: var(--green);
   font-size: 0.65em;
   letter-spacing: -0.04em;
