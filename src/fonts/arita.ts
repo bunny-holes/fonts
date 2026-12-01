@@ -39,21 +39,22 @@ const fileRestrictions = [
 
 const commercialUse = {
   topic: "commercial",
-  label: "상업 이용",
-  value: "조건부 무료",
+  text: "상업용 조건부 무료",
   status: "conditional",
 } as const;
 const verifiedUsageSummary: UsageTerms["summary"] = [
   commercialUse,
-  { topic: "modification", label: "글꼴 수정·변환", value: "불가", status: "prohibited" },
-  { topic: "sale", label: "글꼴 파일 판매", value: "불가", status: "prohibited" },
-  { topic: "copyright", label: "저작권 표기", value: "재배포 시 유지", status: "required" },
+  { topic: "modification", text: "수정·변환 금지", status: "prohibited" },
+  { topic: "sale", text: "글꼴 파일 판매 금지", status: "prohibited" },
+  { topic: "copyright", text: "재배포 시 저작권 표기 필수", status: "required" },
 ];
 const heitiUsageSummary: UsageTerms["summary"] = [
   commercialUse,
-  { topic: "modification", label: "글꼴 수정·변환", value: "미확인", status: "unverified" },
-  { topic: "sale", label: "글꼴 파일 판매", value: "미확인", status: "unverified" },
-  { topic: "copyright", label: "저작권 표기", value: "미확인", status: "unverified" },
+  {
+    topic: "unverified",
+    text: "수정·변환, 파일 판매, 저작권 표기 미확인",
+    status: "unverified",
+  },
 ];
 const koreanUsage = {
   summary: verifiedUsageSummary,

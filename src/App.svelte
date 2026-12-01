@@ -11,10 +11,9 @@
   if (font?.usageTerms) {
     const description = document.querySelector<HTMLMetaElement>('meta[name="description"]');
     if (description) {
-      description.content = [
-        font.name,
-        ...font.usageTerms.summary.map(({ label, value }) => label + " " + value),
-      ].join(" · ");
+      description.content = [font.name, ...font.usageTerms.summary.map(({ text }) => text)].join(
+        " · ",
+      );
     }
   }
 </script>

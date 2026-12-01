@@ -5,10 +5,10 @@ interface Coverage {
 }
 
 type UsageStatus = "conditional" | "prohibited" | "required" | "unverified";
-export type UsageTopic = "commercial" | "modification" | "sale" | "copyright";
+export type UsageTopic = "commercial" | "modification" | "sale" | "copyright" | "unverified";
 
 export interface UsageTerms {
-  summary: readonly { topic: UsageTopic; label: string; value: string; status: UsageStatus }[];
+  summary: readonly { topic: UsageTopic; text: string; status: UsageStatus }[];
   rules: readonly { text: string; status: "prohibited" | "required" }[];
   reference: { name: string; href: string };
 }

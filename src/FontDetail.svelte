@@ -3,6 +3,7 @@
   import Ban from "@lucide/svelte/icons/ban";
   import BriefcaseBusiness from "@lucide/svelte/icons/briefcase-business";
   import Check from "@lucide/svelte/icons/check";
+  import CircleQuestionMark from "@lucide/svelte/icons/circle-question-mark";
   import Copyright from "@lucide/svelte/icons/copyright";
   import Download from "@lucide/svelte/icons/download";
   import FilePenLine from "@lucide/svelte/icons/file-pen-line";
@@ -20,6 +21,7 @@
     modification: FilePenLine,
     sale: Tag,
     copyright: Copyright,
+    unverified: CircleQuestionMark,
   } satisfies Record<UsageTopic, typeof BriefcaseBusiness>;
 
   const ruleIcons = {
@@ -45,18 +47,15 @@
     </a>
 
     {#if font.usageTerms}
-      <dl class="usage-summary" aria-label="이용 조건 요약">
-        {#each font.usageTerms.summary as { topic, label, value, status } (topic)}
+      <ul class="usage-summary" role="list" aria-label="이용 조건 요약">
+        {#each font.usageTerms.summary as { topic, text, status } (topic)}
           {@const TopicIcon = topicIcons[topic]}
-          <div data-status={status}>
-            <dt>
-              <TopicIcon size={20} strokeWidth={1.75} aria-hidden="true" />
-              <span>{label}</span>
-            </dt>
-            <dd>{value}</dd>
-          </div>
+          <li data-topic={topic} data-status={status}>
+            <TopicIcon size={18} strokeWidth={1.75} aria-hidden="true" />
+            <span>{text}</span>
+          </li>
         {/each}
-      </dl>
+      </ul>
     {/if}
   </div>
 

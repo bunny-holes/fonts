@@ -375,37 +375,31 @@ h1 {
 }
 
 .usage-summary {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.45rem;
-  max-inline-size: 30rem;
-  margin: 1rem 0 0;
-  font-size: 0.875rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.8rem;
+  margin: 1.2rem 0 0;
+  padding: 0.75rem 0 0;
+  border-block-start: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.8125rem;
+  list-style: none;
   word-break: keep-all;
   overflow-wrap: anywhere;
 }
 
-.usage-summary > div {
-  padding: 0.55rem 0.6rem;
-  border: 1px solid var(--line);
-  border-radius: 0.4rem;
-  background: var(--paper);
-}
-
-.usage-summary dt {
+.usage-summary li {
   display: flex;
   align-items: center;
-  gap: 0.45rem;
-  color: var(--muted);
-  font-size: 0.8125rem;
-  line-height: 1.35;
+  gap: 0.4rem;
+  min-inline-size: 0;
 }
 
-.usage-summary dd {
-  margin: 0.1rem 0 0;
-  padding-inline-start: calc(20px + 0.45rem);
+.usage-summary [data-topic="commercial"] {
+  flex-basis: 100%;
+  color: var(--text);
+  font-size: 1rem;
   font-weight: 650;
-  line-height: 1.45;
 }
 
 .usage-summary svg,
@@ -414,16 +408,8 @@ h1 {
   flex: none;
 }
 
-.usage-summary dt svg {
-  color: var(--accent);
-}
-
-.usage-summary [data-status="conditional"] dd {
+.usage-summary [data-status="conditional"] svg {
   color: #dcc7a7;
-}
-
-.usage-summary [data-status="unverified"] dd {
-  color: var(--muted);
 }
 
 .download-link {
