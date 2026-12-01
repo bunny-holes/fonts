@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Download from "@lucide/svelte/icons/download";
   import { untrack } from "svelte";
   import { catalogHref, scripts, searchFonts, styles, type CatalogFilters } from "./catalog";
 
@@ -95,8 +96,11 @@
               <a
                 class="download-link"
                 href={font.archive}
-                aria-label={"다운로드 · " + font.name + " 공식 TTF"}>다운로드</a
+                aria-label={"다운로드 · " + font.name + " 공식 TTF"}
               >
+                <Download size={16} aria-hidden="true" />
+                다운로드
+              </a>
             </footer>
           </article>
         </li>

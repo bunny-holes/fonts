@@ -1,14 +1,15 @@
 interface Coverage {
   label: string;
   detail: string;
+  unsupported?: true;
 }
 
 type UsageStatus = "conditional" | "prohibited" | "required" | "unverified";
+export type UsageTopic = "commercial" | "modification" | "sale" | "copyright";
 
 export interface UsageTerms {
-  summary: readonly { label: string; value: string; status: UsageStatus }[];
-  highlightedRestriction?: string;
-  rules: readonly string[];
+  summary: readonly { topic: UsageTopic; label: string; value: string; status: UsageStatus }[];
+  rules: readonly { text: string; status: "prohibited" | "required" }[];
   reference: { name: string; href: string };
 }
 
@@ -22,7 +23,6 @@ export interface FontFamily {
   aliases?: readonly string[];
   version: string;
   build?: string;
-  description: string;
   archive: string;
   source: string;
   usageTerms?: UsageTerms;

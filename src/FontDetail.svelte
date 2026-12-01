@@ -1,88 +1,124 @@
 <script lang="ts">
+  import ArrowUpRight from "@lucide/svelte/icons/arrow-up-right";
   import Ban from "@lucide/svelte/icons/ban";
-  import CircleQuestionMark from "@lucide/svelte/icons/circle-question-mark";
+  import BriefcaseBusiness from "@lucide/svelte/icons/briefcase-business";
+  import Check from "@lucide/svelte/icons/check";
+  import Copyright from "@lucide/svelte/icons/copyright";
+  import Download from "@lucide/svelte/icons/download";
+  import FilePenLine from "@lucide/svelte/icons/file-pen-line";
+  import Languages from "@lucide/svelte/icons/languages";
   import LockKeyhole from "@lucide/svelte/icons/lock-keyhole";
-  import TriangleExclamationPoint from "@lucide/svelte/icons/triangle-exclamation-point";
-  import type { FontFamily } from "./fonts/types";
+  import Minus from "@lucide/svelte/icons/minus";
+  import Shield from "@lucide/svelte/icons/shield";
+  import Tag from "@lucide/svelte/icons/tag";
+  import type { FontFamily, UsageTopic } from "./fonts/types";
 
   const { font }: { font: FontFamily } = $props();
 
-  const usageIcons = {
-    conditional: TriangleExclamationPoint,
+  const topicIcons = {
+    commercial: BriefcaseBusiness,
+    modification: FilePenLine,
+    sale: Tag,
+    copyright: Copyright,
+  } satisfies Record<UsageTopic, typeof BriefcaseBusiness>;
+
+  const ruleIcons = {
     prohibited: Ban,
     required: LockKeyhole,
-    unverified: CircleQuestionMark,
   };
 </script>
 
 <section class="hero" aria-labelledby="font-name">
   <div class="intro">
     <p class="origin">
-      {font.publisher} · 원본 {font.version}{font.build ? " · Build " + font.build : ""}
+      {font.publisher} · 원본 {font.version}{font.build ? " · 빌드 " + font.build : ""}
     </p>
     <h1 id="font-name">{font.name}</h1>
-    <p class="english-name" lang="en">{font.family}</p>
-    <p class="lead">{font.description}</p>
+    <p class="font-info">
+      <strong lang="en">{font.family}</strong>
+      <span>{font.script} · {font.style}</span>
+    </p>
+
+    <a class="download-link" href={font.archive}>
+      <Download size={18} aria-hidden="true" />
+      공식 TTF 다운로드
+    </a>
+
     {#if font.usageTerms}
-      <dl class="usage-summary" aria-label="글꼴 이용조건 요약">
-        {#each font.usageTerms.summary as { label, value, status } (label)}
-          {@const StatusIcon = usageIcons[status]}
-          <div>
+      <dl class="usage-summary" aria-label="이용 조건 요약">
+        {#each font.usageTerms.summary as { topic, label, value, status } (topic)}
+          {@const TopicIcon = topicIcons[topic]}
+          <div data-status={status}>
             <dt>
-              <StatusIcon class="usage-symbol" size={22} strokeWidth={1.8} aria-hidden="true" />
+              <TopicIcon size={20} strokeWidth={1.75} aria-hidden="true" />
               <span>{label}</span>
             </dt>
-            <dd>
-              <span>{value}</span>
-            </dd>
+            <dd>{value}</dd>
           </div>
         {/each}
       </dl>
-      {#if font.usageTerms.highlightedRestriction}
-        <p class="usage-restriction">{font.usageTerms.highlightedRestriction}</p>
-      {/if}
     {/if}
-    <a class="download-link" href={font.archive}>공식 TTF 다운로드</a>
   </div>
 
   <figure class="specimen" id="preview">
     <img
       src={font.specimen}
-      alt={font.name + " 원본의 " + font.weights.length + "개 굵기로 같은 문구를 표시한 견본"}
+      alt={font.name + " 굵기 견본"}
       fetchpriority="high"
       width="1000"
       height="640"
     />
-    <figcaption lang="en">
-      {font.weights.map(({ label, value }) => label + " " + value).join(" · ")}
+    <figcaption>
+      <ul class="weight-list" role="list" aria-label="굵기">
+        {#each font.weights as { label, value } (value)}
+          <li><strong>{value}</strong> <span lang="en">{label}</span></li>
+        {/each}
+      </ul>
     </figcaption>
   </figure>
 </section>
 
-{#if font.usageTerms}
-  <section class="page-section usage-terms" aria-labelledby="usage-title">
-    <h2 id="usage-title">이용조건</h2>
-    <ul>
-      {#each font.usageTerms.rules as rule (rule)}
-        <li>{rule}</li>
-      {/each}
-    </ul>
-    <a class="inline-link" href={font.usageTerms.reference.href}>{font.usageTerms.reference.name}</a
-    >
-  </section>
-{/if}
-
-<section id="coverage" class="page-section" aria-labelledby="coverage-title">
-  <h2 id="coverage-title">지원 범위</h2>
-  <p class="section-intro">
-    원본 TTF {font.weights.length}개 굵기에서 각각 {font.codepoints}개 코드포인트를 확인했습니다.
-  </p>
-  <dl class="coverage">
-    {#each font.coverage as range (range.label)}
-      <div>
-        <dt>{range.label}</dt>
-        <dd>{range.detail}</dd>
+<div class="font-details">
+  {#if font.usageTerms}
+    <section class="detail-section" aria-labelledby="usage-title">
+      <div class="detail-heading">
+        <h2 id="usage-title"><Shield size={20} aria-hidden="true" />이용 제한</h2>
       </div>
-    {/each}
-  </dl>
-</section>
+      <ul class="usage-rules" role="list">
+        {#each font.usageTerms.rules as { text, status } (text)}
+          {@const RuleIcon = ruleIcons[status]}
+          <li>
+            <RuleIcon size={16} aria-hidden="true" />
+            <span>{text}</span>
+          </li>
+        {/each}
+      </ul>
+      <a class="usage-reference" href={font.usageTerms.reference.href}>
+        {font.usageTerms.reference.name}
+        <ArrowUpRight size={15} aria-hidden="true" />
+      </a>
+    </section>
+  {/if}
+
+  <section id="coverage" class="detail-section" aria-labelledby="coverage-title">
+    <div class="detail-heading">
+      <h2 id="coverage-title"><Languages size={20} aria-hidden="true" />지원 범위</h2>
+      <p>굵기당 코드포인트 {font.codepoints}개</p>
+    </div>
+    <dl class="coverage">
+      {#each font.coverage as { label, detail, unsupported } (label)}
+        <div>
+          <dt>
+            {#if unsupported}
+              <Minus size={16} aria-hidden="true" />
+            {:else}
+              <Check size={16} aria-hidden="true" />
+            {/if}
+            <span>{label}</span>
+          </dt>
+          <dd>{detail}</dd>
+        </div>
+      {/each}
+    </dl>
+  </section>
+</div>
