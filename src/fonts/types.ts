@@ -31,5 +31,4 @@ export interface FontFamily {
   weights: readonly { label: string; value: number }[];
   codepoints: string;
   coverage: readonly Coverage[];
-  coverageGuide?: string;
 }

@@ -85,7 +85,4 @@
       </div>
     {/each}
   </dl>
-  {#if font.coverageGuide}
-    <a class="inline-link" href={font.coverageGuide}>전체 지원 문자</a>
-  {/if}
 </section>

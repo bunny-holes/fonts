@@ -106,7 +106,6 @@ export const arita: readonly FontFamily[] = [
     weights: fiveWeights,
     codepoints: "12,277",
     coverage: koreanCoverage,
-    coverageGuide: "https://github.com/bunny-holes/arita-dotum-kr#지원-문자",
   },
   {
     id: "arita-buri-kr",
