@@ -11,7 +11,6 @@ export interface FontFamily {
   script: string;
   style: string;
   aliases?: readonly string[];
-  language: string;
   version: string;
   build?: string;
   description: string;
@@ -20,7 +19,6 @@ export interface FontFamily {
   usageTerms?: string;
   specimen: string;
   thumbnail: string;
-  sample: string;
   fallback: string;
   weights: readonly { label: string; value: number; file: string }[];
   codepoints: string;

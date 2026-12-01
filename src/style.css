@@ -297,8 +297,7 @@ nav,
   padding-block: clamp(2.25rem, 6vw, 5rem);
 }
 
-.origin,
-.preview-status {
+.origin {
   margin: 0;
   color: var(--muted);
   font-size: 0.875rem;
@@ -373,6 +372,7 @@ h1 {
 
 .specimen {
   margin: 0;
+  scroll-margin-block-start: 1rem;
 }
 
 .specimen a,
@@ -407,133 +407,10 @@ h2 {
   line-height: 1.2;
 }
 
-.preview-panel {
-  display: grid;
-  margin-block-start: 1.5rem;
-  overflow: clip;
-  border: 1px solid var(--line);
-  border-radius: 0.65rem;
-  background: var(--paper);
-}
-
-.preview-controls,
-.preview-surface {
-  min-inline-size: 0;
-  padding: clamp(1rem, 3.5vw, 2rem);
-}
-
-.preview-controls {
-  display: grid;
-  align-content: start;
-  gap: 1.25rem;
-}
-
-.field {
-  display: grid;
-  gap: 0.5rem;
-}
-
-.field > label,
-legend {
-  font-weight: 650;
-}
-
-.field-help,
-.file-status {
-  margin: 0;
-  color: var(--muted);
-  font-size: 0.875rem;
-}
-
-.file-status:empty {
-  margin-block-start: -0.5rem;
-}
-
 button,
 input,
-select,
-textarea {
+select {
   font: inherit;
-}
-
-input[type="file"],
-input[type="range"] {
-  min-block-size: 2.75rem;
-}
-
-input[type="file"] {
-  inline-size: 100%;
-  max-inline-size: 100%;
-  color: var(--muted);
-  font-size: 0.875rem;
-}
-
-input::file-selector-button {
-  min-block-size: 2.75rem;
-  margin-inline-end: 0.7rem;
-  padding-inline: 0.7rem;
-  border: 1px solid var(--control-border);
-  border-radius: 0.35rem;
-  background: var(--background);
-  color: var(--text);
-  font: inherit;
-}
-
-textarea {
-  box-sizing: border-box;
-  inline-size: 100%;
-  padding: 0.65rem 0.75rem;
-  resize: vertical;
-  border: 1px solid var(--control-border);
-  border-radius: 0.35rem;
-  background: var(--paper);
-  color: var(--text);
-}
-
-output {
-  margin-inline-start: 0.35rem;
-  color: var(--muted);
-  font-variant-numeric: tabular-nums;
-}
-
-.weight-picker {
-  min-inline-size: 0;
-  margin: 0;
-  padding: 0;
-  border: 0;
-}
-
-.weights {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 0.85rem;
-}
-
-.weight {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-  min-block-size: 2.75rem;
-  font-size: 0.875rem;
-}
-
-.weight input {
-  margin: 0;
-}
-
-.preview-surface {
-  min-block-size: 16rem;
-  background: var(--background);
-  color: var(--text);
-}
-
-.preview-sample {
-  margin: 1.25rem 0 0;
-  font-synthesis: none;
-  letter-spacing: -0.035em;
-  line-height: 1.45;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
 }
 
 .coverage {
@@ -622,9 +499,5 @@ footer {
   .hero {
     grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
     gap: 3.5rem;
-  }
-
-  .preview-panel {
-    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
   }
 }
