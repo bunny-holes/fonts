@@ -71,11 +71,7 @@
     <ul class="font-grid">
       {#each results as font (font.id)}
         <li>
-          <a
-            class="font-card"
-            href={catalogHref(filters, font.id)}
-            onclick={() => updateAddress(listHref)}
-          >
+          <article class="font-card">
             <img
               src={font.thumbnail}
               alt=""
@@ -84,14 +80,25 @@
               loading="lazy"
               decoding="async"
             />
-            <div class="font-card-text">
-              <h2>{font.name}</h2>
-              <p>
-                <span>{font.publisher}</span>
-                <span>{font.script} · {font.style}</span>
-              </p>
-            </div>
-          </a>
+            <h2>
+              <a
+                class="font-card-link"
+                href={catalogHref(filters, font.id)}
+                onclick={() => updateAddress(listHref)}>{font.name}</a
+              >
+            </h2>
+            <p>
+              <span>{font.publisher}</span>
+              <span>{font.script} · {font.style}</span>
+            </p>
+            <footer>
+              <a
+                class="download-link"
+                href={font.archive}
+                aria-label={"다운로드 · " + font.name + " 공식 TTF"}>다운로드</a
+              >
+            </footer>
+          </article>
         </li>
       {/each}
     </ul>

@@ -21,7 +21,6 @@
         <a href={catalogHref(filters)}>글꼴 목록</a>
         <a href="#preview">굵기 견본</a>
         <a href="#coverage">지원 범위</a>
-        <a href="#use">적용 방법</a>
       </nav>
     {/if}
   </div>

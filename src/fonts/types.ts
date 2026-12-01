@@ -19,14 +19,8 @@ export interface FontFamily {
   usageTerms?: string;
   specimen: string;
   thumbnail: string;
-  fallback: string;
-  weights: readonly { label: string; value: number; file: string }[];
+  weights: readonly { label: string; value: number }[];
   codepoints: string;
   coverage: readonly Coverage[];
-  repository?: string;
-  guides?: {
-    coverage?: string;
-    frameworks?: string;
-    release?: { label: string; href: string };
-  };
+  coverageGuide?: string;
 }

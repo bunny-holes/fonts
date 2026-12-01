@@ -16,19 +16,13 @@ const usageTerms =
 const downloads = "https://www.apgroup.com/int/ko/resource/attach/dam/about-us/visual-identity/";
 
 const credits = { publisher: "아모레퍼시픽", source: officialSource, usageTerms };
-const dotumRepository = "https://github.com/bunny-holes/arita-dotum-kr";
-
 const fiveWeights = [
-  ["Thin", 250],
-  ["Light", 300],
-  ["Medium", 500],
-  ["SemiBold", 600],
-  ["Bold", 700],
+  { label: "Thin", value: 250 },
+  { label: "Light", value: 300 },
+  { label: "Medium", value: 500 },
+  { label: "SemiBold", value: 600 },
+  { label: "Bold", value: 700 },
 ] as const;
-
-function weightFiles(prefix: string, weights: readonly (readonly [string, number])[]) {
-  return weights.map(([label, value]) => ({ label, value, file: prefix + "-" + label + ".ttf" }));
-}
 
 const ascii = {
   label: "기본 영문·숫자·기호",
@@ -57,16 +51,10 @@ export const arita: readonly FontFamily[] = [
     archive: downloads + "Arita_Dotum_KR.zip",
     specimen: dotumSpecimen,
     thumbnail: dotumThumbnail,
-    fallback: "system-ui, sans-serif",
-    weights: weightFiles("AritaDotumKR", fiveWeights),
+    weights: fiveWeights,
     codepoints: "12,277",
     coverage: koreanCoverage,
-    repository: dotumRepository,
-    guides: {
-      coverage: dotumRepository + "#지원-문자",
-      frameworks: dotumRepository + "#프레임워크별-적용",
-      release: { label: "4.0.0 릴리스 노트", href: dotumRepository + "/releases/tag/v4.0.0" },
-    },
+    coverageGuide: "https://github.com/bunny-holes/arita-dotum-kr#지원-문자",
   },
   {
     id: "arita-buri-kr",
@@ -82,8 +70,7 @@ export const arita: readonly FontFamily[] = [
     archive: downloads + "Arita_Buri_KR.zip",
     specimen: buriSpecimen,
     thumbnail: buriThumbnail,
-    fallback: "serif",
-    weights: weightFiles("AritaBuriKR", [["HairLine", 250], ...fiveWeights.slice(1)]),
+    weights: [{ label: "HairLine", value: 250 }, ...fiveWeights.slice(1)],
     codepoints: "12,312",
     coverage: koreanCoverage,
   },
@@ -101,8 +88,7 @@ export const arita: readonly FontFamily[] = [
     archive: downloads + "Arita_Sans_LTN.zip",
     specimen: sansSpecimen,
     thumbnail: sansThumbnail,
-    fallback: "system-ui, sans-serif",
-    weights: weightFiles("AritaSansLTN", fiveWeights),
+    weights: fiveWeights,
     codepoints: "244",
     coverage: [
       ascii,
@@ -124,12 +110,11 @@ export const arita: readonly FontFamily[] = [
     archive: downloads + "Arita_Sans_SC.zip",
     specimen: heitiSpecimen,
     thumbnail: heitiThumbnail,
-    fallback: "system-ui, sans-serif",
-    weights: weightFiles("AritaSansSC", [
-      ["Light", 300],
-      ["Medium", 500],
-      ["Bold", 700],
-    ]),
+    weights: [
+      { label: "Light", value: 300 },
+      { label: "Medium", value: 500 },
+      { label: "Bold", value: 700 },
+    ],
     codepoints: "10,415",
     coverage: [
       { label: "CJK 통합 한자", detail: "U+4E00–U+9FFF 중 8,931자" },

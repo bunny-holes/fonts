@@ -1,6 +1,6 @@
 # Bunny Holes Fonts
 
-Svelte 5와 Vite+로 만든 Bunny Holes의 글꼴 카탈로그다. 한글·영문 이름과 제작사로 검색하고 주 문자와 스타일로 좁힐 수 있다. 아모레퍼시픽이 공개한 아리따 돋움 KR, 부리 KR, 산스 LTN, 흑체 SC의 원본 견본과 지원 문자, 다운로드 링크, 적용 예제를 제공한다.
+Svelte 5와 Vite+로 만든 Bunny Holes의 글꼴 카탈로그다. 한글·영문 이름과 제작사로 검색하고 주 문자와 스타일로 좁힐 수 있다. 아모레퍼시픽이 공개한 아리따 돋움 KR, 부리 KR, 산스 LTN, 흑체 SC의 원본 견본과 지원 문자를 확인하고, 목록이나 상세 페이지에서 공식 TTF ZIP을 바로 내려받을 수 있다.
 
 - [아리따 돋움 KR 저장소](https://github.com/bunny-holes/arita-dotum-kr)
 - [아모레퍼시픽 공식 다운로드](https://www.apgroup.com/int/ko/about-us/visual-identity/arita-typeface/arita-typeface.html)

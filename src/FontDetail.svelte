@@ -2,33 +2,6 @@
   import type { FontFamily } from "./fonts/types";
 
   const { font }: { font: FontFamily } = $props();
-  const cssExample = $derived(
-    [
-      ...font.weights.map(({ file, value }) =>
-        [
-          "@font-face {",
-          '  font-family: "' + font.family + '";',
-          '  src: url("./' + file + '") format("truetype");',
-          "  font-style: normal;",
-          "  font-weight: " + value + ";",
-          "  font-display: swap;",
-          "}",
-        ].join("\n"),
-      ),
-      ["body {", '  font-family: "' + font.family + '", ' + font.fallback + ";", "}"].join("\n"),
-    ].join("\n\n"),
-  );
-
-  let copyMessage = $state("");
-
-  async function copyCss() {
-    try {
-      await navigator.clipboard.writeText(cssExample);
-      copyMessage = "CSS를 복사했습니다.";
-    } catch {
-      copyMessage = "아래 코드를 선택해 복사하세요.";
-    }
-  }
 </script>
 
 <section class="hero" aria-labelledby="font-name">
@@ -39,26 +12,17 @@
     <h1 id="font-name">{font.name}</h1>
     <p class="english-name" lang="en">{font.family}</p>
     <p class="lead">{font.description}</p>
-    <div class="actions">
-      <a class="primary-link" href={font.archive}>공식 TTF 다운로드</a>
-      {#if font.repository}
-        <a class="secondary-link" href={font.repository}>GitHub 저장소</a>
-      {:else}
-        <a class="secondary-link" href={font.source}>공식 글꼴 소개</a>
-      {/if}
-    </div>
+    <a class="download-link" href={font.archive}>공식 TTF 다운로드</a>
   </div>
 
   <figure class="specimen" id="preview">
-    <a href={font.specimen} aria-label={font.name + " 굵기 견본 크게 보기"}>
-      <img
-        src={font.specimen}
-        alt={font.name + " 원본의 " + font.weights.length + "개 굵기로 같은 문구를 표시한 견본"}
-        fetchpriority="high"
-        width="1000"
-        height="640"
-      />
-    </a>
+    <img
+      src={font.specimen}
+      alt={font.name + " 원본의 " + font.weights.length + "개 굵기로 같은 문구를 표시한 견본"}
+      fetchpriority="high"
+      width="1000"
+      height="640"
+    />
     <figcaption lang="en">
       {font.weights.map(({ label, value }) => label + " " + value).join(" · ")}
     </figcaption>
@@ -78,30 +42,7 @@
       </div>
     {/each}
   </dl>
-  {#if font.guides?.coverage}
-    <a class="inline-link" href={font.guides.coverage}>전체 문자 범위와 서브셋별 차이</a>
-  {/if}
-</section>
-
-<section id="use" class="page-section" aria-labelledby="use-title">
-  <h2 id="use-title">적용 방법</h2>
-  <p class="section-intro">공식 ZIP을 풀고 CSS 파일과 같은 폴더에 원본 TTF를 둡니다.</p>
-  <details class="css-example">
-    <summary>원본 TTF용 CSS 예제 · {font.weights.length}개 굵기</summary>
-    <div class="copy-row">
-      <button type="button" onclick={copyCss}>CSS 복사</button>
-      <span role="status">{copyMessage}</span>
-    </div>
-    <pre><code>{cssExample}</code></pre>
-  </details>
-  {#if font.guides}
-    <div class="actions">
-      {#if font.guides.frameworks}
-        <a class="primary-link" href={font.guides.frameworks}>프레임워크별 설치 가이드</a>
-      {/if}
-      {#if font.guides.release}
-        <a class="secondary-link" href={font.guides.release.href}>{font.guides.release.label}</a>
-      {/if}
-    </div>
+  {#if font.coverageGuide}
+    <a class="inline-link" href={font.coverageGuide}>전체 지원 문자</a>
   {/if}
 </section>
