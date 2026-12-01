@@ -1,16 +1,15 @@
 :root {
-  color-scheme: light;
-  --background: #eff3ec;
-  --paper: #fff;
-  --text: #17251d;
-  --muted: #4e5f53;
-  --line: #cad4ca;
-  --green: #214734;
-  --deep-green: #1b3528;
-  --lime: #d8efad;
+  color-scheme: dark;
+  --background: #111110;
+  --paper: #1d1d1c;
+  --text: #eeeae5;
+  --muted: #b6b4ad;
+  --line: #383836;
+  --control-border: #6d6a65;
+  --accent: #d9d6d0;
   background: var(--background);
   color: var(--text);
-  accent-color: var(--green);
+  accent-color: var(--accent);
   font:
     100% / 1.6 system-ui,
     sans-serif;
@@ -18,6 +17,12 @@
 
 body {
   margin: 0;
+}
+
+#app {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-block-size: 100dvh;
 }
 
 a {
@@ -65,7 +70,7 @@ nav a,
 }
 
 .wordmark strong {
-  color: var(--green);
+  color: var(--muted);
 }
 
 nav,
@@ -77,48 +82,138 @@ nav,
   font-size: 0.875rem;
 }
 
-.family-nav {
-  display: block;
-  padding-block: 1.25rem;
-  border-block-end: 1px solid var(--line);
+.directory {
+  padding-block: clamp(2.25rem, 6vw, 4.25rem);
 }
 
-.family-links {
+.directory h1 {
+  margin: 0 0 clamp(1.5rem, 4vw, 2.5rem);
+  font-size: clamp(2.4rem, 5vw, 3.65rem);
+}
+
+.filters {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.5rem;
+  gap: 0.8rem;
+}
+
+.search-field {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.search-field:first-child {
+  grid-column: 1 / -1;
+}
+
+.search-field label {
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 550;
+}
+
+.search-field :is(input, select) {
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-block-size: 2.875rem;
+  padding-inline: 0.8rem;
+  border: 1px solid var(--control-border);
+  border-radius: 0.35rem;
+  background-color: var(--paper);
+  color: var(--text);
+}
+
+.search-field input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+.catalog-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  min-block-size: 2.75rem;
+  margin-block: 1.4rem 0.5rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.catalog-status p {
+  margin: 0;
+}
+
+.catalog-status button {
+  min-block-size: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+}
+
+.font-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr));
+  gap: 1.25rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.family-links a {
-  display: grid;
-  gap: 0.1rem;
-  padding: 0.6rem 0.85rem;
+.font-card {
+  display: block;
+  overflow: clip;
   border: 1px solid var(--line);
-  border-radius: 0.4rem;
+  border-radius: 0.5rem;
   background: var(--paper);
   text-decoration: none;
 }
 
-.family-links a[aria-current="page"] {
-  border-color: var(--green);
-  background: var(--green);
-  color: var(--paper);
+.font-card:is(:hover, :focus-visible) {
+  border-color: var(--control-border);
 }
 
-.family-links a:hover .family-name {
+.font-card:hover h2 {
   text-decoration: underline;
 }
 
-.family-name {
-  font-size: 1rem;
-  font-weight: 700;
+.font-card img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
 }
 
-.family-script {
+.font-card-text {
+  padding: 0.9rem 1.15rem 1.05rem;
+  border-block-start: 1px solid var(--line);
+  background: var(--background);
+  overflow-wrap: anywhere;
+}
+
+.font-card h2 {
+  margin: 0 0 0.35rem;
+  font-size: 1.15rem;
+}
+
+.font-card p {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.2rem 0.75rem;
+  margin: 0;
+  color: var(--muted);
   font-size: 0.875rem;
+}
+
+.empty-results {
+  margin: 0;
+  padding-block: 3rem;
+  border-block-start: 1px solid var(--line);
+  color: var(--muted);
 }
 
 .hero {
@@ -138,22 +233,15 @@ nav,
 
 h1 {
   margin: 0.65rem 0 1.25rem;
-  font-size: clamp(3rem, 7.5vw, 6rem);
+  font-size: clamp(2.5rem, 6vw, 5rem);
   letter-spacing: -0.05em;
   line-height: 1.05;
   overflow-wrap: anywhere;
 }
 
-h1 span {
-  display: inline-block;
-  color: var(--green);
-  font-size: 0.65em;
-  letter-spacing: -0.04em;
-}
-
 .english-name {
   margin: -0.65rem 0 0.75rem;
-  color: var(--green);
+  color: var(--accent);
   font-weight: 650;
 }
 
@@ -183,24 +271,25 @@ h1 span {
   justify-content: center;
   min-block-size: 2.75rem;
   padding-inline: 1rem;
-  border: 1px solid var(--green);
+  border: 1px solid var(--control-border);
   border-radius: 0.4rem;
   font-weight: 650;
   text-decoration: none;
 }
 
 .primary-link {
-  background: var(--green);
-  color: var(--paper);
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--background);
 }
 
 .primary-link:focus-visible {
-  outline-color: var(--green);
+  outline-color: var(--accent);
 }
 
 .secondary-link,
 .inline-link {
-  color: var(--green);
+  color: var(--accent);
 }
 
 .primary-link:hover,
@@ -286,7 +375,9 @@ legend {
   margin-block-start: -0.5rem;
 }
 
+button,
 input,
+select,
 textarea {
   font: inherit;
 }
@@ -307,7 +398,7 @@ input::file-selector-button {
   min-block-size: 2.75rem;
   margin-inline-end: 0.7rem;
   padding-inline: 0.7rem;
-  border: 1px solid var(--line);
+  border: 1px solid var(--control-border);
   border-radius: 0.35rem;
   background: var(--background);
   color: var(--text);
@@ -319,7 +410,7 @@ textarea {
   inline-size: 100%;
   padding: 0.65rem 0.75rem;
   resize: vertical;
-  border: 1px solid var(--line);
+  border: 1px solid var(--control-border);
   border-radius: 0.35rem;
   background: var(--paper);
   color: var(--text);
@@ -358,12 +449,8 @@ output {
 
 .preview-surface {
   min-block-size: 16rem;
-  background: var(--deep-green);
-  color: var(--paper);
-}
-
-.preview-status {
-  color: var(--lime);
+  background: var(--background);
+  color: var(--text);
 }
 
 .preview-sample {
@@ -426,10 +513,10 @@ code {
 .copy-row button {
   min-block-size: 2.75rem;
   padding-inline: 0.8rem;
-  border: 1px solid var(--green);
+  border: 1px solid var(--control-border);
   border-radius: 0.4rem;
   background: var(--paper);
-  color: var(--green);
+  color: var(--accent);
   font: inherit;
   font-weight: 650;
   cursor: pointer;
@@ -447,11 +534,17 @@ footer {
   border-block-start: 1px solid var(--line);
 }
 
-@media (min-width: 54rem) {
-  .family-links {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+@media (min-width: 38rem) {
+  .filters {
+    grid-template-columns: minmax(0, 2.5fr) repeat(2, minmax(0, 1fr));
   }
 
+  .search-field:first-child {
+    grid-column: auto;
+  }
+}
+
+@media (min-width: 54rem) {
   .hero {
     grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
     gap: 3.5rem;
