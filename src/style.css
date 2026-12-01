@@ -128,6 +128,80 @@ nav,
   opacity: 1;
 }
 
+@supports (appearance: base-select) and selector(::picker(select)) {
+  .search-field select,
+  .search-field select::picker(select) {
+    appearance: base-select;
+  }
+
+  .search-field select {
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+  }
+
+  .search-field select:open {
+    border-color: var(--accent);
+  }
+
+  .search-field select::picker-icon {
+    flex: none;
+    inline-size: 0.45em;
+    block-size: 0.45em;
+    border-inline-end: 1.5px solid currentColor;
+    border-block-end: 1.5px solid currentColor;
+    color: var(--muted);
+    content: "";
+    rotate: 45deg;
+    translate: 0 -0.15em;
+  }
+
+  .search-field select:open::picker-icon {
+    rotate: 225deg;
+    translate: 0 0.15em;
+  }
+
+  .search-field select::picker(select) {
+    margin-block: 0.3rem;
+    padding: 0.25rem;
+    border: 1px solid var(--control-border);
+    border-radius: 0.35rem;
+    background-color: var(--paper);
+    color: var(--text);
+    font: inherit;
+    box-shadow: 0 0.5rem 1.25rem rgb(0 0 0 / 32%);
+  }
+
+  .search-field select option {
+    box-sizing: border-box;
+    min-block-size: 2.75rem;
+    padding: 0.5rem;
+    border-radius: 0.2rem;
+    line-height: 1.35;
+    cursor: pointer;
+  }
+
+  .search-field select option:checked {
+    background-color: var(--background);
+    font-weight: 650;
+  }
+
+  .search-field select option::checkmark {
+    order: 1;
+    margin-inline-start: auto;
+    color: var(--accent);
+  }
+
+  .search-field select option:is(:hover, :focus-visible) {
+    background-color: var(--line);
+  }
+
+  .search-field select option:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -2px;
+  }
+}
+
 .catalog-status {
   display: flex;
   flex-wrap: wrap;
