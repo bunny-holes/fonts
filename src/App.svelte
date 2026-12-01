@@ -7,6 +7,16 @@
   const font = catalog.find(({ id }) => id === params.get("font"));
   const filters = readCatalogFilters(params);
   const pageTitle = font ? font.name + " | Bunny Holes Fonts" : "글꼴 찾기 | Bunny Holes Fonts";
+
+  if (font?.usageTerms) {
+    const description = document.querySelector<HTMLMetaElement>('meta[name="description"]');
+    if (description) {
+      description.content = [
+        font.name,
+        ...font.usageTerms.summary.map(({ label, value }) => label + " " + value),
+      ].join(" · ");
+    }
+  }
 </script>
 
 <svelte:head>

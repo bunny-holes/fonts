@@ -7,7 +7,7 @@ import buriThumbnail from "../assets/arita-buri-kr-sample.png";
 import dotumThumbnail from "../assets/arita-dotum-kr-sample.png";
 import sansThumbnail from "../assets/arita-sans-ltn-sample.png";
 import heitiThumbnail from "../assets/arita-sans-sc-sample.png";
-import type { FontFamily } from "./types";
+import type { FontFamily, UsageTerms } from "./types";
 
 const officialSource =
   "https://www.apgroup.com/int/ko/about-us/visual-identity/arita-typeface/arita-typeface.html";
@@ -27,7 +27,25 @@ const fileRestrictions = [
 ];
 const koreanUsageRules = [identityRestriction, ...useRestrictions, ...fileRestrictions];
 
-function publishedUsageTerms(name: string, rules: readonly string[]) {
+const commercialUse = { label: "상업적 이용", value: "조건부 무료" };
+const verifiedUsageSummary = [
+  commercialUse,
+  { label: "글꼴 파일 편집", value: "수정·형식 변환 불가" },
+  { label: "글꼴 파일 판매", value: "유료 판매 불가" },
+  { label: "저작권 표기", value: "재배포 시 표기 유지" },
+];
+const heitiUsageSummary = [
+  commercialUse,
+  { label: "글꼴 파일 편집", value: "배포처 확인 필요" },
+  { label: "글꼴 파일 판매", value: "배포처 확인 필요" },
+  { label: "저작권 표기", value: "배포처 확인 필요" },
+];
+
+function publishedUsageTerms(
+  name: string,
+  rules: readonly string[],
+  summary: UsageTerms["summary"],
+): UsageTerms {
   const params = new URLSearchParams({
     bbsSeCd: "04",
     menuNo: "200001",
@@ -36,6 +54,7 @@ function publishedUsageTerms(name: string, rules: readonly string[]) {
   });
 
   return {
+    summary,
     rules,
     reference: {
       name: "한국저작권위원회 공개 안내",
@@ -77,7 +96,7 @@ export const arita: readonly FontFamily[] = [
     build: "240904",
     description: "현대 한글 11,172자와 다섯 굵기를 담은 본문용 돋움체입니다.",
     archive: downloads + "Arita_Dotum_KR.zip",
-    usageTerms: publishedUsageTerms("아리따 돋움", koreanUsageRules),
+    usageTerms: publishedUsageTerms("아리따 돋움", koreanUsageRules, verifiedUsageSummary),
     specimen: dotumSpecimen,
     thumbnail: dotumThumbnail,
     weights: fiveWeights,
@@ -97,7 +116,7 @@ export const arita: readonly FontFamily[] = [
     build: "240904",
     description: "긴 문장에 쓰기 좋은 한글 부리체로, HairLine부터 Bold까지 다섯 굵기를 담았습니다.",
     archive: downloads + "Arita_Buri_KR.zip",
-    usageTerms: publishedUsageTerms("아리따 부리", koreanUsageRules),
+    usageTerms: publishedUsageTerms("아리따 부리", koreanUsageRules, verifiedUsageSummary),
     specimen: buriSpecimen,
     thumbnail: buriThumbnail,
     weights: [{ label: "HairLine", value: 250 }, ...fiveWeights.slice(1)],
@@ -116,7 +135,11 @@ export const arita: readonly FontFamily[] = [
     description:
       "로마자용 산세리프 글꼴입니다. 기본 영문과 숫자, 일부 확장 라틴 문자를 다섯 굵기로 제공합니다.",
     archive: downloads + "Arita_Sans_LTN.zip",
-    usageTerms: publishedUsageTerms("아리따 산스", [...useRestrictions, ...fileRestrictions]),
+    usageTerms: publishedUsageTerms(
+      "아리따 산스",
+      [...useRestrictions, ...fileRestrictions],
+      verifiedUsageSummary,
+    ),
     specimen: sansSpecimen,
     thumbnail: sansThumbnail,
     weights: fiveWeights,
@@ -139,7 +162,11 @@ export const arita: readonly FontFamily[] = [
     version: "1.01",
     description: "중국어 간체 본문용 흑체로, Light·Medium·Bold 세 굵기를 제공합니다.",
     archive: downloads + "Arita_Sans_SC.zip",
-    usageTerms: publishedUsageTerms("아리따 흑체", [identityRestriction, ...useRestrictions]),
+    usageTerms: publishedUsageTerms(
+      "아리따 흑체",
+      [identityRestriction, ...useRestrictions],
+      heitiUsageSummary,
+    ),
     specimen: heitiSpecimen,
     thumbnail: heitiThumbnail,
     weights: [

@@ -3,7 +3,8 @@ interface Coverage {
   detail: string;
 }
 
-interface UsageTerms {
+export interface UsageTerms {
+  summary: readonly { label: string; value: string }[];
   rules: readonly string[];
   reference: { name: string; href: string };
 }

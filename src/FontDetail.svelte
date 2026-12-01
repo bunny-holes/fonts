@@ -12,10 +12,20 @@
     <h1 id="font-name">{font.name}</h1>
     <p class="english-name" lang="en">{font.family}</p>
     <p class="lead">{font.description}</p>
+    {#if font.usageTerms}
+      <dl class="usage-summary" aria-label="글꼴 이용조건 요약">
+        {#each font.usageTerms.summary as { label, value } (label)}
+          <div>
+            <dt>{label}</dt>
+            <dd>{value}</dd>
+          </div>
+        {/each}
+      </dl>
+    {/if}
     <a class="download-link" href={font.archive}>공식 TTF 다운로드</a>
     {#if font.usageTerms}
       <details class="usage-terms">
-        <summary>글꼴 이용조건 요약</summary>
+        <summary>이용조건 상세 보기</summary>
         <ul>
           {#each font.usageTerms.rules as rule (rule)}
             <li>{rule}</li>

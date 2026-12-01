@@ -370,6 +370,27 @@ h1 {
   text-wrap: balance;
 }
 
+.usage-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem 1rem;
+  max-inline-size: 28rem;
+  margin: 1.25rem 0 0;
+  padding-block-start: 0.8rem;
+  border-block-start: 1px solid var(--line);
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+.usage-summary dt {
+  color: var(--muted);
+}
+
+.usage-summary dd {
+  margin: 0.1rem 0 0;
+  font-weight: 650;
+}
+
 .download-link {
   display: inline-flex;
   align-items: center;
