@@ -14,28 +14,21 @@
     <p class="lead">{font.description}</p>
     {#if font.usageTerms}
       <dl class="usage-summary" aria-label="글꼴 이용조건 요약">
-        {#each font.usageTerms.summary as { label, value } (label)}
+        {#each font.usageTerms.summary as { label, value, status } (label)}
           <div>
             <dt>{label}</dt>
-            <dd>{value}</dd>
+            <dd>
+              <span class="usage-symbol" data-status={status} aria-hidden="true"></span>
+              <span>{value}</span>
+            </dd>
           </div>
         {/each}
       </dl>
+      {#if font.usageTerms.highlightedRestriction}
+        <p class="usage-restriction">{font.usageTerms.highlightedRestriction}</p>
+      {/if}
     {/if}
     <a class="download-link" href={font.archive}>공식 TTF 다운로드</a>
-    {#if font.usageTerms}
-      <details class="usage-terms">
-        <summary>이용조건 상세 보기</summary>
-        <ul>
-          {#each font.usageTerms.rules as rule (rule)}
-            <li>{rule}</li>
-          {/each}
-        </ul>
-        <a class="inline-link" href={font.usageTerms.reference.href}
-          >{font.usageTerms.reference.name}</a
-        >
-      </details>
-    {/if}
   </div>
 
   <figure class="specimen" id="preview">
@@ -51,6 +44,19 @@
     </figcaption>
   </figure>
 </section>
+
+{#if font.usageTerms}
+  <section class="page-section usage-terms" aria-labelledby="usage-title">
+    <h2 id="usage-title">이용조건</h2>
+    <ul>
+      {#each font.usageTerms.rules as rule (rule)}
+        <li>{rule}</li>
+      {/each}
+    </ul>
+    <a class="inline-link" href={font.usageTerms.reference.href}>{font.usageTerms.reference.name}</a
+    >
+  </section>
+{/if}
 
 <section id="coverage" class="page-section" aria-labelledby="coverage-title">
   <h2 id="coverage-title">지원 범위</h2>

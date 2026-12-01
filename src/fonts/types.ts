@@ -3,8 +3,11 @@ interface Coverage {
   detail: string;
 }
 
+type UsageStatus = "conditional" | "prohibited" | "required" | "unverified";
+
 export interface UsageTerms {
-  summary: readonly { label: string; value: string }[];
+  summary: readonly { label: string; value: string; status: UsageStatus }[];
+  highlightedRestriction?: string;
   rules: readonly string[];
   reference: { name: string; href: string };
 }

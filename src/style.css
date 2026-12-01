@@ -387,8 +387,72 @@ h1 {
 }
 
 .usage-summary dd {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
   margin: 0.1rem 0 0;
   font-weight: 650;
+  word-break: keep-all;
+}
+
+.usage-symbol {
+  position: relative;
+  display: inline-grid;
+  box-sizing: border-box;
+  flex: none;
+  place-items: center;
+  inline-size: 1.15rem;
+  block-size: 1.15rem;
+  margin-block-start: 0.12rem;
+  border: 1px solid var(--control-border);
+  border-radius: 50%;
+  color: var(--accent);
+  font-size: 0.8rem;
+  line-height: 1;
+}
+
+.usage-symbol[data-status="conditional"]::before {
+  content: "!";
+}
+
+.usage-symbol[data-status="prohibited"]::before {
+  content: "×";
+}
+
+.usage-symbol[data-status="unverified"]::before {
+  content: "?";
+}
+
+.usage-symbol[data-status="required"]::before,
+.usage-symbol[data-status="required"]::after {
+  position: absolute;
+  box-sizing: border-box;
+  inset-inline: 0;
+  margin-inline: auto;
+  border: 1px solid currentColor;
+  content: "";
+}
+
+.usage-symbol[data-status="required"]::before {
+  inset-block-start: 0.19rem;
+  inline-size: 0.37rem;
+  block-size: 0.33rem;
+  border-block-end: 0;
+  border-radius: 0.2rem 0.2rem 0 0;
+}
+
+.usage-symbol[data-status="required"]::after {
+  inset-block-start: 0.46rem;
+  inline-size: 0.55rem;
+  block-size: 0.38rem;
+  border-radius: 0.1rem;
+}
+
+.usage-restriction {
+  margin: 0.75rem 0 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+  word-break: keep-all;
 }
 
 .download-link {
@@ -420,24 +484,13 @@ h1 {
   outline-color: var(--accent);
 }
 
-.usage-terms {
-  margin-block-start: 0.4rem;
-  color: var(--muted);
-  font-size: 0.875rem;
-}
-
-.usage-terms summary {
-  inline-size: fit-content;
-  padding-block: 0.7rem;
-  color: var(--accent);
-  cursor: pointer;
-}
-
 .usage-terms ul {
   display: grid;
-  gap: 0.4rem;
-  margin: 0 0 0.5rem;
+  gap: 0.45rem;
+  max-inline-size: 66ch;
+  margin: 0 0 0.9rem;
   padding-inline-start: 1.2rem;
+  color: var(--muted);
 }
 
 .inline-link {
