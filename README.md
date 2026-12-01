@@ -30,3 +30,15 @@ vp build
 ```
 
 빌드 결과는 `dist/`에 들어간다. 같은 도메인의 하위 경로에도 정적으로 배포할 수 있다.
+
+## 운영 배포
+
+`wrangler.jsonc` 설정으로 XIYO 계정의 Cloudflare Workers에 빌드 결과를 배포한다. [운영 사이트](https://fonts.xiyo.dev/)
+
+```sh
+vp build
+```
+
+```sh
+vp dlx wrangler@4.169.1 deploy
+```
