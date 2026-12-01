@@ -1,6 +1,6 @@
 # Bunny Holes Fonts
 
-Svelte 5와 Vite+로 만든 Bunny Holes의 폰트 홈페이지다. 아리따 돋움 KR의 견본, 지원 범위, 공식 원본 다운로드, 적용 가이드를 볼 수 있다. 미리보기에서 선택한 TTF는 브라우저 안에서 읽는다.
+Svelte 5와 Vite+로 만든 Bunny Holes의 폰트 홈페이지다. 아모레퍼시픽이 공개한 아리따 돋움 KR, 부리 KR, 산스 LTN, 흑체 SC의 굵기별 견본, 지원 문자, 공식 원본, 적용 예제를 제공한다. 미리보기에서 선택한 TTF는 브라우저 안에서 읽는다.
 
 - [아리따 돋움 KR 저장소](https://github.com/bunny-holes/arita-dotum-kr)
 - [아모레퍼시픽 공식 다운로드](https://www.apgroup.com/int/ko/about-us/visual-identity/arita-typeface/arita-typeface.html)
@@ -17,12 +17,10 @@ vp dev
 
 ## 검사와 빌드
 
-```sh
-vp check
-```
+Vite+의 Oxlint와 Oxfmt를 사용한다. `vite.config.ts`의 `fmt.svelte` 설정은 Svelte 파일의 포매팅을 활성화한다.
 
 ```sh
-vp run check
+vp check
 ```
 
 ```sh

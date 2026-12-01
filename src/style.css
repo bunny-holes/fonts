@@ -77,11 +77,55 @@ nav,
   font-size: 0.875rem;
 }
 
+.family-nav {
+  display: block;
+  padding-block: 1.25rem;
+  border-block-end: 1px solid var(--line);
+}
+
+.family-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.family-links a {
+  display: grid;
+  gap: 0.1rem;
+  padding: 0.6rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 0.4rem;
+  background: var(--paper);
+  text-decoration: none;
+}
+
+.family-links a[aria-current="page"] {
+  border-color: var(--green);
+  background: var(--green);
+  color: var(--paper);
+}
+
+.family-links a:hover .family-name {
+  text-decoration: underline;
+}
+
+.family-name {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.family-script {
+  font-size: 0.875rem;
+}
+
 .hero {
   display: grid;
   align-items: center;
   gap: 2.25rem;
-  padding-block: clamp(2.5rem, 8vw, 6rem);
+  padding-block: clamp(2.25rem, 6vw, 5rem);
 }
 
 .origin,
@@ -105,6 +149,12 @@ h1 span {
   color: var(--green);
   font-size: 0.65em;
   letter-spacing: -0.04em;
+}
+
+.english-name {
+  margin: -0.65rem 0 0.75rem;
+  color: var(--green);
+  font-weight: 650;
 }
 
 .lead,
@@ -350,11 +400,58 @@ code {
   font-size: 0.9em;
 }
 
+.css-example {
+  margin-block-start: 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  background: var(--paper);
+}
+
+.css-example summary {
+  padding: 0.9rem 1rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.copy-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.9rem;
+  padding-inline: 1rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.copy-row button {
+  min-block-size: 2.75rem;
+  padding-inline: 0.8rem;
+  border: 1px solid var(--green);
+  border-radius: 0.4rem;
+  background: var(--paper);
+  color: var(--green);
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.css-example pre {
+  margin: 1rem 0 0;
+  padding: 1rem;
+  border-block-start: 1px solid var(--line);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
 footer {
   border-block-start: 1px solid var(--line);
 }
 
 @media (min-width: 54rem) {
+  .family-links {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
   .hero {
     grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
     gap: 3.5rem;
