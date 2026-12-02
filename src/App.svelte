@@ -9,13 +9,14 @@
   import FontCart from "./FontCart.svelte";
   import FontCatalog from "./FontCatalog.svelte";
   import FontDetail from "./FontDetail.svelte";
-  import { catalog, catalogHref, readCatalogFilters } from "./catalog";
+  import { catalog, catalogHref, readCatalogFilters, readCatalogPage } from "./catalog";
   import { cartCapacity, readCart, saveCart } from "./font-cart";
   import type { FontFamily } from "./fonts/types";
 
   const params = new URLSearchParams(location.search);
   const font = catalog.find(({ id }) => id === params.get("font"));
   const filters = readCatalogFilters(params);
+  const initialPage = readCatalogPage(params);
   const pageTitle = font ? font.name + " | Bunny Holes Fonts" : "글꼴 찾기 | Bunny Holes Fonts";
 
   let cart = $state.raw<FontFamily[]>(readCart() ?? []);
@@ -149,7 +150,7 @@
   {#if font}
     <FontDetail {font} added={cartIds.has(font.id)} add={() => addToCart(font)} />
   {:else}
-    <FontCatalog initial={filters} {cartIds} {addToCart} />
+    <FontCatalog initial={filters} {initialPage} {cartIds} {addToCart} />
   {/if}
 </main>
 

@@ -2,6 +2,26 @@ import { arita } from "./fonts/arita";
 import { fontsourceKorean } from "./fonts/fontsource";
 import type { FontFamily } from "./fonts/types";
 
+export const sorts = [
+  "recommended",
+  "name-asc",
+  "name-desc",
+  "weights-desc",
+  "codepoints-desc",
+] as const;
+
+export type SortKey = (typeof sorts)[number];
+
+export const sortLabels: Record<SortKey, string> = {
+  recommended: "기본순",
+  "name-asc": "이름순 (가나다·A–Z)",
+  "name-desc": "이름 역순",
+  "weights-desc": "굵기 많은 순",
+  "codepoints-desc": "지원 문자 많은 순",
+};
+
+export const catalogPageSize = 12;
+
 export interface CatalogFilters {
   query: string;
   script: string;
@@ -9,6 +29,7 @@ export interface CatalogFilters {
   kind: string;
   weight: number | "";
   license: string;
+  sort: SortKey;
 }
 
 export const emptyCatalogFilters: CatalogFilters = {
@@ -18,6 +39,7 @@ export const emptyCatalogFilters: CatalogFilters = {
   kind: "",
   weight: "",
   license: "",
+  sort: "recommended",
 };
 
 export const catalog: readonly FontFamily[] = [...fontsourceKorean, ...arita];
@@ -28,6 +50,8 @@ export const weights = [
   ...new Set(catalog.flatMap((font) => font.weights.map(({ value }) => value))),
 ].sort((a, b) => a - b);
 export const licenses = [...new Set(catalog.map(licenseOf))].sort();
+
+const nameCollator = new Intl.Collator("ko", { numeric: true, sensitivity: "base" });
 
 export function fontKind(font: FontFamily) {
   return font.webfont?.weightRange ? "variable" : "static";
@@ -52,6 +76,28 @@ function toSearchKey(value: string) {
   return normalize(value).replace(/[^\p{L}\p{M}\p{N}]/gu, "");
 }
 
+function weightScore(font: FontFamily) {
+  const range = font.webfont?.weightRange;
+  if (range) return 1000 + (range.max - range.min);
+  return font.weights.length;
+}
+
+export function sortFonts(fonts: readonly FontFamily[], sort: SortKey = "recommended") {
+  if (sort === "recommended") return [...fonts];
+  return [...fonts].sort((a, b) => {
+    switch (sort) {
+      case "name-asc":
+        return nameCollator.compare(a.name, b.name);
+      case "name-desc":
+        return nameCollator.compare(b.name, a.name);
+      case "weights-desc":
+        return weightScore(b) - weightScore(a) || nameCollator.compare(a.name, b.name);
+      case "codepoints-desc":
+        return b.codepoints - a.codepoints || nameCollator.compare(a.name, b.name);
+    }
+  });
+}
+
 const searchIndex = catalog.map((font) => ({
   font,
   keys: [font.id, font.name, font.family, font.publisher, font.script, font.style].map(toSearchKey),
@@ -68,9 +114,10 @@ export function searchFonts({
   kind,
   weight,
   license,
+  sort = "recommended",
 }: Pick<CatalogFilters, "query"> & Partial<CatalogFilters>) {
   const terms = query.split(/\s+/u).map(toSearchKey).filter(Boolean);
-  return searchIndex
+  const matched = searchIndex
     .filter(
       ({ font, keys, aliases }) =>
         (!script || font.script === script) &&
@@ -81,14 +128,22 @@ export function searchFonts({
         terms.every((term) => aliases.includes(term) || keys.some((key) => key.includes(term))),
     )
     .map(({ font }) => font);
+  return sortFonts(matched, sort);
+}
+
+export function readCatalogPage(params: URLSearchParams) {
+  const raw = Number(params.get("page"));
+  if (!Number.isInteger(raw) || raw < 1) return 1;
+  return Math.min(raw, Math.ceil(catalog.length / catalogPageSize));
 }
 
 export function readCatalogFilters(params: URLSearchParams): CatalogFilters {
   const script = params.get("script") ?? "";
   const style = params.get("style") ?? "";
-  const kind = kinds.find((kind) => kind === params.get("kind"));
+  const kind = kinds.find((item) => item === params.get("kind"));
   const weight = Number(params.get("weight"));
   const license = params.get("license") ?? "";
+  const sort = sorts.find((item) => item === params.get("sort")) ?? "recommended";
   return {
     query: params.get("q") ?? "",
     script: scripts.includes(script) ? script : "",
@@ -96,12 +151,14 @@ export function readCatalogFilters(params: URLSearchParams): CatalogFilters {
     kind: kind ?? "",
     weight: weight >= 1 && weight <= 1000 ? weight : "",
     license: licenses.includes(license) ? license : "",
+    sort,
   };
 }
 
 export function catalogHref(
-  { query, script, style, kind, weight, license }: CatalogFilters,
+  { query, script, style, kind, weight, license, sort }: CatalogFilters,
   fontId?: string,
+  page?: number,
 ) {
   const params = new URLSearchParams();
   if (fontId) params.set("font", fontId);
@@ -111,5 +168,7 @@ export function catalogHref(
   if (kind) params.set("kind", kind);
   if (weight) params.set("weight", String(weight));
   if (license) params.set("license", license);
+  if (sort !== "recommended") params.set("sort", sort);
+  if (!fontId && page && page > 1) params.set("page", String(page));
   return params.size ? "?" + params.toString() : "./";
 }

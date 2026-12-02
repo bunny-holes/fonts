@@ -139,6 +139,15 @@
   }
 }
 
+[data-font-card] {
+  view-transition-name: match-element;
+}
+
+[data-deferred-card] {
+  content-visibility: auto;
+  contain-intrinsic-size: auto none auto 280px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   ::before,
@@ -147,5 +156,11 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none;
   }
 }

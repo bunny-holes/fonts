@@ -16,4 +16,5 @@ if (!target) {
   throw new Error("Missing app element");
 }
 
+target.replaceChildren();
 mount(App, { target });

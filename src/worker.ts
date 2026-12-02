@@ -18,6 +18,7 @@ import {
   styles,
 } from "./catalog";
 import type { FontFamily } from "./fonts/types";
+import { renderPageHtml, type FontImageMap } from "./ssr";
 
 const site = new URL("https://fonts.xiyo.dev/");
 const allowedHosts = [site.hostname, ...localhostAllowedHostnames()];
@@ -187,14 +188,47 @@ interface Env {
   ASSETS: { fetch(request: Request): Promise<Response> };
 }
 
-export default {
-  fetch(request: Request, env: Env): Promise<Response> | Response {
-    const url = new URL(request.url);
-    if (url.pathname !== "/mcp") return env.ASSETS.fetch(request);
+let cachedShell: Promise<{ template: string; images: FontImageMap }> | undefined;
 
-    const rejection =
-      hostHeaderValidationResponse(request, allowedHosts) ??
-      originValidationResponse(request, [url.hostname]);
-    return rejection ?? mcp.fetch(request);
+function loadShell(env: Env, origin: string) {
+  return (cachedShell ??= Promise.all([
+    env.ASSETS.fetch(new Request(origin + "/index.html")).then((res) => res.text()),
+    env.ASSETS.fetch(new Request(origin + "/_font-images.json"))
+      .then((res) => (res.ok ? (res.json() as Promise<FontImageMap>) : {}))
+      .catch(() => ({})),
+  ])
+    .then(([template, images]) => ({ template, images }))
+    .catch((error) => {
+      cachedShell = undefined;
+      throw error;
+    }));
+}
+
+export default {
+  async fetch(request: Request, env: Env): Promise<Response> {
+    const url = new URL(request.url);
+    if (url.pathname === "/mcp") {
+      const rejection =
+        hostHeaderValidationResponse(request, allowedHosts) ??
+        originValidationResponse(request, [url.hostname]);
+      return rejection ?? mcp.fetch(request);
+    }
+
+    if (
+      (request.method === "GET" || request.method === "HEAD") &&
+      (url.pathname === "/" || url.pathname === "/index.html")
+    ) {
+      const { template, images } = await loadShell(env, url.origin);
+      const html = renderPageHtml(template, url, images);
+      return new Response(request.method === "HEAD" ? null : html, {
+        status: 200,
+        headers: {
+          "content-type": "text/html; charset=utf-8",
+          "cache-control": "public, max-age=0, must-revalidate",
+        },
+      });
+    }
+
+    return env.ASSETS.fetch(request);
   },
 };
