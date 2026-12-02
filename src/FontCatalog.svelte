@@ -32,9 +32,14 @@
   const results = $derived(searchFonts(filters));
   const visible = $derived(results.filter((font) => font.downloads));
   const selected = $derived(downloadable.filter(({ id }) => selectedIds.has(id)));
-  const visibleSelected = $derived(
-    visible.length > 0 && visible.every(({ id }) => selectedIds.has(id)),
-  );
+  const canAddSelection = $derived(selectedIds.size < downloadable.length - 1);
+  const visibleUnselected = $derived(visible.filter(({ id }) => !selectedIds.has(id)).length);
+  const visibleSelectionLabel = $derived.by(() => {
+    if (visible.length < 2) return "";
+    if (!visibleUnselected) return "검색 결과 선택 해제";
+    if (selectedIds.size + visibleUnselected >= downloadable.length) return "";
+    return `검색 결과 ${visible.length}종 선택`;
+  });
   const listHref = $derived(catalogHref(filters));
   const filterWeights = $derived(
     filters.weight && !weights.includes(filters.weight)
@@ -54,12 +59,13 @@
   }
 
   function select(id: string, checked: boolean) {
-    if (checked) selectedIds.add(id);
-    else selectedIds.delete(id);
+    if (checked && canAddSelection) selectedIds.add(id);
+    else if (!checked) selectedIds.delete(id);
   }
 
   function toggleVisible() {
-    const checked = !visibleSelected;
+    if (!visibleSelectionLabel) return;
+    const checked = visibleUnselected > 0;
     for (const { id } of visible) select(id, checked);
   }
 
@@ -136,7 +142,7 @@
     {selected}
     downloadableCount={downloadable.length}
     visibleCount={visible.length}
-    {visibleSelected}
+    {visibleSelectionLabel}
     {toggleVisible}
     clearSelection={() => selectedIds.clear()}
   />
@@ -176,11 +182,12 @@
             </p>
             <footer>
               {#if font.downloads}
-                <label class="card-select">
+                <label class="card-select" title="ZIP 선택">
                   <input
                     type="checkbox"
-                    aria-label={font.name + " 선택"}
+                    aria-label={font.name + " ZIP 선택"}
                     checked={selectedIds.has(font.id)}
+                    disabled={!canAddSelection && !selectedIds.has(font.id)}
                     onchange={(event) => select(font.id, event.currentTarget.checked)}
                   />
                 </label>
