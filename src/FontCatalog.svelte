@@ -92,12 +92,15 @@
             <p>
               <span>{font.publisher}</span>
               <span>{font.script} · {font.style}</span>
+              {#if font.webfont}<span>웹폰트</span>{/if}
             </p>
             <footer>
               <a
                 class="download-link"
                 href={font.archive}
-                aria-label={"다운로드 · " + font.name + " 공식 TTF"}
+                aria-label={"다운로드 · " +
+                  font.name +
+                  (font.webfont ? " 웹폰트 패키지" : " 공식 TTF")}
               >
                 <Download size={16} aria-hidden="true" />
                 다운로드

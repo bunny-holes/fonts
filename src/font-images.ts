@@ -13,3 +13,14 @@ export const fontImages = new Map([
   ["arita-sans-ltn", { specimen: sansSpecimen, thumbnail: sansThumbnail }],
   ["arita-sans-sc", { specimen: heitiSpecimen, thumbnail: heitiThumbnail }],
 ]);
+
+const fontsourceImages = import.meta.glob<string>("./assets/fontsource/*.png", {
+  eager: true,
+  import: "default",
+  query: "?url",
+});
+
+for (const [path, image] of Object.entries(fontsourceImages)) {
+  const id = path.slice("./assets/fontsource/".length, -".png".length);
+  fontImages.set(id, { specimen: image, thumbnail: image });
+}

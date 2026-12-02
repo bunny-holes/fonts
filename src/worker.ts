@@ -36,9 +36,9 @@ function describeFont(font: FontFamily) {
   return [
     `# ${font.name}`,
     `${font.family} · ${font.publisher} · ${font.script} · ${font.style}`,
-    `원본 ${font.version}${font.build ? " · 빌드 " + font.build : ""}`,
+    `${font.webfont ? "패키지" : "원본"} ${font.version}${font.build ? " · 빌드 " + font.build : ""}`,
     `굵기 ${font.weights.map(({ label, value }) => `${label} ${value}`).join(" · ")}`,
-    `굵기당 코드포인트 ${font.codepoints.toLocaleString("ko-KR")}개`,
+    `${font.webfont ? "공통" : "굵기당"} 코드포인트 ${font.codepoints.toLocaleString("ko-KR")}개`,
     "",
     "## 지원 범위",
     ...font.coverage.map(({ label, detail }) => `- ${label} · ${detail}`),
@@ -52,8 +52,19 @@ function describeFont(font: FontFamily) {
         ]
       : ["공개 이용 조건 미확인"]),
     "",
-    `[공식 다운로드 (${font.formats.map((format) => format.toUpperCase()).join(", ")})](${font.archive})`,
-    `[${font.publisher} 공식 배포 안내](${font.source})`,
+    `[다운로드 (${font.formats.map((format) => format.toUpperCase()).join(", ")})](${font.archive})`,
+    `[${font.publisher} 배포 안내](${font.source})`,
+    ...(font.webfont
+      ? [
+          "",
+          "## 웹폰트 CSS",
+          `CSS 글꼴 이름 ${font.webfont.family}`,
+          `설치 패키지 ${font.webfont.package}`,
+          ...font.webfont.stylesheets.map(
+            ({ weight, url }) => `- [${weight.replace(" ", "–")} CSS](${url})`,
+          ),
+        ]
+      : []),
   ].join("\n");
 }
 
@@ -68,7 +79,7 @@ function createFontServer() {
     {
       capabilities: { tools: { listChanged: false } },
       instructions:
-        "Search by font name, publisher, script, or style. Fetch each result by ID for verified coverage, weights, usage conditions, and the publisher's download URL. Use the listed terms when recommending how to apply the font.",
+        "Search by font name, publisher, script, or style. Fetch each result by ID for verified coverage, weights, usage conditions, download URL, and available versioned webfont CSS.",
     },
   );
 
@@ -93,7 +104,7 @@ function createFontServer() {
     {
       title: "글꼴 상세",
       description:
-        "Fetch a font by its catalog ID from search. Returns the release, weights, Unicode coverage, license conditions and references, and the official download URL.",
+        "Fetch a font by its catalog ID from search. Returns the release, weights, Unicode coverage, license conditions and references, download URL, and available versioned webfont CSS.",
       inputSchema: z.object({ id: z.string().trim().min(1).max(100) }),
       outputSchema: searchHitSchema.extend({
         text: z.string(),
@@ -121,7 +132,9 @@ function createFontServer() {
           version: font.version,
           ...(font.build ? { build: font.build } : {}),
           weights: font.weights,
-          codepointsPerWeight: font.codepoints,
+          ...(font.webfont
+            ? { commonCodepoints: font.codepoints, webfont: font.webfont }
+            : { codepointsPerWeight: font.codepoints }),
           coverage: font.coverage,
           usageTerms: font.usageTerms ?? null,
           sourceUrl: font.source,

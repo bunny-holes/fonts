@@ -8,6 +8,7 @@
     "build": "vp build",
     "preview": "vp preview",
     "dev:mcp": "vp build && wrangler dev --local --ip 127.0.0.1",
+    "fonts:sync": "uv run --script scripts/sync-fontsource-korean.py && vp fmt src/fonts/fontsource-korean.json",
     "deploy": "vp build && wrangler deploy"
   },
   "dependencies": {

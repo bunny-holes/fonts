@@ -7,6 +7,7 @@
   import Copyright from "@lucide/svelte/icons/copyright";
   import Download from "@lucide/svelte/icons/download";
   import FilePenLine from "@lucide/svelte/icons/file-pen-line";
+  import Globe from "@lucide/svelte/icons/globe";
   import Languages from "@lucide/svelte/icons/languages";
   import LockKeyhole from "@lucide/svelte/icons/lock-keyhole";
   import Minus from "@lucide/svelte/icons/minus";
@@ -34,18 +35,27 @@
 <section class="hero" aria-labelledby="font-name">
   <div class="intro">
     <p class="origin">
-      {font.publisher} · 원본 {font.version}{font.build ? " · 빌드 " + font.build : ""}
+      {font.publisher} · {font.webfont ? "패키지" : "원본"}
+      {font.version}{font.build ? " · 빌드 " + font.build : ""}
     </p>
     <h1 id="font-name">{font.name}</h1>
     <p class="font-info">
-      <strong lang="en">{font.family}</strong>
+      {#if font.family !== font.name}<strong lang="en">{font.family}</strong>{/if}
       <span>{font.script} · {font.style}</span>
     </p>
 
-    <a class="download-link" href={font.archive}>
-      <Download size={18} aria-hidden="true" />
-      공식 TTF 다운로드
-    </a>
+    <div class="download-actions">
+      <a class="download-link primary-download" href={font.archive}>
+        <Download size={18} aria-hidden="true" />
+        {font.webfont ? "웹폰트 패키지" : "공식 TTF 다운로드"}
+      </a>
+      {#if font.webfont}
+        <a class="download-link" href="#webfont">
+          <Globe size={18} aria-hidden="true" />
+          CDN CSS
+        </a>
+      {/if}
+    </div>
 
     {#if font.usageTerms}
       <ul class="usage-summary" role="list" aria-label="이용 조건 요약">
@@ -63,10 +73,10 @@
   <figure class="specimen" id="preview">
     <img
       src={fontImages.get(font.id)?.specimen}
-      alt={font.name + " 굵기 견본"}
+      alt={font.name + " 글꼴 견본"}
       fetchpriority="high"
-      width="1000"
-      height="640"
+      width={font.webfont ? 820 : 1000}
+      height={font.webfont ? 270 : 640}
     />
     <figcaption>
       <ul class="weight-list" role="list" aria-label="굵기">
@@ -77,6 +87,26 @@
     </figcaption>
   </figure>
 </section>
+
+{#if font.webfont}
+  <section id="webfont" class="detail-section webfont-section" aria-labelledby="webfont-title">
+    <div class="detail-heading">
+      <h2 id="webfont-title"><Globe size={20} aria-hidden="true" />웹폰트 CSS</h2>
+      <p>jsDelivr</p>
+    </div>
+    <p class="webfont-family"><code>font-family: "{font.webfont.family}"</code></p>
+    <ul class="webfont-stylesheets" role="list">
+      {#each font.webfont.stylesheets as sheet (sheet.url)}
+        <li>
+          <a class="download-link" href={sheet.url}>
+            {sheet.weight.replace(" ", "–")} CSS
+            <ArrowUpRight size={15} aria-hidden="true" />
+          </a>
+        </li>
+      {/each}
+    </ul>
+  </section>
+{/if}
 
 <div class="font-details">
   {#if font.usageTerms}
@@ -103,7 +133,9 @@
   <section id="coverage" class="detail-section" aria-labelledby="coverage-title">
     <div class="detail-heading">
       <h2 id="coverage-title"><Languages size={20} aria-hidden="true" />지원 범위</h2>
-      <p>굵기당 코드포인트 {font.codepoints.toLocaleString("ko-KR")}개</p>
+      <p>
+        {font.webfont ? "공통" : "굵기당"} 코드포인트 {font.codepoints.toLocaleString("ko-KR")}개
+      </p>
     </div>
     <dl class="coverage">
       {#each font.coverage as { label, detail, unsupported } (label)}

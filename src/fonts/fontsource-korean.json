@@ -1,0 +1,1546 @@
+[
+  {
+    "id": "42dot-sans",
+    "family": "42dot Sans",
+    "category": "sans-serif",
+    "version": "5.3.0",
+    "package": "@fontsource-variable/42dot-sans",
+    "archive": "https://registry.npmjs.org/@fontsource-variable/42dot-sans/-/42dot-sans-5.3.0.tgz",
+    "formats": ["woff2"],
+    "weights": [300, 400, 500, 600, 700, 800],
+    "cssFamily": "42dot Sans Variable",
+    "stylesheets": [
+      {
+        "file": "index.css",
+        "weight": "300 800"
+      }
+    ],
+    "codepoints": 12034,
+    "coverage": [
+      {
+        "label": "현대 한글 음절",
+        "detail": "11,172자 전체 · U+AC00–U+D7A3"
+      },
+      {
+        "label": "한글 호환 자모",
+        "detail": "94자 전체 · U+3131–U+318E"
+      },
+      {
+        "label": "기본 영문·숫자·기호",
+        "detail": "95자 전체 · U+0020–U+007E"
+      },
+      {
+        "label": "CJK 통합 한자",
+        "detail": "0 / 20,992자 · U+4E00–U+9FFF",
+        "unsupported": true
+      }
+    ]
+  },
+  {
+    "id": "asta-sans",
+    "family": "Asta Sans",
+    "category": "sans-serif",
+    "version": "5.3.0",
+    "package": "@fontsource-variable/asta-sans",
+    "archive": "https://registry.npmjs.org/@fontsource-variable/asta-sans/-/asta-sans-5.3.0.tgz",
+    "formats": ["woff2"],
+    "weights": [300, 400, 500, 600, 700, 800],
+    "cssFamily": "Asta Sans Variable",
+    "stylesheets": [
+      {
+        "file": "index.css",
+        "weight": "300 800"
+      }
+    ],
+    "codepoints": 12034,
+    "coverage": [
+      {
+        "label": "현대 한글 음절",
+        "detail": "11,172자 전체 · U+AC00–U+D7A3"
+      },
+      {
+        "label": "한글 호환 자모",
+        "detail": "94자 전체 · U+3131–U+318E"
+      },
+      {
+        "label": "기본 영문·숫자·기호",
+        "detail": "95자 전체 · U+0020–U+007E"
+      },
+      {
+        "label": "CJK 통합 한자",
+        "detail": "0 / 20,992자 · U+4E00–U+9FFF",
+        "unsupported": true
+      }
+    ]
+  },
+  {
+    "id": "bagel-fat-one",
+    "family": "Bagel Fat One",
+    "category": "display",
+    "version": "5.3.0",
+    "package": "@fontsource/bagel-fat-one",
+    "archive": "https://registry.npmjs.org/@fontsource/bagel-fat-one/-/bagel-fat-one-5.3.0.tgz",
+    "formats": ["woff2", "woff"],
+    "weights": [400],
+    "cssFamily": "Bagel Fat One",
+    "stylesheets": [
+      {
+        "file": "400.css",
+        "weight": "400"
+      }
+    ],
+    "codepoints": 3099,
+    "coverage": [
+      {
+        "label": "현대 한글 음절",
+        "detail": "2,783 / 11,172자 · U+AC00–U+D7A3"
+      },
+      {
+        "label": "한글 호환 자모",
+        "detail": "51 / 94자 · U+3131–U+318E"
+      },
+      {
+        "label": "기본 영문·숫자·기호",
+        "detail": "95자 전체 · U+0020–U+007E"
+      },
+      {
+        "label": "CJK 통합 한자",
+        "detail": "0 / 20,992자 · U+4E00–U+9FFF",
+        "unsupported": true
+      }
+    ]
+  },
+  {
+    "id": "black-and-white-picture",
+    "family": "Black And White Picture",
+    "category": "display",
+    "version": "5.3.0",
+    "package": "@fontsource/black-and-white-picture",
+    "archive": "https://registry.npmjs.org/@fontsource/black-and-white-picture/-/black-and-white-picture-5.3.0.tgz",
+    "formats": ["woff2", "woff"],
+    "weights": [400],
+    "cssFamily": "Black And White Picture",
+    "stylesheets": [
+      {
+        "file": "400.css",
+        "weight": "400"
+      }
+    ],
+    "codepoints": 11367,
+    "coverage": [
+      {
+        "label": "현대 한글 음절",
+        "detail": "11,172자 전체 · U+AC00–U+D7A3"
+      },
+      {
+        "label": "한글 호환 자모",
+        "detail": "93 / 94자 · U+3131–U+318E"
+      },
+      {
+        "label": "기본 영문·숫자·기호",
+        "detail": "94 / 95자 · U+0020–U+007E"
+      },
+      {
+        "label": "CJK 통합 한자",
+        "detail": "0 / 20,992자 · U+4E00–U+9FFF",
+        "unsupported": true
+      }
+    ]
+  },
+  {
+    "id": "black-han-sans",
+    "family": "Black Han Sans",
+    "category": "sans-serif",
+    "version": "5.3.0",
+    "package": "@fontsource/black-han-sans",
+    "archive": "https://registry.npmjs.org/@fontsource/black-han-sans/-/black-han-sans-5.3.0.tgz",
+    "formats": ["woff2", "woff"],
+    "weights": [400],
+    "cssFamily": "Black Han Sans",
+    "stylesheets": [
+      {
+        "file": "400.css",
+        "weight": "400"
+      }
+    ],
+    "codepoints": 2733,
+    "coverage": [
+      {
+        "label": "현대 한글 음절",
+        "detail": "2,581 / 11,172자 · U+AC00–U+D7A3"
+      },
+      {
+        "label": "한글 호환 자모",
+        "detail": "51 / 94자 · U+3131–U+318E"
+      },
+      {
+        "label": "기본 영문·숫자·기호",
+        "detail": "94 / 95자 · U+0020–U+007E"
+      },
+      {
+        "label": "CJK 통합 한자",
+        "detail": "0 / 20,992자 · U+4E00–U+9FFF",
+        "unsupported": true
+      }
+    ]
+  },
+  {
+    "id": "cute-font",
+    "family": "Cute Font",
+    "category": "display",
+    "version": "5.3.0",
+    "package": "@fontsource/cute-font",
+    "archive": "https://registry.npmjs.org/@fontsource/cute-font/-/cute-font-5.3.0.tgz",
+    "formats": ["woff2", "woff"],
+    "weights": [400],
+    "cssFamily": "Cute Font",
+    "stylesheets": [
+      {
+        "file": "400.css",
+        "weight": "400"
+      }
+    ],
+    "codepoints": 2523,
+    "coverage": [
+      {
+        "label": "현대 한글 음절",
+        "detail": "2,350 / 11,172자 · U+AC00–U+D7A3"
+      },
+      {
+        "label": "한글 호환 자모",
+        "detail": "51 / 94자 · U+3131–U+318E"
+      },
+      {
+        "label": "기본 영문·숫자·기호",
+        "detail": "94 / 95자 · U+0020–U+007E"
+      },
+      {
+        "label": "CJK 통합 한자",
+        "detail": "0 / 20,992자 · U+4E00–U+9FFF",
+        "unsupported": true
+      }
+    ]
+  },
+  {
+    "id": "diphylleia",
+    "family": "Diphylleia",
+    "category": "serif",
+    "version": "5.3.0",
+    "package": "@fontsource/diphylleia",
+    "archive": "https://registry.npmjs.org/@fontsource/diphylleia/-/diphylleia-5.3.0.tgz",
+    "formats": ["woff2", "woff"],
+    "weights": [400],
+    "cssFamily": "Diphylleia",
+    "stylesheets": [
+      {
+        "file": "400.css",
+        "weight": "400"
+      }
+    ],
+    "codepoints": 3108,
+    "coverage": [
+      {
+        "label": "현대 한글 음절",
+        "detail": "2,781 / 11,172자 · U+AC00–U+D7A3"
+      },
+      {
+        "label": "한글 호환 자모",
+        "detail": "50 / 94자 · U+3131–U+318E"
+      },
+      {
+        "label": "기본 영문·숫자·기호",
+        "detail": "95자 전체 · U+0020–U+007E"
+      },
+      {
+        "label": "CJK 통합 한자",
+        "detail": "0 / 20,992자 · U+4E00–U+9FFF",
+        "unsupported": true
+      }
+    ]
+  },
+  {
+    "id": "do-hyeon",
+    "family": "Do Hyeon",
+    "category": "sans-serif",
+    "version": "5.3.0",
+    "package": "@fontsource/do-hyeon",
+    "archive": "https://registry.npmjs.org/@fontsource/do-hyeon/-/do-hyeon-5.3.0.tgz",
+    "formats": ["woff2", "woff"],
+    "weights": [400],
+    "cssFamily": "Do Hyeon",
+    "stylesheets": [
+      {
+        "file": "400.css",
+        "weight": "400"
+      }
+    ],
+    "codepoints": 3093,
+    "coverage": [
+      {
+        "label": "현대 한글 음절",
+        "detail": "2,437 / 11,172자 · U+AC00–U+D7A3"
+      },
+      {
+        "label": "한글 호환 자모",
+        "detail": "93 / 94자 · U+3131–U+318E"
+      },
+      {
+        "label": "기본 영문·숫자·기호",
+        "detail": "95자 전체 · U+0020–U+007E"
+      },
+      {
+        "label": "CJK 통합 한자",
+        "detail": "0 / 20,992자 · U+4E00–U+9FFF",
+        "unsupported": true
+      }
+    ]
+  },
+  {
+    "id": "dokdo",
+    "family": "Dokdo",
+    "category": "display",
+    "version": "5.3.0",
+    "package": "@fontsource/dokdo",
+    "archive": "https://registry.npmjs.org/@fontsource/dokdo/-/dokdo-5.3.0.tgz",
+    "formats": ["woff2", "woff"],
+    "weights": [400],
+    "cssFamily": "Dokdo",
+    "stylesheets": [
+      {
+        "file": "400.css",
+        "weight": "400"
+      }
+    ],
+    "codepoints": 2599,
+    "coverage": [
+      {
+        "label": "현대 한글 음절",
+        "detail": "2,350 / 11,172자 · U+AC00–U+D7A3"
+      },
+      {
+        "label": "한글 호환 자모",
+        "detail": "51 / 94자 · U+3131–U+318E"
+      },
+      {
+        "label": "기본 영문·숫자·기호",
+        "detail": "94 / 95자 · U+0020–U+007E"
+      },
+      {
+        "label": "CJK 통합 한자",
+        "detail": "0 / 20,992자 · U+4E00–U+9FFF",
+        "unsupported": true
+      }
+    ]
+  },
+  {
+    "id": "dongle",
+    "family": "Dongle",
+    "category": "sans-serif",
+    "version": "5.3.0",
+    "package": "@fontsource/dongle",
+    "archive": "https://registry.npmjs.org/@fontsource/dongle/-/dongle-5.3.0.tgz",
+    "formats": ["woff2", "woff"],
+    "weights": [300, 400, 700],
+    "cssFamily": "Dongle",
+    "stylesheets": [
+      {
+        "file": "300.css",
+        "weight": "300"
+      },
+      {
+        "file": "400.css",
+        "weight": "400"
+      },
+      {
+        "file": "700.css",
+        "weight": "700"
+      }
+    ],
+    "codepoints": 12416,
+    "coverage": [
+      {
+        "label": "현대 한글 음절",
+        "detail": "11,172자 전체 · U+AC00–U+D7A3"
+      },
+      {
+        "label": "한글 호환 자모",
+        "detail": "93 / 94자 · U+3131–U+318E"
+      },
+      {
+        "label": "기본 영문·숫자·기호",
+        "detail": "95자 전체 · U+0020–U+007E"
+      },
+      {
+        "label": "CJK 통합 한자",
+        "detail": "0 / 20,992자 · U+4E00–U+9FFF",
+        "unsupported": true
+      }
+    ]
+  },
+  {
+    "id": "east-sea-dokdo",
+    "family": "East Sea Dokdo",
+    "category": "handwriting",
+    "version": "5.3.0",
+    "package": "@fontsource/east-sea-dokdo",
+    "archive": "https://registry.npmjs.org/@fontsource/east-sea-dokdo/-/east-sea-dokdo-5.3.0.tgz",
+    "formats": ["woff2", "woff"],
+    "weights": [400],
+    "cssFamily": "East Sea Dokdo",
+    "stylesheets": [
+      {
+        "file": "400.css",
+        "weight": "400"
+      }
+    ],
+    "codepoints": 3098,
+    "coverage": [
+      {
+        "label": "현대 한글 음절",
+        "detail": "2,484 / 11,172자 · U+AC00–U+D7A3"
+      },
+      {
+        "label": "한글 호환 자모",
+        "detail": "93 / 94자 · U+3131–U+318E"
+      },
+      {
+        "label": "기본 영문·숫자·기호",
+        "detail": "95자 전체 · U+0020–U+007E"
+      },
+      {
+        "label": "CJK 통합 한자",
+        "detail": "0 / 20,992자 · U+4E00–U+9FFF",
+        "unsupported": true
+      }
+    ]
+  },
+  {
+    "id": "gaegu",
+    "family": "Gaegu",
+    "category": "handwriting",
+    "version": "5.3.0",
+    "package": "@fontsource/gaegu",
+    "archive": "https://registry.npmjs.org/@fontsource/gaegu/-/gaegu-5.3.0.tgz",
+    "formats": ["woff2", "woff"],
+    "weights": [300, 400, 700],
+    "cssFamily": "Gaegu",
+    "stylesheets": [
+      {
+        "file": "300.css",
+        "weight": "300"
+      },
+      {
+        "file": "400.css",
+        "weight": "400"
+      },
+      {
+        "file": "700.css",
+        "weight": "700"
+      }
+    ],
+    "codepoints": 2593,
+    "coverage": [
+      {
+        "label": "현대 한글 음절",
+        "detail": "2,350 / 11,172자 · U+AC00–U+D7A3"
+      },
+      {
+        "label": "한글 호환 자모",
+        "detail": "51 / 94자 · U+3131–U+318E"
+      },
+      {
+        "label": "기본 영문·숫자·기호",
+        "detail": "94 / 95자 · U+0020–U+007E"
+      },
+      {
+        "label": "CJK 통합 한자",
+        "detail": "0 / 20,992자 · U+4E00–U+9FFF",
+        "unsupported": true
+      }
+    ]
+  },
+  {
+    "id": "gamja-flower",
+    "family": "Gamja Flower",
+    "category": "handwriting",
+    "version": "5.3.0",
+    "package": "@fontsource/gamja-flower",
+    "archive": "https://registry.npmjs.org/@fontsource/gamja-flower/-/gamja-flower-5.3.0.tgz",
+    "formats": ["woff2", "woff"],
+    "weights": [400],
+    "cssFamily": "Gamja Flower",
+    "stylesheets": [
+      {
+        "file": "400.css",
+        "weight": "400"
+      }
+    ],
+    "codepoints": 12020,
+    "coverage": [
+      {
+        "label": "현대 한글 음절",
+        "detail": "11,172자 전체 · U+AC00–U+D7A3"
+      },
+      {
+        "label": "한글 호환 자모",
+        "detail": "93 / 94자 · U+3131–U+318E"
+      },
+      {
+        "label": "기본 영문·숫자·기호",
+        "detail": "95자 전체 · U+0020–U+007E"
+      },
+      {
+        "label": "CJK 통합 한자",
+        "detail": "0 / 20,992자 · U+4E00–U+9FFF",
+        "unsupported": true
+      }
+    ]
+  },
+  {
+    "id": "gasoek-one",
+    "family": "Gasoek One",
+    "category": "sans-serif",
+    "version": "5.3.0",
+    "package": "@fontsource/gasoek-one",
+    "archive": "https://registry.npmjs.org/@fontsource/gasoek-one/-/gasoek-one-5.3.0.tgz",
+    "formats": ["woff2", "woff"],
+    "weights": [400],
+    "cssFamily": "Gasoek One",
+    "stylesheets": [
+      {
+        "file": "400.css",
+        "weight": "400"
+      }
+    ],
+    "codepoints": 3090,
+    "coverage": [
+      {
+        "label": "현대 한글 음절",
+        "detail": "2,780 / 11,172자 · U+AC00–U+D7A3"
+      },
+      {
+        "label": "한글 호환 자모",
+        "detail": "51 / 94자 · U+3131–U+318E"
+      },
+      {
+        "label": "기본 영문·숫자·기호",
+        "detail": "95자 전체 · U+0020–U+007E"
+      },
+      {
+        "label": "CJK 통합 한자",
+        "detail": "2 / 20,992자 · U+4E00–U+9FFF"
+      }
+    ]
+  },
+  {
+    "id": "gothic-a1",
+    "family": "Gothic A1",
+    "category": "sans-serif",
+    "version": "5.3.0",
+    "package": "@fontsource/gothic-a1",
+    "archive": "https://registry.npmjs.org/@fontsource/gothic-a1/-/gothic-a1-5.3.0.tgz",
+    "formats": ["woff2", "woff"],
+    "weights": [100, 200, 300, 400, 500, 600, 700, 800, 900],
+    "cssFamily": "Gothic A1",
+    "stylesheets": [
+      {
+        "file": "100.css",
+        "weight": "100"
+      },
+      {
+        "file": "200.css",
+        "weight": "200"
+      },
+      {
+        "file": "300.css",
+        "weight": "300"
+      },
+      {
+        "file": "400.css",
+        "weight": "400"
+      },
+      {
+        "file": "500.css",
+        "weight": "500"
+      },
+      {
+        "file": "600.css",
+        "weight": "600"
+      },
+      {
+        "file": "700.css",
+        "weight": "700"
+      },
+      {
+        "file": "800.css",
+        "weight": "800"
+      },
+      {
+        "file": "900.css",
+        "weight": "900"
+      }
+    ],
+    "codepoints": 13811,
+    "coverage": [
+      {
+        "label": "현대 한글 음절",
+        "detail": "11,172자 전체 · U+AC00–U+D7A3"
+      },
+      {
+        "label": "한글 호환 자모",
+        "detail": "94자 전체 · U+3131–U+318E"
+      },
+      {
+        "label": "기본 영문·숫자·기호",
+        "detail": "95자 전체 · U+0020–U+007E"
+      },
+      {
+        "label": "CJK 통합 한자",
+        "detail": "0 / 20,992자 · U+4E00–U+9FFF",
+        "unsupported": true
+      }
+    ]
+  },
+  {
+    "id": "gowun-batang",
+    "family": "Gowun Batang",
+    "category": "serif",
+    "version": "5.3.0",
+    "package": "@fontsource/gowun-batang",
+    "archive": "https://registry.npmjs.org/@fontsource/gowun-batang/-/gowun-batang-5.3.0.tgz",
+    "formats": ["woff2", "woff"],
+    "weights": [400, 700],
+    "cssFamily": "Gowun Batang",
+    "stylesheets": [
+      {
+        "file": "400.css",
+        "weight": "400"
+      },
+      {
+        "file": "700.css",
+        "weight": "700"
+      }
+    ],
+    "codepoints": 12416,
+    "coverage": [
+      {
+        "label": "현대 한글 음절",
+        "detail": "11,172자 전체 · U+AC00–U+D7A3"
+      },
+      {
+        "label": "한글 호환 자모",
+        "detail": "94자 전체 · U+3131–U+318E"
+      },
+      {
+        "label": "기본 영문·숫자·기호",
+        "detail": "95자 전체 · U+0020–U+007E"
+      },
+      {
+        "label": "CJK 통합 한자",
+        "detail": "0 / 20,992자 · U+4E00–U+9FFF",
+        "unsupported": true
+      }
+    ]
+  },
+  {
+    "id": "gowun-dodum",
+    "family": "Gowun Dodum",
+    "category": "sans-serif",
+    "version": "5.3.0",
+    "package": "@fontsource/gowun-dodum",
+    "archive": "https://registry.npmjs.org/@fontsource/gowun-dodum/-/gowun-dodum-5.3.0.tgz",
+    "formats": ["woff2", "woff"],
+    "weights": [400],
+    "cssFamily": "Gowun Dodum",
+    "stylesheets": [
+      {
+        "file": "400.css",
+        "weight": "400"
+      }
+    ],
+    "codepoints": 12416,
+    "coverage": [
+      {
+        "label": "현대 한글 음절",
+        "detail": "11,172자 전체 · U+AC00–U+D7A3"
+      },
+      {
+        "label": "한글 호환 자모",
+        "detail": "94자 전체 · U+3131–U+318E"
+      },
+      {
+        "label": "기본 영문·숫자·기호",
+        "detail": "95자 전체 · U+0020–U+007E"
+      },
+      {
+        "label": "CJK 통합 한자",
+        "detail": "0 / 20,992자 · U+4E00–U+9FFF",
+        "unsupported": true
+      }
+    ]
+  },
+  {
+    "id": "grandiflora-one",
+    "family": "Grandiflora One",
+    "category": "serif",
+    "version": "5.3.0",
+    "package": "@fontsource/grandiflora-one",
+    "archive": "https://registry.npmjs.org/@fontsource/grandiflora-one/-/grandiflora-one-5.3.0.tgz",
+    "formats": ["woff2", "woff"],
+    "weights": [400],
+    "cssFamily": "Grandiflora One",
+    "stylesheets": [
+      {
+        "file": "400.css",
+        "weight": "400"
+      }
+    ],
+    "codepoints": 3211,
+    "coverage": [
+      {
+        "label": "현대 한글 음절",
+        "detail": "2,787 / 11,172자 · U+AC00–U+D7A3"
+      },
+      {
+        "label": "한글 호환 자모",
+        "detail": "51 / 94자 · U+3131–U+318E"
+      },
+      {
+        "label": "기본 영문·숫자·기호",
+        "detail": "95자 전체 · U+0020–U+007E"
+      },
+      {
+        "label": "CJK 통합 한자",
+        "detail": "0 / 20,992자 · U+4E00–U+9FFF",
+        "unsupported": true
+      }
+    ]
+  },
+  {
+    "id": "gugi",
+    "family": "Gugi",
+    "category": "display",
+    "version": "5.3.0",
+    "package": "@fontsource/gugi",
+    "archive": "https://registry.npmjs.org/@fontsource/gugi/-/gugi-5.3.0.tgz",
+    "formats": ["woff2", "woff"],
+    "weights": [400],
+    "cssFamily": "Gugi",
+    "stylesheets": [
+      {
+        "file": "400.css",
+        "weight": "400"
+      }
+    ],
+    "codepoints": 2494,
+    "coverage": [
+      {
+        "label": "현대 한글 음절",
+        "detail": "2,350 / 11,172자 · U+AC00–U+D7A3"
+      },
+      {
+        "label": "한글 호환 자모",
+        "detail": "51 / 94자 · U+3131–U+318E"
+      },
+      {
+        "label": "기본 영문·숫자·기호",
+        "detail": "93 / 95자 · U+0020–U+007E"
+      },
+      {
+        "label": "CJK 통합 한자",
+        "detail": "0 / 20,992자 · U+4E00–U+9FFF",
+        "unsupported": true
+      }
+    ]
+  },
+  {
+    "id": "hahmlet",
+    "family": "Hahmlet",
+    "category": "serif",
+    "version": "5.3.0",
+    "package": "@fontsource-variable/hahmlet",
+    "archive": "https://registry.npmjs.org/@fontsource-variable/hahmlet/-/hahmlet-5.3.0.tgz",
+    "formats": ["woff2"],
+    "weights": [100, 200, 300, 400, 500, 600, 700, 800, 900],
+    "cssFamily": "Hahmlet Variable",
+    "stylesheets": [
+      {
+        "file": "index.css",
+        "weight": "100 900"
+      }
+    ],
+    "codepoints": 3562,
+    "coverage": [
+      {
+        "label": "현대 한글 음절",
+        "detail": "2,788 / 11,172자 · U+AC00–U+D7A3"
+      },
+      {
+        "label": "한글 호환 자모",
+        "detail": "93 / 94자 · U+3131–U+318E"
+      },
+      {
+        "label": "기본 영문·숫자·기호",
+        "detail": "95자 전체 · U+0020–U+007E"
+      },
+      {
+        "label": "CJK 통합 한자",
+        "detail": "0 / 20,992자 · U+4E00–U+9FFF",
+        "unsupported": true
+      }
+    ]
+  },
+  {
+    "id": "hi-melody",
+    "family": "Hi Melody",
+    "category": "handwriting",
+    "version": "5.3.0",
+    "package": "@fontsource/hi-melody",
+    "archive": "https://registry.npmjs.org/@fontsource/hi-melody/-/hi-melody-5.3.0.tgz",
+    "formats": ["woff2", "woff"],
+    "weights": [400],
+    "cssFamily": "Hi Melody",
+    "stylesheets": [
+      {
+        "file": "400.css",
+        "weight": "400"
+      }
+    ],
+    "codepoints": 12102,
+    "coverage": [
+      {
+        "label": "현대 한글 음절",
+        "detail": "11,172자 전체 · U+AC00–U+D7A3"
+      },
+      {
+        "label": "한글 호환 자모",
+        "detail": "93 / 94자 · U+3131–U+318E"
+      },
+      {
+        "label": "기본 영문·숫자·기호",
+        "detail": "95자 전체 · U+0020–U+007E"
+      },
+      {
+        "label": "CJK 통합 한자",
+        "detail": "0 / 20,992자 · U+4E00–U+9FFF",
+        "unsupported": true
+      }
+    ]
+  },
+  {
+    "id": "ibm-plex-sans-kr",
+    "family": "IBM Plex Sans KR",
+    "category": "sans-serif",
+    "version": "5.3.0",
+    "package": "@fontsource/ibm-plex-sans-kr",
+    "archive": "https://registry.npmjs.org/@fontsource/ibm-plex-sans-kr/-/ibm-plex-sans-kr-5.3.0.tgz",
+    "formats": ["woff2", "woff"],
+    "weights": [100, 200, 300, 400, 500, 600, 700],
+    "cssFamily": "IBM Plex Sans KR",
+    "stylesheets": [
+      {
+        "file": "100.css",
+        "weight": "100"
+      },
+      {
+        "file": "200.css",
+        "weight": "200"
+      },
+      {
+        "file": "300.css",
+        "weight": "300"
+      },
+      {
+        "file": "400.css",
+        "weight": "400"
+      },
+      {
+        "file": "500.css",
+        "weight": "500"
+      },
+      {
+        "file": "600.css",
+        "weight": "600"
+      },
+      {
+        "file": "700.css",
+        "weight": "700"
+      }
+    ],
+    "codepoints": 12030,
+    "coverage": [
+      {
+        "label": "현대 한글 음절",
+        "detail": "11,172자 전체 · U+AC00–U+D7A3"
+      },
+      {
+        "label": "한글 호환 자모",
+        "detail": "94자 전체 · U+3131–U+318E"
+      },
+      {
+        "label": "기본 영문·숫자·기호",
+        "detail": "95자 전체 · U+0020–U+007E"
+      },
+      {
+        "label": "CJK 통합 한자",
+        "detail": "0 / 20,992자 · U+4E00–U+9FFF",
+        "unsupported": true
+      }
+    ]
+  },
+  {
+    "id": "jua",
+    "family": "Jua",
+    "category": "sans-serif",
+    "version": "5.3.0",
+    "package": "@fontsource/jua",
+    "archive": "https://registry.npmjs.org/@fontsource/jua/-/jua-5.3.0.tgz",
+    "formats": ["woff2", "woff"],
+    "weights": [400],
+    "cssFamily": "Jua",
+    "stylesheets": [
+      {
+        "file": "400.css",
+        "weight": "400"
+      }
+    ],
+    "codepoints": 2519,
+    "coverage": [
+      {
+        "label": "현대 한글 음절",
+        "detail": "2,367 / 11,172자 · U+AC00–U+D7A3"
+      },
+      {
+        "label": "한글 호환 자모",
+        "detail": "51 / 94자 · U+3131–U+318E"
+      },
+      {
+        "label": "기본 영문·숫자·기호",
+        "detail": "94 / 95자 · U+0020–U+007E"
+      },
+      {
+        "label": "CJK 통합 한자",
+        "detail": "0 / 20,992자 · U+4E00–U+9FFF",
+        "unsupported": true
+      }
+    ]
+  },
+  {
+    "id": "kirang-haerang",
+    "family": "Kirang Haerang",
+    "category": "display",
+    "version": "5.3.0",
+    "package": "@fontsource/kirang-haerang",
+    "archive": "https://registry.npmjs.org/@fontsource/kirang-haerang/-/kirang-haerang-5.3.0.tgz",
+    "formats": ["woff2", "woff"],
+    "weights": [400],
+    "cssFamily": "Kirang Haerang",
+    "stylesheets": [
+      {
+        "file": "400.css",
+        "weight": "400"
+      }
+    ],
+    "codepoints": 3158,
+    "coverage": [
+      {
+        "label": "현대 한글 음절",
+        "detail": "2,479 / 11,172자 · U+AC00–U+D7A3"
+      },
+      {
+        "label": "한글 호환 자모",
+        "detail": "93 / 94자 · U+3131–U+318E"
+      },
+      {
+        "label": "기본 영문·숫자·기호",
+        "detail": "94 / 95자 · U+0020–U+007E"
+      },
+      {
+        "label": "CJK 통합 한자",
+        "detail": "0 / 20,992자 · U+4E00–U+9FFF",
+        "unsupported": true
+      }
+    ]
+  },
+  {
+    "id": "moirai-one",
+    "family": "Moirai One",
+    "category": "display",
+    "version": "5.3.0",
+    "package": "@fontsource/moirai-one",
+    "archive": "https://registry.npmjs.org/@fontsource/moirai-one/-/moirai-one-5.3.0.tgz",
+    "formats": ["woff2", "woff"],
+    "weights": [400],
+    "cssFamily": "Moirai One",
+    "stylesheets": [
+      {
+        "file": "400.css",
+        "weight": "400"
+      }
+    ],
+    "codepoints": 3199,
+    "coverage": [
+      {
+        "label": "현대 한글 음절",
+        "detail": "2,780 / 11,172자 · U+AC00–U+D7A3"
+      },
+      {
+        "label": "한글 호환 자모",
+        "detail": "51 / 94자 · U+3131–U+318E"
+      },
+      {
+        "label": "기본 영문·숫자·기호",
+        "detail": "95자 전체 · U+0020–U+007E"
+      },
+      {
+        "label": "CJK 통합 한자",
+        "detail": "0 / 20,992자 · U+4E00–U+9FFF",
+        "unsupported": true
+      }
+    ]
+  },
+  {
+    "id": "nanum-brush-script",
+    "family": "Nanum Brush Script",
+    "category": "handwriting",
+    "version": "5.3.0",
+    "package": "@fontsource/nanum-brush-script",
+    "archive": "https://registry.npmjs.org/@fontsource/nanum-brush-script/-/nanum-brush-script-5.3.0.tgz",
+    "formats": ["woff2", "woff"],
+    "weights": [400],
+    "cssFamily": "Nanum Brush Script",
+    "stylesheets": [
+      {
+        "file": "400.css",
+        "weight": "400"
+      }
+    ],
+    "codepoints": 11789,
+    "coverage": [
+      {
+        "label": "현대 한글 음절",
+        "detail": "11,172자 전체 · U+AC00–U+D7A3"
+      },
+      {
+        "label": "한글 호환 자모",
+        "detail": "93 / 94자 · U+3131–U+318E"
+      },
+      {
+        "label": "기본 영문·숫자·기호",
+        "detail": "95자 전체 · U+0020–U+007E"
+      },
+      {
+        "label": "CJK 통합 한자",
+        "detail": "0 / 20,992자 · U+4E00–U+9FFF",
+        "unsupported": true
+      }
+    ]
+  },
+  {
+    "id": "nanum-gothic",
+    "family": "Nanum Gothic",
+    "category": "sans-serif",
+    "version": "5.3.0",
+    "package": "@fontsource/nanum-gothic",
+    "archive": "https://registry.npmjs.org/@fontsource/nanum-gothic/-/nanum-gothic-5.3.0.tgz",
+    "formats": ["woff2", "woff"],
+    "weights": [400, 700, 800],
+    "cssFamily": "Nanum Gothic",
+    "stylesheets": [
+      {
+        "file": "400.css",
+        "weight": "400"
+      },
+      {
+        "file": "700.css",
+        "weight": "700"
+      },
+      {
+        "file": "800.css",
+        "weight": "800"
+      }
+    ],
+    "codepoints": 11825,
+    "coverage": [
+      {
+        "label": "현대 한글 음절",
+        "detail": "11,172자 전체 · U+AC00–U+D7A3"
+      },
+      {
+        "label": "한글 호환 자모",
+        "detail": "93 / 94자 · U+3131–U+318E"
+      },
+      {
+        "label": "기본 영문·숫자·기호",
+        "detail": "95자 전체 · U+0020–U+007E"
+      },
+      {
+        "label": "CJK 통합 한자",
+        "detail": "0 / 20,992자 · U+4E00–U+9FFF",
+        "unsupported": true
+      }
+    ]
+  },
+  {
+    "id": "nanum-gothic-coding",
+    "family": "Nanum Gothic Coding",
+    "category": "handwriting",
+    "version": "5.3.0",
+    "package": "@fontsource/nanum-gothic-coding",
+    "archive": "https://registry.npmjs.org/@fontsource/nanum-gothic-coding/-/nanum-gothic-coding-5.3.0.tgz",
+    "formats": ["woff2", "woff"],
+    "weights": [400, 700],
+    "cssFamily": "Nanum Gothic Coding",
+    "stylesheets": [
+      {
+        "file": "400.css",
+        "weight": "400"
+      },
+      {
+        "file": "700.css",
+        "weight": "700"
+      }
+    ],
+    "codepoints": 12411,
+    "coverage": [
+      {
+        "label": "현대 한글 음절",
+        "detail": "11,172자 전체 · U+AC00–U+D7A3"
+      },
+      {
+        "label": "한글 호환 자모",
+        "detail": "94자 전체 · U+3131–U+318E"
+      },
+      {
+        "label": "기본 영문·숫자·기호",
+        "detail": "95자 전체 · U+0020–U+007E"
+      },
+      {
+        "label": "CJK 통합 한자",
+        "detail": "0 / 20,992자 · U+4E00–U+9FFF",
+        "unsupported": true
+      }
+    ]
+  },
+  {
+    "id": "nanum-myeongjo",
+    "family": "Nanum Myeongjo",
+    "category": "serif",
+    "version": "5.3.0",
+    "package": "@fontsource/nanum-myeongjo",
+    "archive": "https://registry.npmjs.org/@fontsource/nanum-myeongjo/-/nanum-myeongjo-5.3.0.tgz",
+    "formats": ["woff2", "woff"],
+    "weights": [400, 700, 800],
+    "cssFamily": "Nanum Myeongjo",
+    "stylesheets": [
+      {
+        "file": "400.css",
+        "weight": "400"
+      },
+      {
+        "file": "700.css",
+        "weight": "700"
+      },
+      {
+        "file": "800.css",
+        "weight": "800"
+      }
+    ],
+    "codepoints": 11882,
+    "coverage": [
+      {
+        "label": "현대 한글 음절",
+        "detail": "11,172자 전체 · U+AC00–U+D7A3"
+      },
+      {
+        "label": "한글 호환 자모",
+        "detail": "93 / 94자 · U+3131–U+318E"
+      },
+      {
+        "label": "기본 영문·숫자·기호",
+        "detail": "95자 전체 · U+0020–U+007E"
+      },
+      {
+        "label": "CJK 통합 한자",
+        "detail": "0 / 20,992자 · U+4E00–U+9FFF",
+        "unsupported": true
+      }
+    ]
+  },
+  {
+    "id": "nanum-pen-script",
+    "family": "Nanum Pen Script",
+    "category": "handwriting",
+    "version": "5.3.0",
+    "package": "@fontsource/nanum-pen-script",
+    "archive": "https://registry.npmjs.org/@fontsource/nanum-pen-script/-/nanum-pen-script-5.3.0.tgz",
+    "formats": ["woff2", "woff"],
+    "weights": [400],
+    "cssFamily": "Nanum Pen Script",
+    "stylesheets": [
+      {
+        "file": "400.css",
+        "weight": "400"
+      }
+    ],
+    "codepoints": 11742,
+    "coverage": [
+      {
+        "label": "현대 한글 음절",
+        "detail": "11,172자 전체 · U+AC00–U+D7A3"
+      },
+      {
+        "label": "한글 호환 자모",
+        "detail": "93 / 94자 · U+3131–U+318E"
+      },
+      {
+        "label": "기본 영문·숫자·기호",
+        "detail": "95자 전체 · U+0020–U+007E"
+      },
+      {
+        "label": "CJK 통합 한자",
+        "detail": "0 / 20,992자 · U+4E00–U+9FFF",
+        "unsupported": true
+      }
+    ]
+  },
+  {
+    "id": "noto-sans-kr",
+    "family": "Noto Sans KR",
+    "category": "sans-serif",
+    "version": "5.3.1",
+    "package": "@fontsource-variable/noto-sans-kr",
+    "archive": "https://registry.npmjs.org/@fontsource-variable/noto-sans-kr/-/noto-sans-kr-5.3.1.tgz",
+    "formats": ["woff2"],
+    "weights": [100, 200, 300, 400, 500, 600, 700, 800, 900],
+    "cssFamily": "Noto Sans KR Variable",
+    "stylesheets": [
+      {
+        "file": "index.css",
+        "weight": "100 900"
+      }
+    ],
+    "codepoints": 17647,
+    "coverage": [
+      {
+        "label": "현대 한글 음절",
+        "detail": "11,172자 전체 · U+AC00–U+D7A3"
+      },
+      {
+        "label": "한글 호환 자모",
+        "detail": "94자 전체 · U+3131–U+318E"
+      },
+      {
+        "label": "기본 영문·숫자·기호",
+        "detail": "95자 전체 · U+0020–U+007E"
+      },
+      {
+        "label": "CJK 통합 한자",
+        "detail": "4,619 / 20,992자 · U+4E00–U+9FFF"
+      }
+    ]
+  },
+  {
+    "id": "noto-serif-kr",
+    "family": "Noto Serif KR",
+    "category": "serif",
+    "version": "5.3.1",
+    "package": "@fontsource-variable/noto-serif-kr",
+    "archive": "https://registry.npmjs.org/@fontsource-variable/noto-serif-kr/-/noto-serif-kr-5.3.1.tgz",
+    "formats": ["woff2"],
+    "weights": [200, 300, 400, 500, 600, 700, 800, 900],
+    "cssFamily": "Noto Serif KR Variable",
+    "stylesheets": [
+      {
+        "file": "index.css",
+        "weight": "200 900"
+      }
+    ],
+    "codepoints": 17645,
+    "coverage": [
+      {
+        "label": "현대 한글 음절",
+        "detail": "11,172자 전체 · U+AC00–U+D7A3"
+      },
+      {
+        "label": "한글 호환 자모",
+        "detail": "94자 전체 · U+3131–U+318E"
+      },
+      {
+        "label": "기본 영문·숫자·기호",
+        "detail": "95자 전체 · U+0020–U+007E"
+      },
+      {
+        "label": "CJK 통합 한자",
+        "detail": "4,620 / 20,992자 · U+4E00–U+9FFF"
+      }
+    ]
+  },
+  {
+    "id": "orbit",
+    "family": "Orbit",
+    "category": "sans-serif",
+    "version": "5.3.0",
+    "package": "@fontsource/orbit",
+    "archive": "https://registry.npmjs.org/@fontsource/orbit/-/orbit-5.3.0.tgz",
+    "formats": ["woff2", "woff"],
+    "weights": [400],
+    "cssFamily": "Orbit",
+    "stylesheets": [
+      {
+        "file": "400.css",
+        "weight": "400"
+      }
+    ],
+    "codepoints": 3227,
+    "coverage": [
+      {
+        "label": "현대 한글 음절",
+        "detail": "2,780 / 11,172자 · U+AC00–U+D7A3"
+      },
+      {
+        "label": "한글 호환 자모",
+        "detail": "51 / 94자 · U+3131–U+318E"
+      },
+      {
+        "label": "기본 영문·숫자·기호",
+        "detail": "95자 전체 · U+0020–U+007E"
+      },
+      {
+        "label": "CJK 통합 한자",
+        "detail": "0 / 20,992자 · U+4E00–U+9FFF",
+        "unsupported": true
+      }
+    ]
+  },
+  {
+    "id": "poor-story",
+    "family": "Poor Story",
+    "category": "display",
+    "version": "5.3.0",
+    "package": "@fontsource/poor-story",
+    "archive": "https://registry.npmjs.org/@fontsource/poor-story/-/poor-story-5.3.0.tgz",
+    "formats": ["woff2", "woff"],
+    "weights": [400],
+    "cssFamily": "Poor Story",
+    "stylesheets": [
+      {
+        "file": "400.css",
+        "weight": "400"
+      }
+    ],
+    "codepoints": 11723,
+    "coverage": [
+      {
+        "label": "현대 한글 음절",
+        "detail": "11,172자 전체 · U+AC00–U+D7A3"
+      },
+      {
+        "label": "한글 호환 자모",
+        "detail": "93 / 94자 · U+3131–U+318E"
+      },
+      {
+        "label": "기본 영문·숫자·기호",
+        "detail": "95자 전체 · U+0020–U+007E"
+      },
+      {
+        "label": "CJK 통합 한자",
+        "detail": "0 / 20,992자 · U+4E00–U+9FFF",
+        "unsupported": true
+      }
+    ]
+  },
+  {
+    "id": "single-day",
+    "family": "Single Day",
+    "category": "display",
+    "version": "5.3.1",
+    "package": "@fontsource/single-day",
+    "archive": "https://registry.npmjs.org/@fontsource/single-day/-/single-day-5.3.1.tgz",
+    "formats": ["woff2", "woff"],
+    "weights": [400],
+    "cssFamily": "Single Day",
+    "stylesheets": [
+      {
+        "file": "400.css",
+        "weight": "400"
+      }
+    ],
+    "codepoints": 11465,
+    "coverage": [
+      {
+        "label": "현대 한글 음절",
+        "detail": "11,172자 전체 · U+AC00–U+D7A3"
+      },
+      {
+        "label": "한글 호환 자모",
+        "detail": "93 / 94자 · U+3131–U+318E"
+      },
+      {
+        "label": "기본 영문·숫자·기호",
+        "detail": "95자 전체 · U+0020–U+007E"
+      },
+      {
+        "label": "CJK 통합 한자",
+        "detail": "0 / 20,992자 · U+4E00–U+9FFF",
+        "unsupported": true
+      }
+    ]
+  },
+  {
+    "id": "song-myung",
+    "family": "Song Myung",
+    "category": "serif",
+    "version": "5.3.1",
+    "package": "@fontsource/song-myung",
+    "archive": "https://registry.npmjs.org/@fontsource/song-myung/-/song-myung-5.3.1.tgz",
+    "formats": ["woff2", "woff"],
+    "weights": [400],
+    "cssFamily": "Song Myung",
+    "stylesheets": [
+      {
+        "file": "400.css",
+        "weight": "400"
+      }
+    ],
+    "codepoints": 2615,
+    "coverage": [
+      {
+        "label": "현대 한글 음절",
+        "detail": "2,350 / 11,172자 · U+AC00–U+D7A3"
+      },
+      {
+        "label": "한글 호환 자모",
+        "detail": "93 / 94자 · U+3131–U+318E"
+      },
+      {
+        "label": "기본 영문·숫자·기호",
+        "detail": "94 / 95자 · U+0020–U+007E"
+      },
+      {
+        "label": "CJK 통합 한자",
+        "detail": "0 / 20,992자 · U+4E00–U+9FFF",
+        "unsupported": true
+      }
+    ]
+  },
+  {
+    "id": "stylish",
+    "family": "Stylish",
+    "category": "sans-serif",
+    "version": "5.3.1",
+    "package": "@fontsource/stylish",
+    "archive": "https://registry.npmjs.org/@fontsource/stylish/-/stylish-5.3.1.tgz",
+    "formats": ["woff2", "woff"],
+    "weights": [400],
+    "cssFamily": "Stylish",
+    "stylesheets": [
+      {
+        "file": "400.css",
+        "weight": "400"
+      }
+    ],
+    "codepoints": 11369,
+    "coverage": [
+      {
+        "label": "현대 한글 음절",
+        "detail": "11,172자 전체 · U+AC00–U+D7A3"
+      },
+      {
+        "label": "한글 호환 자모",
+        "detail": "93 / 94자 · U+3131–U+318E"
+      },
+      {
+        "label": "기본 영문·숫자·기호",
+        "detail": "94 / 95자 · U+0020–U+007E"
+      },
+      {
+        "label": "CJK 통합 한자",
+        "detail": "0 / 20,992자 · U+4E00–U+9FFF",
+        "unsupported": true
+      }
+    ]
+  },
+  {
+    "id": "sunflower",
+    "family": "Sunflower",
+    "category": "sans-serif",
+    "version": "5.3.1",
+    "package": "@fontsource/sunflower",
+    "archive": "https://registry.npmjs.org/@fontsource/sunflower/-/sunflower-5.3.1.tgz",
+    "formats": ["woff2", "woff"],
+    "weights": [300, 500, 700],
+    "cssFamily": "Sunflower",
+    "stylesheets": [
+      {
+        "file": "300.css",
+        "weight": "300"
+      },
+      {
+        "file": "500.css",
+        "weight": "500"
+      },
+      {
+        "file": "700.css",
+        "weight": "700"
+      }
+    ],
+    "codepoints": 2504,
+    "coverage": [
+      {
+        "label": "현대 한글 음절",
+        "detail": "2,350 / 11,172자 · U+AC00–U+D7A3"
+      },
+      {
+        "label": "한글 호환 자모",
+        "detail": "51 / 94자 · U+3131–U+318E"
+      },
+      {
+        "label": "기본 영문·숫자·기호",
+        "detail": "94 / 95자 · U+0020–U+007E"
+      },
+      {
+        "label": "CJK 통합 한자",
+        "detail": "0 / 20,992자 · U+4E00–U+9FFF",
+        "unsupported": true
+      }
+    ]
+  },
+  {
+    "id": "yeon-sung",
+    "family": "Yeon Sung",
+    "category": "display",
+    "version": "5.3.0",
+    "package": "@fontsource/yeon-sung",
+    "archive": "https://registry.npmjs.org/@fontsource/yeon-sung/-/yeon-sung-5.3.0.tgz",
+    "formats": ["woff2", "woff"],
+    "weights": [400],
+    "cssFamily": "Yeon Sung",
+    "stylesheets": [
+      {
+        "file": "400.css",
+        "weight": "400"
+      }
+    ],
+    "codepoints": 3119,
+    "coverage": [
+      {
+        "label": "현대 한글 음절",
+        "detail": "2,436 / 11,172자 · U+AC00–U+D7A3"
+      },
+      {
+        "label": "한글 호환 자모",
+        "detail": "93 / 94자 · U+3131–U+318E"
+      },
+      {
+        "label": "기본 영문·숫자·기호",
+        "detail": "95자 전체 · U+0020–U+007E"
+      },
+      {
+        "label": "CJK 통합 한자",
+        "detail": "0 / 20,992자 · U+4E00–U+9FFF",
+        "unsupported": true
+      }
+    ]
+  }
+]

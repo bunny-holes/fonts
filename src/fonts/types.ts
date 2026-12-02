@@ -1,16 +1,23 @@
 interface Coverage {
   label: string;
   detail: string;
-  unsupported?: true;
+  unsupported?: boolean;
 }
 
-type UsageStatus = "conditional" | "prohibited" | "required" | "unverified";
+type UsageStatus = "allowed" | "conditional" | "prohibited" | "required" | "unverified";
 export type UsageTopic = "commercial" | "modification" | "sale" | "copyright" | "unverified";
 
 export interface UsageTerms {
+  spdx?: string;
   summary: readonly { topic: UsageTopic; text: string; status: UsageStatus }[];
   rules: readonly { text: string; status: "prohibited" | "required" }[];
   reference: { name: string; href: string };
+}
+
+export interface WebFont {
+  family: string;
+  package: string;
+  stylesheets: readonly { weight: string; url: string; importPath: string }[];
 }
 
 export interface FontFamily {
@@ -27,6 +34,7 @@ export interface FontFamily {
   formats: readonly string[];
   source: string;
   usageTerms?: UsageTerms;
+  webfont?: WebFont;
   weights: readonly { label: string; value: number }[];
   codepoints: number;
   coverage: readonly Coverage[];

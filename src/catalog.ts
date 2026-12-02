@@ -1,4 +1,5 @@
 import { arita } from "./fonts/arita";
+import { fontsourceKorean } from "./fonts/fontsource";
 import type { FontFamily } from "./fonts/types";
 
 export interface CatalogFilters {
@@ -7,7 +8,7 @@ export interface CatalogFilters {
   style: string;
 }
 
-export const catalog: readonly FontFamily[] = [...arita];
+export const catalog: readonly FontFamily[] = [...arita, ...fontsourceKorean];
 export const scripts = [...new Set(catalog.map((font) => font.script))];
 export const styles = [...new Set(catalog.map((font) => font.style))];
 
@@ -22,7 +23,10 @@ function toSearchKey(value: string) {
 const searchIndex = catalog.map((font) => ({
   font,
   keys: [font.id, font.name, font.family, font.publisher, font.script, font.style].map(toSearchKey),
-  aliases: (font.aliases ?? []).map(toSearchKey),
+  aliases: (font.aliases ?? []).flatMap((alias) => [
+    toSearchKey(alias),
+    ...alias.split(/\s+/u).map(toSearchKey),
+  ]),
 }));
 
 export function searchFonts({ query, script, style }: CatalogFilters) {
