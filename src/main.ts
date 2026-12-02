@@ -10,6 +10,12 @@ if (!Object.hasOwn(HTMLElement.prototype, "popover")) {
   void import("@oddbird/popover-polyfill");
 }
 
+if (!Object.hasOwn(HTMLElement.prototype, "focusGroup")) {
+  void import("@microsoft/focusgroup-polyfill").then(({ polyfillBodyAndObserve }) =>
+    polyfillBodyAndObserve(),
+  );
+}
+
 const target = document.getElementById("app");
 
 if (!target) {
