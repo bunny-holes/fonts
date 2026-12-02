@@ -96,7 +96,7 @@
               <div class="flex items-center gap-2">
                 <p class="truncate font-semibold text-surface-50">{font.name}</p>
                 <span class="badge shrink-0 preset-tonal-surface">
-                  {font.downloads?.webfonts ? "웹폰트" : "원본 TTF"}
+                  {font.downloads?.webfonts ? "WOFF2 동적 서브셋" : "TTF 원본"}
                 </span>
               </div>
               <p class="truncate text-xs text-surface-400">

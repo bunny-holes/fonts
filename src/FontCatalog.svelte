@@ -13,6 +13,7 @@
     catalogHref,
     catalogPageSize,
     emptyCatalogFilters,
+    fontSpec,
     kinds,
     licenses,
     scripts,
@@ -322,6 +323,7 @@
     <ul bind:this={grid} class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3" role="list">
       {#each visibleResults as font, index (font.id)}
         {@const inCart = cartIds.has(font.id)}
+        {@const spec = fontSpec(font)}
         <li class="flex" data-font-card="" data-deferred-card={index >= 6 ? "" : undefined}>
           <article
             class={[
@@ -342,7 +344,7 @@
               decoding="async"
             />
 
-            <div class="flex flex-1 flex-col gap-2 px-4 pt-3.5 pb-3">
+            <div class="flex flex-1 flex-col gap-2.5 px-4 pt-3.5 pb-3">
               <div class="flex items-start justify-between gap-2">
                 <h2 class="text-lg font-bold tracking-tight text-surface-50">
                   <a
@@ -353,16 +355,17 @@
                     {font.name}
                   </a>
                 </h2>
-                {#if font.webfont?.weightRange}
-                  <span class="badge shrink-0 preset-tonal-primary">
+                <span
+                  class={[
+                    "badge shrink-0 tabular-nums",
+                    spec.variable ? "preset-tonal-primary" : "preset-tonal-surface",
+                  ]}
+                >
+                  {#if spec.variable}
                     <Sparkles size={11} aria-hidden="true" />
-                    가변
-                  </span>
-                {:else if font.webfont}
-                  <span class="badge shrink-0 preset-tonal-surface">웹폰트</span>
-                {:else if font.downloads?.original}
-                  <span class="badge shrink-0 preset-tonal-surface">원본 TTF</span>
-                {/if}
+                  {/if}
+                  {spec.weightSummary}
+                </span>
               </div>
 
               <p class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-surface-400">
@@ -370,6 +373,17 @@
                 <span aria-hidden="true">·</span>
                 <span>{font.script} · {font.style}</span>
               </p>
+
+              <div class="mt-auto flex flex-wrap items-center gap-1.5 pt-0.5">
+                {#if spec.dynamicSubset}
+                  <span class="badge preset-tonal-primary">WOFF2 · 동적 서브셋</span>
+                {/if}
+                {#each spec.desktopFormats as fmt (fmt)}
+                  <span class="badge border border-surface-700 preset-tonal-surface">
+                    {spec.dynamicSubset ? fmt : `${fmt} 원본`}
+                  </span>
+                {/each}
+              </div>
             </div>
 
             <footer

@@ -2,6 +2,7 @@ import {
   catalog,
   catalogHref,
   catalogPageSize,
+  fontSpec,
   kinds,
   licenses,
   readCatalogFilters,
@@ -68,13 +69,17 @@ function renderCatalog(filters: CatalogFilters, page: number, images: FontImageM
   const cards = visible
     .map((font, index) => {
       const thumb = images[font.id]?.thumbnail;
-      const badge = font.webfont?.weightRange
-        ? `<span class="badge shrink-0 preset-tonal-primary">가변</span>`
-        : font.webfont
-          ? `<span class="badge shrink-0 preset-tonal-surface">웹폰트</span>`
-          : font.downloads?.original
-            ? `<span class="badge shrink-0 preset-tonal-surface">원본 TTF</span>`
-            : "";
+      const spec = fontSpec(font);
+      const weightBadge = `<span class="badge shrink-0 tabular-nums ${spec.variable ? "preset-tonal-primary" : "preset-tonal-surface"}">${esc(spec.weightSummary)}</span>`;
+      const formatBadges = [
+        ...(spec.dynamicSubset
+          ? [`<span class="badge preset-tonal-primary">WOFF2 · 동적 서브셋</span>`]
+          : []),
+        ...spec.desktopFormats.map(
+          (fmt) =>
+            `<span class="badge border border-surface-700 preset-tonal-surface">${esc(spec.dynamicSubset ? fmt : `${fmt} 원본`)}</span>`,
+        ),
+      ].join("");
 
       const actions: string[] = [];
       if (font.downloads?.webfonts) {
@@ -101,18 +106,19 @@ function renderCatalog(filters: CatalogFilters, page: number, images: FontImageM
       return `<li class="flex" data-font-card=""${deferredAttr}>
   <article class="card relative isolate flex w-full flex-col overflow-hidden border border-surface-800 bg-surface-900/75 hover:border-surface-600">
     ${thumb ? `<img class="block aspect-[820/270] w-full border-b border-surface-800 bg-[#1d1d1c] object-cover" src="${esc(thumb)}" alt="" width="820" height="270"${priorityAttr} decoding="async" />` : ""}
-    <div class="flex flex-1 flex-col gap-2 px-4 pt-3.5 pb-3">
+    <div class="flex flex-1 flex-col gap-2.5 px-4 pt-3.5 pb-3">
       <div class="flex items-start justify-between gap-2">
         <h2 class="text-lg font-bold tracking-tight text-surface-50">
           <a class="font-card-link no-underline after:absolute after:inset-0 hover:underline" href="${esc(catalogHref(filters, font.id))}">${esc(font.name)}</a>
         </h2>
-        ${badge}
+        ${weightBadge}
       </div>
       <p class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-surface-400">
         <span>${esc(font.publisher)}</span>
         <span aria-hidden="true">·</span>
         <span>${esc(font.script)} · ${esc(font.style)}</span>
       </p>
+      <div class="mt-auto flex flex-wrap items-center gap-1.5 pt-0.5">${formatBadges}</div>
     </div>
     <footer class="relative z-10 mt-auto flex flex-wrap items-center gap-2 border-t border-surface-800/80 bg-surface-950/45 px-4 py-3">
       ${actions.join("")}
@@ -312,6 +318,18 @@ function renderDetail(font: FontFamily, images: FontImageMap) {
   </dl>
 </section>`;
 
+  const spec = fontSpec(font);
+  const specRow = [
+    `<span class="badge tabular-nums ${spec.variable ? "preset-tonal-primary" : "preset-tonal-surface"}">${esc(spec.weightSummary)}</span>`,
+    ...(spec.dynamicSubset
+      ? [`<span class="badge preset-tonal-primary">WOFF2 · 동적 서브셋</span>`]
+      : []),
+    ...spec.desktopFormats.map(
+      (fmt) =>
+        `<span class="badge border border-surface-700 preset-tonal-surface">${esc(spec.dynamicSubset ? fmt : `${fmt} 원본`)}</span>`,
+    ),
+  ].join("");
+
   return `<section class="grid items-center gap-8 py-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:py-10" aria-labelledby="font-name">
   <div class="flex flex-col gap-4">
     <div class="flex flex-wrap items-center gap-2 text-xs font-medium text-surface-400">
@@ -324,6 +342,7 @@ function renderDetail(font: FontFamily, images: FontImageMap) {
         ${font.family !== font.name ? `<strong class="font-semibold text-surface-200" lang="en">${esc(font.family)}</strong>` : ""}
         <span>${esc(font.script)} · ${esc(font.style)}</span>
       </p>
+      <div class="mt-3 flex flex-wrap items-center gap-1.5">${specRow}</div>
     </div>
     <div class="flex flex-wrap items-center gap-2.5 pt-1">${actions.join("")}</div>
     ${usageSummary}

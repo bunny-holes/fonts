@@ -58,6 +58,43 @@ export function fontKind(font: FontFamily) {
   return font.webfont?.weightRange ? "variable" : "static";
 }
 
+export interface FontSpec {
+  variable: boolean;
+  dynamicSubset: boolean;
+  desktopFormats: string[];
+  weightSummary: string;
+}
+
+export function fontSpec(font: FontFamily): FontSpec {
+  const range = font.webfont?.weightRange;
+  const values = font.weights.map(({ value }) => value);
+  let weightSummary: string;
+  if (range) {
+    weightSummary = `가변 ${range.min}–${range.max}`;
+  } else if (values.length <= 1) {
+    weightSummary = `고정 ${values[0] ?? 400}`;
+  } else if (values.length <= 5) {
+    weightSummary = `고정 ${values.join("·")}`;
+  } else {
+    weightSummary = `고정 ${values[0]}–${values[values.length - 1]} (${values.length}종)`;
+  }
+
+  const desktopFormats = [
+    ...new Set(
+      (font.download?.formats ?? [])
+        .map((format) => format.toUpperCase())
+        .filter((format) => format !== "WOFF2"),
+    ),
+  ];
+
+  return {
+    variable: Boolean(range),
+    dynamicSubset: Boolean(font.webfont),
+    desktopFormats,
+    weightSummary,
+  };
+}
+
 function licenseOf(font: FontFamily) {
   return font.usageTerms?.spdx ?? (font.usageTerms ? "publisher" : "unverified");
 }

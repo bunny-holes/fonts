@@ -15,6 +15,7 @@
   import Tag from "@lucide/svelte/icons/tag";
   import CartAddButton from "./CartAddButton.svelte";
   import FontWebfont from "./FontWebfont.svelte";
+  import { fontSpec } from "./catalog";
   import { fontImages } from "./font-images";
   import { downloadSize } from "./fonts/downloads";
   import type { FontFamily, UsageTopic } from "./fonts/types";
@@ -41,6 +42,8 @@
     prohibited: Ban,
     required: LockKeyhole,
   };
+
+  const spec = $derived(fontSpec(font));
 </script>
 
 <section
@@ -67,6 +70,24 @@
         {/if}
         <span>{font.script} · {font.style}</span>
       </p>
+      <div class="mt-3 flex flex-wrap items-center gap-1.5">
+        <span
+          class={[
+            "badge tabular-nums",
+            spec.variable ? "preset-tonal-primary" : "preset-tonal-surface",
+          ]}
+        >
+          {spec.weightSummary}
+        </span>
+        {#if spec.dynamicSubset}
+          <span class="badge preset-tonal-primary">WOFF2 · 동적 서브셋</span>
+        {/if}
+        {#each spec.desktopFormats as fmt (fmt)}
+          <span class="badge border border-surface-700 preset-tonal-surface">
+            {spec.dynamicSubset ? fmt : `${fmt} 원본`}
+          </span>
+        {/each}
+      </div>
     </div>
 
     <div class="flex flex-wrap items-center gap-2.5 pt-1">
