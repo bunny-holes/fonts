@@ -103,3 +103,5 @@ vp build
 ```sh
 vp run deploy
 ```
+
+운영 Cloudflare 구성 규칙은 `fonts.xiyo.dev`의 경로가 정확히 `/mcp`일 때 Browser Integrity Check를 끈다. 이 규칙으로 HTTP 클라이언트가 브라우저 자동 판별을 거치지 않고 MCP에 연결할 수 있다. [Cloudflare 구성 규칙](https://developers.cloudflare.com/rules/configuration-rules/settings/#browser-integrity-check)
