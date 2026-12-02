@@ -1,0 +1,15 @@
+import buriSpecimen from "./assets/arita-buri-kr.png";
+import dotumSpecimen from "./assets/arita-dotum-kr.png";
+import sansSpecimen from "./assets/arita-sans-ltn.png";
+import heitiSpecimen from "./assets/arita-sans-sc.png";
+import buriThumbnail from "./assets/arita-buri-kr-sample.png";
+import dotumThumbnail from "./assets/arita-dotum-kr-sample.png";
+import sansThumbnail from "./assets/arita-sans-ltn-sample.png";
+import heitiThumbnail from "./assets/arita-sans-sc-sample.png";
+
+export const fontImages = new Map([
+  ["arita-dotum-kr", { specimen: dotumSpecimen, thumbnail: dotumThumbnail }],
+  ["arita-buri-kr", { specimen: buriSpecimen, thumbnail: buriThumbnail }],
+  ["arita-sans-ltn", { specimen: sansSpecimen, thumbnail: sansThumbnail }],
+  ["arita-sans-sc", { specimen: heitiSpecimen, thumbnail: heitiThumbnail }],
+]);

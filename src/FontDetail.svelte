@@ -12,6 +12,7 @@
   import Minus from "@lucide/svelte/icons/minus";
   import Shield from "@lucide/svelte/icons/shield";
   import Tag from "@lucide/svelte/icons/tag";
+  import { fontImages } from "./font-images";
   import type { FontFamily, UsageTopic } from "./fonts/types";
 
   const { font }: { font: FontFamily } = $props();
@@ -61,7 +62,7 @@
 
   <figure class="specimen" id="preview">
     <img
-      src={font.specimen}
+      src={fontImages.get(font.id)?.specimen}
       alt={font.name + " 굵기 견본"}
       fetchpriority="high"
       width="1000"
@@ -102,7 +103,7 @@
   <section id="coverage" class="detail-section" aria-labelledby="coverage-title">
     <div class="detail-heading">
       <h2 id="coverage-title"><Languages size={20} aria-hidden="true" />지원 범위</h2>
-      <p>굵기당 코드포인트 {font.codepoints}개</p>
+      <p>굵기당 코드포인트 {font.codepoints.toLocaleString("ko-KR")}개</p>
     </div>
     <dl class="coverage">
       {#each font.coverage as { label, detail, unsupported } (label)}

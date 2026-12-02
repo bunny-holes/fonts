@@ -1,0 +1,156 @@
+import {
+  createMcpHandler,
+  hostHeaderValidationResponse,
+  localhostAllowedHostnames,
+  McpServer,
+  originValidationResponse,
+} from "@modelcontextprotocol/server";
+import * as z from "zod";
+import { catalog, catalogHref, searchFonts } from "./catalog";
+import type { FontFamily } from "./fonts/types";
+
+const site = new URL("https://fonts.xiyo.dev/");
+const allowedHosts = [site.hostname, ...localhostAllowedHostnames()];
+const readOnly = {
+  readOnlyHint: true,
+  destructiveHint: false,
+  idempotentHint: true,
+  openWorldHint: false,
+};
+const searchHitSchema = z.object({ id: z.string(), title: z.string(), url: z.url() });
+
+function searchHit(font: FontFamily) {
+  const href = catalogHref({ query: "", script: "", style: "" }, font.id);
+  return { id: font.id, title: font.name, url: new URL(href, site).href };
+}
+
+function jsonResult<T extends Record<string, unknown>>(data: T) {
+  return {
+    structuredContent: data,
+    content: [{ type: "text" as const, text: JSON.stringify(data) }],
+  };
+}
+
+function describeFont(font: FontFamily) {
+  const terms = font.usageTerms;
+  return [
+    `# ${font.name}`,
+    `${font.family} · ${font.publisher} · ${font.script} · ${font.style}`,
+    `원본 ${font.version}${font.build ? " · 빌드 " + font.build : ""}`,
+    `굵기 ${font.weights.map(({ label, value }) => `${label} ${value}`).join(" · ")}`,
+    `굵기당 코드포인트 ${font.codepoints.toLocaleString("ko-KR")}개`,
+    "",
+    "## 지원 범위",
+    ...font.coverage.map(({ label, detail }) => `- ${label} · ${detail}`),
+    "",
+    "## 이용 조건",
+    ...(terms
+      ? [
+          ...terms.summary.map(({ text }) => `- ${text}`),
+          ...terms.rules.map(({ text }) => `- ${text}`),
+          `[${terms.reference.name}](${terms.reference.href})`,
+        ]
+      : ["공개 이용 조건 미확인"]),
+    "",
+    `[공식 다운로드 (${font.formats.map((format) => format.toUpperCase()).join(", ")})](${font.archive})`,
+    `[${font.publisher} 공식 배포 안내](${font.source})`,
+  ].join("\n");
+}
+
+function createFontServer() {
+  const server = new McpServer(
+    {
+      name: "bunny-holes-fonts",
+      title: "Bunny Holes Fonts",
+      version: "1.0.0",
+      websiteUrl: site.href,
+    },
+    {
+      capabilities: { tools: { listChanged: false } },
+      instructions:
+        "Search by font name, publisher, script, or style. Fetch each result by ID for verified coverage, weights, usage conditions, and the publisher's download URL. Use the listed terms when recommending how to apply the font.",
+    },
+  );
+
+  server.registerTool(
+    "search",
+    {
+      title: "글꼴 검색",
+      description:
+        "Search the font catalog using Korean or English keywords for a font name, publisher, script, or style. Use an empty query to browse the first 50 families.",
+      inputSchema: z.object({ query: z.string().trim().max(120) }),
+      outputSchema: z.object({ results: z.array(searchHitSchema) }),
+      annotations: readOnly,
+    },
+    ({ query }) => {
+      const matches = searchFonts({ query, script: "", style: "" });
+      return jsonResult({ results: matches.slice(0, 50).map(searchHit) });
+    },
+  );
+
+  server.registerTool(
+    "fetch",
+    {
+      title: "글꼴 상세",
+      description:
+        "Fetch a font by its catalog ID from search. Returns the release, weights, Unicode coverage, license conditions and references, and the official download URL.",
+      inputSchema: z.object({ id: z.string().trim().min(1).max(100) }),
+      outputSchema: searchHitSchema.extend({
+        text: z.string(),
+        metadata: z.record(z.string(), z.unknown()).optional(),
+      }),
+      annotations: readOnly,
+    },
+    ({ id }) => {
+      const font = catalog.find((item) => item.id === id);
+      if (!font) {
+        return {
+          isError: true,
+          content: [{ type: "text", text: "등록된 글꼴 ID를 search 도구에서 확인해 주세요." }],
+        };
+      }
+
+      return jsonResult({
+        ...searchHit(font),
+        text: describeFont(font),
+        metadata: {
+          family: font.family,
+          publisher: font.publisher,
+          script: font.script,
+          style: font.style,
+          version: font.version,
+          ...(font.build ? { build: font.build } : {}),
+          weights: font.weights,
+          codepointsPerWeight: font.codepoints,
+          coverage: font.coverage,
+          usageTerms: font.usageTerms ?? null,
+          sourceUrl: font.source,
+          download: { url: font.archive, formats: font.formats },
+        },
+      });
+    },
+  );
+
+  return server;
+}
+
+const mcp = createMcpHandler(createFontServer, {
+  responseMode: "sse",
+  maxRequestBodySize: 64 * 1024,
+});
+
+interface Env {
+  ASSETS: { fetch(request: Request): Promise<Response> };
+}
+
+export default {
+  fetch(request: Request, env: Env): Promise<Response> | Response {
+    const url = new URL(request.url);
+    if (url.pathname !== "/mcp") return env.ASSETS.fetch(request);
+
+    const rejection =
+      hostHeaderValidationResponse(request, allowedHosts) ??
+      originValidationResponse(request, [url.hostname]);
+    return rejection ?? mcp.fetch(request);
+  },
+};

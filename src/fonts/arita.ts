@@ -1,19 +1,10 @@
-import buriSpecimen from "../assets/arita-buri-kr.png";
-import dotumSpecimen from "../assets/arita-dotum-kr.png";
-import sansSpecimen from "../assets/arita-sans-ltn.png";
-import heitiSpecimen from "../assets/arita-sans-sc.png";
-
-import buriThumbnail from "../assets/arita-buri-kr-sample.png";
-import dotumThumbnail from "../assets/arita-dotum-kr-sample.png";
-import sansThumbnail from "../assets/arita-sans-ltn-sample.png";
-import heitiThumbnail from "../assets/arita-sans-sc-sample.png";
 import type { FontFamily, UsageTerms } from "./types";
 
 const officialSource =
   "https://www.apgroup.com/int/ko/about-us/visual-identity/arita-typeface/arita-typeface.html";
 const downloads = "https://www.apgroup.com/int/ko/resource/attach/dam/about-us/visual-identity/";
 
-const credits = { publisher: "아모레퍼시픽", source: officialSource };
+const distribution = { publisher: "아모레퍼시픽", source: officialSource, formats: ["ttf"] };
 
 const identityRestriction = {
   status: "prohibited",
@@ -105,7 +96,7 @@ const koreanCoverage = [
 export const arita: readonly FontFamily[] = [
   {
     id: "arita-dotum-kr",
-    ...credits,
+    ...distribution,
     name: "아리따 돋움 KR",
     family: "Arita Dotum KR",
     script: "한글",
@@ -115,15 +106,13 @@ export const arita: readonly FontFamily[] = [
     build: "240904",
     archive: downloads + "Arita_Dotum_KR.zip",
     usageTerms: publishedUsageTerms("아리따 돋움", koreanUsage),
-    specimen: dotumSpecimen,
-    thumbnail: dotumThumbnail,
     weights: fiveWeights,
-    codepoints: "12,277",
+    codepoints: 12_277,
     coverage: koreanCoverage,
   },
   {
     id: "arita-buri-kr",
-    ...credits,
+    ...distribution,
     name: "아리따 부리 KR",
     family: "Arita Buri KR",
     script: "한글",
@@ -133,15 +122,13 @@ export const arita: readonly FontFamily[] = [
     build: "240904",
     archive: downloads + "Arita_Buri_KR.zip",
     usageTerms: publishedUsageTerms("아리따 부리", koreanUsage),
-    specimen: buriSpecimen,
-    thumbnail: buriThumbnail,
     weights: [{ label: "HairLine", value: 250 }, ...fiveWeights.slice(1)],
-    codepoints: "12,312",
+    codepoints: 12_312,
     coverage: koreanCoverage,
   },
   {
     id: "arita-sans-ltn",
-    ...credits,
+    ...distribution,
     name: "아리따 산스 LTN",
     family: "Arita Sans LTN",
     script: "로마자",
@@ -153,10 +140,8 @@ export const arita: readonly FontFamily[] = [
       summary: verifiedUsageSummary,
       rules: [...useRestrictions, ...fileRestrictions],
     }),
-    specimen: sansSpecimen,
-    thumbnail: sansThumbnail,
     weights: fiveWeights,
-    codepoints: "244",
+    codepoints: 244,
     coverage: [
       ascii,
       { label: "라틴 문자 보충", detail: "U+00A0–U+00FF 중 95자 · é, ñ, ü, Æ 등" },
@@ -166,7 +151,7 @@ export const arita: readonly FontFamily[] = [
   },
   {
     id: "arita-sans-sc",
-    ...credits,
+    ...distribution,
     name: "아리따 흑체 SC",
     family: "Arita Sans SC",
     script: "중국어 간체",
@@ -178,14 +163,12 @@ export const arita: readonly FontFamily[] = [
       summary: heitiUsageSummary,
       rules: [identityRestriction, ...useRestrictions],
     }),
-    specimen: heitiSpecimen,
-    thumbnail: heitiThumbnail,
     weights: [
       { label: "Light", value: 300 },
       { label: "Medium", value: 500 },
       { label: "Bold", value: 700 },
     ],
-    codepoints: "10,415",
+    codepoints: 10_415,
     coverage: [
       { label: "CJK 통합 한자", detail: "U+4E00–U+9FFF 중 8,931자" },
       { label: "CJK 호환 한자", detail: "U+F900–U+FAFF 중 393자" },

@@ -6,10 +6,14 @@
   "scripts": {
     "dev": "vp dev",
     "build": "vp build",
-    "preview": "vp preview"
+    "preview": "vp preview",
+    "dev:mcp": "vp build && wrangler dev --local --ip 127.0.0.1",
+    "deploy": "vp build && wrangler deploy"
   },
   "dependencies": {
-    "@lucide/svelte": "1.84.0"
+    "@lucide/svelte": "1.84.0",
+    "@modelcontextprotocol/server": "2.4.0",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@sveltejs/vite-plugin-svelte": "^7.3.1",
@@ -18,7 +22,8 @@
     "svelte": "^5.59.1",
     "typescript": "~6.0.3",
     "vite": "catalog:",
-    "vite-plus": "catalog:"
+    "vite-plus": "catalog:",
+    "wrangler": "4.169.1"
   },
   "devEngines": {
     "packageManager": {

@@ -2,6 +2,7 @@
   import Download from "@lucide/svelte/icons/download";
   import { untrack } from "svelte";
   import { catalogHref, scripts, searchFonts, styles, type CatalogFilters } from "./catalog";
+  import { fontImages } from "./font-images";
 
   const { initial }: { initial: CatalogFilters } = $props();
   let filters = $state({ ...untrack(() => initial) });
@@ -74,7 +75,7 @@
         <li>
           <article class="font-card">
             <img
-              src={font.thumbnail}
+              src={fontImages.get(font.id)?.thumbnail}
               alt=""
               width="820"
               height="270"

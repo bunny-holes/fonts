@@ -24,11 +24,10 @@ export interface FontFamily {
   version: string;
   build?: string;
   archive: string;
+  formats: readonly string[];
   source: string;
   usageTerms?: UsageTerms;
-  specimen: string;
-  thumbnail: string;
   weights: readonly { label: string; value: number }[];
-  codepoints: string;
+  codepoints: number;
   coverage: readonly Coverage[];
 }
