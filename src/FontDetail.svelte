@@ -13,12 +13,21 @@
   import Minus from "@lucide/svelte/icons/minus";
   import Shield from "@lucide/svelte/icons/shield";
   import Tag from "@lucide/svelte/icons/tag";
+  import CartAddButton from "./CartAddButton.svelte";
   import FontWebfont from "./FontWebfont.svelte";
   import { fontImages } from "./font-images";
   import { downloadSize } from "./fonts/downloads";
   import type { FontFamily, UsageTopic } from "./fonts/types";
 
-  const { font }: { font: FontFamily } = $props();
+  const {
+    font,
+    added,
+    add,
+  }: {
+    font: FontFamily;
+    added: boolean;
+    add: () => void;
+  } = $props();
 
   const topicIcons = {
     commercial: BriefcaseBusiness,
@@ -61,6 +70,7 @@
         </a>
       {/if}
       {#if font.downloads}
+        <CartAddButton name={font.name} {added} {add} />
         <a class="download-link" href={font.downloads.webfonts.url}>
           <Download size={18} aria-hidden="true" />
           웹폰트 ZIP

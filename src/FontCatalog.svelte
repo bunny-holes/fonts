@@ -2,10 +2,8 @@
   import ArrowUpRight from "@lucide/svelte/icons/arrow-up-right";
   import Download from "@lucide/svelte/icons/download";
   import { untrack } from "svelte";
-  import { SvelteSet } from "svelte/reactivity";
-  import FontDownloads from "./FontDownloads.svelte";
+  import CartAddButton from "./CartAddButton.svelte";
   import {
-    catalog,
     catalogHref,
     emptyCatalogFilters,
     kinds,
@@ -17,29 +15,26 @@
     type CatalogFilters,
   } from "./catalog";
   import { fontImages } from "./font-images";
+  import type { FontFamily } from "./fonts/types";
 
-  const { initial }: { initial: CatalogFilters } = $props();
+  const {
+    initial,
+    cartIds,
+    addToCart,
+  }: {
+    initial: CatalogFilters;
+    cartIds: ReadonlySet<string>;
+    addToCart: (font: FontFamily) => void;
+  } = $props();
   const kindLabels = { static: "고정 굵기", variable: "가변" } as const;
   const licenseLabels: Record<string, string> = {
     "OFL-1.1": "OFL 1.1",
     publisher: "제작사 조건",
     unverified: "미확인",
   };
-  const downloadable = catalog.filter((font) => font.downloads);
   let filters = $state({ ...untrack(() => initial) });
   let searchInput: HTMLInputElement;
-  const selectedIds = new SvelteSet<string>();
   const results = $derived(searchFonts(filters));
-  const visible = $derived(results.filter((font) => font.downloads));
-  const selected = $derived(downloadable.filter(({ id }) => selectedIds.has(id)));
-  const canAddSelection = $derived(selectedIds.size < downloadable.length - 1);
-  const visibleUnselected = $derived(visible.filter(({ id }) => !selectedIds.has(id)).length);
-  const visibleSelectionLabel = $derived.by(() => {
-    if (visible.length < 2) return "";
-    if (!visibleUnselected) return "검색 결과 선택 해제";
-    if (selectedIds.size + visibleUnselected >= downloadable.length) return "";
-    return `검색 결과 ${visible.length}종 선택`;
-  });
   const listHref = $derived(catalogHref(filters));
   const filterWeights = $derived(
     filters.weight && !weights.includes(filters.weight)
@@ -56,17 +51,6 @@
   function resetFilters() {
     filters = { ...emptyCatalogFilters };
     searchInput.focus();
-  }
-
-  function select(id: string, checked: boolean) {
-    if (checked && canAddSelection) selectedIds.add(id);
-    else if (!checked) selectedIds.delete(id);
-  }
-
-  function toggleVisible() {
-    if (!visibleSelectionLabel) return;
-    const checked = visibleUnselected > 0;
-    for (const { id } of visible) select(id, checked);
   }
 
   $effect(() => {
@@ -138,15 +122,6 @@
     </div>
   </search>
 
-  <FontDownloads
-    {selected}
-    downloadableCount={downloadable.length}
-    visibleCount={visible.length}
-    {visibleSelectionLabel}
-    {toggleVisible}
-    clearSelection={() => selectedIds.clear()}
-  />
-
   <div class="catalog-status">
     <p role="status">{results.length}개 글꼴</p>
     {#if hasFilters}
@@ -182,15 +157,11 @@
             </p>
             <footer>
               {#if font.downloads}
-                <label class="card-select" title="ZIP 선택">
-                  <input
-                    type="checkbox"
-                    aria-label={font.name + " ZIP 선택"}
-                    checked={selectedIds.has(font.id)}
-                    disabled={!canAddSelection && !selectedIds.has(font.id)}
-                    onchange={(event) => select(font.id, event.currentTarget.checked)}
-                  />
-                </label>
+                <CartAddButton
+                  name={font.name}
+                  added={cartIds.has(font.id)}
+                  add={() => addToCart(font)}
+                />
               {/if}
               {#if font.download}
                 {@const page = font.download.kind === "page"}
