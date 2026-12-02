@@ -2,6 +2,8 @@ import {
   catalog,
   catalogHref,
   catalogPageSize,
+  describeWeight,
+  fontDetailSummary,
   fontSpec,
   kinds,
   licenses,
@@ -236,14 +238,22 @@ function renderDetail(font: FontFamily, images: FontImageMap) {
     );
   }
 
-  const weightsHtml = font.webfont?.weightRange
-    ? `<li class="badge tabular-nums preset-tonal-primary"><strong>${font.webfont.weightRange.min}–${font.webfont.weightRange.max}</strong> 가변</li>`
-    : font.weights
-        .map(
-          ({ label, value }) =>
-            `<li class="badge tabular-nums preset-tonal-surface"><strong class="text-surface-100">${value}</strong> <span class="font-normal text-surface-400" lang="en">${esc(label)}</span></li>`,
-        )
-        .join("");
+  const weightGuides = font.weights.map(({ value, label }) => describeWeight(value, label));
+  const weightHeader = font.webfont?.weightRange
+    ? `<span class="badge preset-tonal-primary tabular-nums">가변 ${font.webfont.weightRange.min}–${font.webfont.weightRange.max} · 연속 조절</span>`
+    : `<span class="tabular-nums">고정 ${weightGuides.length}종</span>`;
+  const weightsHtml = `<div class="flex flex-wrap items-center justify-between gap-2 text-xs text-surface-400">
+    <span class="font-semibold text-surface-200">지원 굵기 안내</span>
+    ${weightHeader}
+  </div>
+  <dl class="divide-y divide-surface-800/80 rounded-base border border-surface-800 bg-surface-950/60 px-3 text-xs">
+    ${weightGuides
+      .map(
+        (guide) =>
+          `<div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 py-2"><dt class="flex items-baseline gap-2 tabular-nums"><strong class="font-bold text-surface-50">${guide.value}</strong><span class="font-medium text-primary-300" lang="en">${esc(guide.label)}</span><span class="text-surface-400">(${esc(guide.ko)})</span></dt><dd class="text-surface-400">${esc(guide.description)}</dd></div>`,
+      )
+      .join("")}
+  </dl>`;
 
   const webfontSection = font.webfont
     ? (() => {
@@ -343,13 +353,14 @@ function renderDetail(font: FontFamily, images: FontImageMap) {
         <span>${esc(font.script)} · ${esc(font.style)}</span>
       </p>
       <div class="mt-3 flex flex-wrap items-center gap-1.5">${specRow}</div>
+      <p class="mt-3 text-sm leading-relaxed text-surface-300">${esc(fontDetailSummary(font))}</p>
     </div>
     <div class="flex flex-wrap items-center gap-2.5 pt-1">${actions.join("")}</div>
     ${usageSummary}
   </div>
   <figure class="card overflow-hidden border border-surface-800 bg-surface-900/60 p-3" id="preview">
     ${specimen ? `<img class="block w-full rounded-base border border-surface-800 bg-[#1d1d1c]" src="${esc(specimen)}" alt="${esc(font.name + " 글꼴 견본")}" fetchpriority="high" width="${font.webfont ? 820 : 1000}" height="${font.webfont ? 270 : 640}" />` : ""}
-    <figcaption class="mt-3"><ul class="flex flex-wrap gap-1.5" role="list" aria-label="지원 굵기">${weightsHtml}</ul></figcaption>
+    <figcaption class="mt-3 flex flex-col gap-2.5">${weightsHtml}</figcaption>
   </figure>
 </section>
 ${webfontSection}

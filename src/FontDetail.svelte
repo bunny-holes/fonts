@@ -15,7 +15,7 @@
   import Tag from "@lucide/svelte/icons/tag";
   import CartAddButton from "./CartAddButton.svelte";
   import FontWebfont from "./FontWebfont.svelte";
-  import { fontSpec } from "./catalog";
+  import { describeWeight, fontDetailSummary, fontSpec } from "./catalog";
   import { fontImages } from "./font-images";
   import { downloadSize } from "./fonts/downloads";
   import type { FontFamily, UsageTopic } from "./fonts/types";
@@ -44,6 +44,10 @@
   };
 
   const spec = $derived(fontSpec(font));
+  const detailSummary = $derived(fontDetailSummary(font));
+  const weightGuides = $derived(
+    font.weights.map(({ value, label }) => describeWeight(value, label)),
+  );
 </script>
 
 <section
@@ -88,6 +92,7 @@
           </span>
         {/each}
       </div>
+      <p class="mt-3 text-sm leading-relaxed text-surface-300">{detailSummary}</p>
     </div>
 
     <div class="flex flex-wrap items-center gap-2.5 pt-1">
@@ -178,22 +183,32 @@
       width={font.webfont ? 820 : 1000}
       height={font.webfont ? 270 : 640}
     />
-    <figcaption class="mt-3">
-      <ul class="flex flex-wrap gap-1.5" role="list" aria-label="지원 굵기">
+    <figcaption class="mt-3 flex flex-col gap-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-surface-400">
+        <span class="font-semibold text-surface-200">지원 굵기 안내</span>
         {#if font.webfont?.weightRange}
           {@const { min, max } = font.webfont.weightRange}
-          <li class="badge preset-tonal-primary tabular-nums">
-            <strong>{min}–{max}</strong> 가변
-          </li>
+          <span class="badge preset-tonal-primary tabular-nums">
+            가변 {min}–{max} · 연속 조절
+          </span>
         {:else}
-          {#each font.weights as { label, value } (value)}
-            <li class="badge preset-tonal-surface tabular-nums">
-              <strong class="text-surface-100">{value}</strong>
-              <span class="font-normal text-surface-400" lang="en">{label}</span>
-            </li>
-          {/each}
+          <span class="tabular-nums">고정 {weightGuides.length}종</span>
         {/if}
-      </ul>
+      </div>
+      <dl
+        class="divide-y divide-surface-800/80 rounded-base border border-surface-800 bg-surface-950/60 px-3 text-xs"
+      >
+        {#each weightGuides as guide (guide.value)}
+          <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 py-2">
+            <dt class="flex items-baseline gap-2 tabular-nums">
+              <strong class="font-bold text-surface-50">{guide.value}</strong>
+              <span class="font-medium text-primary-300" lang="en">{guide.label}</span>
+              <span class="text-surface-400">({guide.ko})</span>
+            </dt>
+            <dd class="text-surface-400">{guide.description}</dd>
+          </div>
+        {/each}
+      </dl>
     </figcaption>
   </figure>
 </section>

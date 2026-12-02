@@ -4,6 +4,7 @@
   import Package from "@lucide/svelte/icons/package";
   import { untrack } from "svelte";
   import CopyCode from "./CopyCode.svelte";
+  import { describeWeight } from "./catalog";
   import type { WebFont } from "./fonts/types";
 
   const { webfont, style }: { webfont: WebFont; style: string } = $props();
@@ -136,16 +137,18 @@
         <div class="flex flex-wrap gap-1.5">
           {#each webfont.stylesheets as { weight } (weight)}
             {@const checked = selectedWeights.includes(weight)}
+            {@const guide = describeWeight(Number(weight))}
             <label
               class={[
-                "btn min-w-12 cursor-pointer px-3 text-sm",
+                "btn min-w-12 cursor-pointer gap-1.5 px-3 text-sm",
                 checked
                   ? "preset-filled-primary-500"
                   : "border border-surface-700 preset-tonal-surface",
               ]}
             >
               <input class="sr-only" type="checkbox" value={weight} bind:group={selectedWeights} />
-              {weight}
+              <span class="font-semibold">{weight}</span>
+              <span class="text-xs opacity-80" lang="en">{guide.label}</span>
             </label>
           {/each}
         </div>
