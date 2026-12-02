@@ -49,6 +49,14 @@ export const aritaRedistributable: readonly AritaSource[] = [
     copyright: "Copyright (c) Amorepacific Corp. All rights reserved.",
     prohibitIdentity: false,
   },
+  {
+    id: "arita-sans-sc",
+    name: "아리따 흑체 SC",
+    version: "1.01",
+    archive: officialBase + "Arita_Sans_SC.zip",
+    copyright: "Copyright (c) Amorepacific Corp. All rights reserved.",
+    prohibitIdentity: true,
+  },
 ];
 
 function aritaLicenseText(source: AritaSource) {

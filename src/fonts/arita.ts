@@ -172,6 +172,7 @@ export const arita: readonly FontFamily[] = [
     aliases: ["Amorepacific", "흑체", "간체자", "산세리프"],
     version: "1.01",
     download: original("Arita_Sans_SC.zip"),
+    ...hostedOriginal("arita-sans-sc", "1.01"),
     usageTerms: publishedUsageTerms("아리따 흑체", {
       summary: heitiUsageSummary,
       rules: [identityRestriction, ...useRestrictions],

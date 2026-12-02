@@ -1,5 +1,5 @@
 {
-  "release": "ed50d4e89995e4f4",
+  "release": "8c2b3d40764f3e17",
   "fonts": {
     "42dot-sans": {
       "version": "5.3.0",
@@ -650,6 +650,15 @@
         "name": "arita-sans-ltn-1.000-original.zip",
         "bytes": 206644,
         "sha256": "6757ed776c04e0782a65f861b0054fefdc0fa52af00f03c18ede239911f12237"
+      }
+    },
+    "arita-sans-sc": {
+      "version": "1.01",
+      "original": {
+        "url": "https://font-assets.xiyo.dev/arita-sans-sc/1.01/arita-sans-sc-1.01-original.zip",
+        "name": "arita-sans-sc-1.01-original.zip",
+        "bytes": 5614416,
+        "sha256": "29f2efebb57b358ad74c03de65813f4ab88612c39af53a1e5a0c4cbf8ec48a90"
       }
     }
   }
