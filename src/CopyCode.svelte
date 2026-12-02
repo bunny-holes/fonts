@@ -34,20 +34,27 @@
   });
 </script>
 
-<div class="code-block">
-  <div class="code-header">
-    <h3>{label}</h3>
-    <div class="code-actions">
+<div class="flex min-w-0 flex-col overflow-hidden card border border-surface-800 bg-surface-950">
+  <div class="flex items-center justify-between gap-2 border-b border-surface-800 px-3 py-1.5">
+    <h3 class="text-xs font-semibold text-surface-300">{label}</h3>
+    <div class="flex items-center gap-2 text-xs text-surface-400">
       <span role="status">{current?.message ?? ""}</span>
-      <button type="button" class="download-link" onclick={copy}>
+      <button
+        type="button"
+        class={["btn text-xs", current?.copied ? "preset-tonal-success" : "preset-tonal-surface"]}
+        onclick={copy}
+      >
         {#if current?.copied}
-          <Check size={16} aria-hidden="true" />
+          <Check size={14} aria-hidden="true" />
         {:else}
-          <Copy size={16} aria-hidden="true" />
+          <Copy size={14} aria-hidden="true" />
         {/if}
-        복사<span class="sr-only"> · {label}</span>
+        <span>복사</span><span class="sr-only"> · {label}</span>
       </button>
     </div>
   </div>
-  <pre><code>{code}</code></pre>
+  <pre
+    class="overflow-x-auto p-3 font-mono text-xs leading-relaxed wrap-anywhere whitespace-pre-wrap text-surface-100"><code
+      >{code}</code
+    ></pre>
 </div>

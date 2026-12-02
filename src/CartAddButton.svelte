@@ -3,24 +3,44 @@
   import ShoppingCart from "@lucide/svelte/icons/shopping-cart";
   import { cartCommandFallback, cartId } from "./font-cart";
 
-  const { name, added, add }: { name: string; added: boolean; add: () => void } = $props();
-  const label = $derived(added ? "카트 보기" : "카트에 담기");
+  const {
+    name,
+    added,
+    add,
+    class: className = "",
+  }: {
+    name: string;
+    added: boolean;
+    add: () => void;
+    class?: string;
+  } = $props();
 </script>
 
-<button
-  class="download-link cart-add"
-  type="button"
-  data-in-cart={added ? "" : undefined}
-  aria-label={label + " · " + name}
-  aria-haspopup={added ? "dialog" : undefined}
-  commandfor={added ? cartId : undefined}
-  command={added ? "show-modal" : undefined}
-  onclick={added ? () => cartCommandFallback("show-modal") : add}
->
-  {#if added}
+{#if added}
+  <button
+    class={[
+      "btn border border-success-500/40 preset-tonal-success text-sm font-semibold",
+      className,
+    ]}
+    type="button"
+    data-in-cart=""
+    aria-label={"카트 보기 · " + name}
+    aria-haspopup="dialog"
+    commandfor={cartId}
+    command="show-modal"
+    onclick={() => cartCommandFallback("show-modal")}
+  >
     <Check size={16} aria-hidden="true" />
-  {:else}
+    <span>카트 보기</span>
+  </button>
+{:else}
+  <button
+    class={["btn preset-filled-primary-500 text-sm font-semibold", className]}
+    type="button"
+    aria-label={"카트에 담기 · " + name}
+    onclick={add}
+  >
     <ShoppingCart size={16} aria-hidden="true" />
-  {/if}
-  {label}
-</button>
+    <span>카트에 담기</span>
+  </button>
+{/if}

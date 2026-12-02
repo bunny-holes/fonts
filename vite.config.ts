@@ -1,14 +1,18 @@
 import { svelte } from "@sveltejs/vite-plugin-svelte";
+import tailwindcss from "@tailwindcss/vite";
 import { defineConfig, lazyPlugins } from "vite-plus";
 
 // https://vite.dev/config/
 export default defineConfig({
   base: "./",
-  fmt: { svelte: {} },
+  fmt: {
+    sortTailwindcss: { stylesheet: "./src/style.css" },
+    svelte: {},
+  },
   lint: {
     jsPlugins: [{ name: "vite-plus", specifier: "vite-plus/oxlint-plugin" }],
     rules: { "vite-plus/prefer-vite-plus-imports": "error" },
     options: { typeAware: true, typeCheck: true },
   },
-  plugins: lazyPlugins(() => [svelte()]),
+  plugins: lazyPlugins(() => [tailwindcss(), svelte()]),
 });

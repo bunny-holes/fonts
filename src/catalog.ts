@@ -20,7 +20,7 @@ export const emptyCatalogFilters: CatalogFilters = {
   license: "",
 };
 
-export const catalog: readonly FontFamily[] = [...arita, ...fontsourceKorean];
+export const catalog: readonly FontFamily[] = [...fontsourceKorean, ...arita];
 export const scripts = [...new Set(catalog.map((font) => font.script))];
 export const styles = [...new Set(catalog.map((font) => font.style))];
 export const kinds = ["static", "variable"] as const;

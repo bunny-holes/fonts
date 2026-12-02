@@ -43,54 +43,104 @@
   };
 </script>
 
-<section class="hero" aria-labelledby="font-name">
-  <div class="intro">
-    <p class="origin">
-      {font.publisher} · {font.webfont ? "웹폰트 " : ""}{font.version}{font.build
-        ? " · 빌드 " + font.build
-        : ""}
-    </p>
-    <h1 id="font-name">{font.name}</h1>
-    <p class="font-info">
-      {#if font.family !== font.name}<strong lang="en">{font.family}</strong>{/if}
-      <span>{font.script} · {font.style}</span>
-    </p>
+<section
+  class="grid items-center gap-8 py-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:py-10"
+  aria-labelledby="font-name"
+>
+  <div class="flex flex-col gap-4">
+    <div class="flex flex-wrap items-center gap-2 text-xs font-medium text-surface-400">
+      <span class="badge preset-tonal-surface">{font.publisher}</span>
+      <span
+        >{font.webfont ? "웹폰트 " : ""}{font.version}{font.build
+          ? " · 빌드 " + font.build
+          : ""}</span
+      >
+    </div>
 
-    <div class="download-actions">
+    <div>
+      <h1 id="font-name" class="text-3xl font-extrabold tracking-tight text-surface-50 sm:text-5xl">
+        {font.name}
+      </h1>
+      <p class="mt-2 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-sm text-surface-400">
+        {#if font.family !== font.name}
+          <strong class="font-semibold text-surface-200" lang="en">{font.family}</strong>
+        {/if}
+        <span>{font.script} · {font.style}</span>
+      </p>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2.5 pt-1">
+      {#if font.downloads}
+        <CartAddButton name={font.name} {added} {add} />
+      {/if}
       {#if font.download}
-        <a class="download-link primary-download" href={font.download.url}>
+        <a
+          class={[
+            "btn text-sm font-semibold",
+            font.downloads
+              ? "border border-surface-700 preset-tonal-surface"
+              : "preset-filled-primary-500",
+          ]}
+          href={font.download.url}
+        >
           {#if font.download.kind === "file"}
-            <Download size={18} aria-hidden="true" />
-            원본 다운로드
-            <span class="download-size">{font.download.formats.join(" · ").toUpperCase()}</span>
+            <Download size={17} aria-hidden="true" />
+            <span>원본 다운로드</span>
+            <span class="text-xs opacity-75">{font.download.formats.join(" · ").toUpperCase()}</span
+            >
           {:else}
-            <ArrowUpRight size={18} aria-hidden="true" />
-            공식 다운로드
+            <ArrowUpRight size={17} aria-hidden="true" />
+            <span>공식 다운로드</span>
           {/if}
         </a>
       {/if}
       {#if font.downloads}
-        <CartAddButton name={font.name} {added} {add} />
-        <a class="download-link" href={font.downloads.webfonts.url}>
-          <Download size={18} aria-hidden="true" />
-          웹폰트 ZIP
-          <span class="download-size">{downloadSize(font.downloads.webfonts.bytes)}</span>
+        <a
+          class="btn border border-surface-700 preset-tonal-surface text-sm"
+          href={font.downloads.webfonts.url}
+        >
+          <Download size={17} aria-hidden="true" />
+          <span>웹폰트 ZIP</span>
+          <span class="text-xs tabular-nums opacity-75">
+            {downloadSize(font.downloads.webfonts.bytes)}
+          </span>
         </a>
       {/if}
       {#if font.webfont}
-        <a class="download-link" href="#webfont">
-          <Globe size={18} aria-hidden="true" />
-          웹폰트 적용
+        <a class="btn border border-surface-700 preset-tonal-surface text-sm" href="#webfont">
+          <Globe size={17} aria-hidden="true" />
+          <span>웹폰트 적용</span>
         </a>
       {/if}
     </div>
 
     {#if font.usageTerms}
-      <ul class="usage-summary" role="list" aria-label="이용 조건 요약">
+      <ul
+        class="mt-1 flex flex-wrap gap-x-4 gap-y-2 card border border-surface-800 bg-surface-900/60 p-4 text-xs text-surface-300"
+        role="list"
+        aria-label="이용 조건 요약"
+      >
         {#each font.usageTerms.summary as { topic, text, status } (topic)}
           {@const TopicIcon = topicIcons[topic]}
-          <li data-topic={topic} data-status={status}>
-            <TopicIcon size={18} strokeWidth={1.75} aria-hidden="true" />
+          <li
+            class={[
+              "flex items-center gap-2",
+              topic === "commercial" && "basis-full text-sm font-semibold text-surface-50",
+            ]}
+            data-topic={topic}
+            data-status={status}
+          >
+            <TopicIcon
+              size={16}
+              class={status === "conditional"
+                ? "text-warning-400"
+                : status === "prohibited"
+                  ? "text-error-400"
+                  : status === "allowed"
+                    ? "text-success-400"
+                    : "text-surface-400"}
+              aria-hidden="true"
+            />
             <span>{text}</span>
           </li>
         {/each}
@@ -98,22 +148,28 @@
     {/if}
   </div>
 
-  <figure class="specimen" id="preview">
+  <figure class="overflow-hidden card border border-surface-800 bg-surface-900/60 p-3" id="preview">
     <img
+      class="block w-full rounded-base border border-surface-800 bg-[#1d1d1c]"
       src={fontImages.get(font.id)?.specimen}
       alt={font.name + " 글꼴 견본"}
       fetchpriority="high"
       width={font.webfont ? 820 : 1000}
       height={font.webfont ? 270 : 640}
     />
-    <figcaption>
-      <ul class="weight-list" role="list" aria-label="지원 굵기">
+    <figcaption class="mt-3">
+      <ul class="flex flex-wrap gap-1.5" role="list" aria-label="지원 굵기">
         {#if font.webfont?.weightRange}
           {@const { min, max } = font.webfont.weightRange}
-          <li><strong>{min}–{max}</strong> 가변</li>
+          <li class="badge preset-tonal-primary tabular-nums">
+            <strong>{min}–{max}</strong> 가변
+          </li>
         {:else}
           {#each font.weights as { label, value } (value)}
-            <li><strong>{value}</strong> <span lang="en">{label}</span></li>
+            <li class="badge preset-tonal-surface tabular-nums">
+              <strong class="text-surface-100">{value}</strong>
+              <span class="font-normal text-surface-400" lang="en">{label}</span>
+            </li>
           {/each}
         {/if}
       </ul>
@@ -125,47 +181,75 @@
   <FontWebfont webfont={font.webfont} style={font.style} />
 {/if}
 
-<div class="font-details">
+<div class="grid gap-6 pb-10 lg:grid-cols-2">
   {#if font.usageTerms}
-    <section class="detail-section" aria-labelledby="usage-title">
-      <div class="detail-heading">
-        <h2 id="usage-title"><Shield size={20} aria-hidden="true" />이용 제한</h2>
+    <section
+      class="flex flex-col gap-4 card border border-surface-800 bg-surface-900/60 p-5"
+      aria-labelledby="usage-title"
+    >
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 id="usage-title" class="flex items-center gap-2 text-lg font-bold text-surface-50">
+          <Shield size={19} class="text-primary-400" aria-hidden="true" />
+          이용 제한
+        </h2>
       </div>
-      <ul class="usage-rules" role="list">
+      <ul class="flex flex-col gap-2.5 text-sm text-surface-300" role="list">
         {#each font.usageTerms.rules as { text, status } (text)}
           {@const RuleIcon = ruleIcons[status]}
-          <li>
-            <RuleIcon size={16} aria-hidden="true" />
+          <li class="flex items-start gap-2.5">
+            <RuleIcon
+              size={16}
+              class={[
+                "mt-0.5 shrink-0",
+                status === "prohibited" ? "text-error-400" : "text-warning-400",
+              ]}
+              aria-hidden="true"
+            />
             <span>{text}</span>
           </li>
         {/each}
       </ul>
-      <a class="usage-reference" href={font.usageTerms.reference.href}>
-        {font.usageTerms.reference.name}
-        <ArrowUpRight size={15} aria-hidden="true" />
-      </a>
+      <div class="mt-auto pt-1">
+        <a
+          class="inline-flex min-h-11 items-center gap-1.5 text-xs font-medium text-primary-300 no-underline hover:underline"
+          href={font.usageTerms.reference.href}
+        >
+          {font.usageTerms.reference.name}
+          <ArrowUpRight size={14} aria-hidden="true" />
+        </a>
+      </div>
     </section>
   {/if}
 
-  <section id="coverage" class="detail-section" aria-labelledby="coverage-title">
-    <div class="detail-heading">
-      <h2 id="coverage-title"><Languages size={20} aria-hidden="true" />지원 범위</h2>
-      <p>
+  <section
+    id="coverage"
+    class={[
+      "flex flex-col gap-4 card border border-surface-800 bg-surface-900/60 p-5",
+      !font.usageTerms && "lg:col-span-2",
+    ]}
+    aria-labelledby="coverage-title"
+  >
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <h2 id="coverage-title" class="flex items-center gap-2 text-lg font-bold text-surface-50">
+        <Languages size={19} class="text-primary-400" aria-hidden="true" />
+        지원 범위
+      </h2>
+      <span class="badge preset-tonal-surface tabular-nums">
         {font.webfont ? "공통" : "굵기당"} 코드포인트 {font.codepoints.toLocaleString("ko-KR")}개
-      </p>
+      </span>
     </div>
-    <dl class="coverage">
+    <dl class="divide-y divide-surface-800 text-sm">
       {#each font.coverage as { label, detail, unsupported } (label)}
-        <div>
-          <dt>
+        <div class="grid grid-cols-1 gap-1 py-2.5 sm:grid-cols-[minmax(0,11rem)_1fr] sm:gap-3">
+          <dt class="flex items-center gap-2 font-semibold text-surface-100">
             {#if unsupported}
-              <Minus size={16} aria-hidden="true" />
+              <Minus size={15} class="text-surface-500" aria-hidden="true" />
             {:else}
-              <Check size={16} aria-hidden="true" />
+              <Check size={15} class="text-success-400" aria-hidden="true" />
             {/if}
             <span>{label}</span>
           </dt>
-          <dd>{detail}</dd>
+          <dd class="text-surface-400">{detail}</dd>
         </div>
       {/each}
     </dl>

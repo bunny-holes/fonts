@@ -48,17 +48,31 @@
   }
 </script>
 
-<section id="webfont" class="detail-section webfont-section" aria-labelledby="webfont-title">
-  <div class="detail-heading">
-    <h2 id="webfont-title"><Globe size={20} aria-hidden="true" />웹폰트 적용</h2>
-    <p>WOFF2 · <code>unicode-range</code></p>
+<section
+  id="webfont"
+  class="mb-6 flex flex-col gap-5 card border border-surface-800 bg-surface-900/60 p-5"
+  aria-labelledby="webfont-title"
+>
+  <div class="flex flex-wrap items-center justify-between gap-2">
+    <h2 id="webfont-title" class="flex items-center gap-2 text-lg font-bold text-surface-50">
+      <Globe size={19} class="text-primary-400" aria-hidden="true" />
+      웹폰트 적용
+    </h2>
+    <span class="badge preset-tonal-surface">WOFF2 · unicode-range</span>
   </div>
 
-  <div class="install-controls">
-    <fieldset class="install-field">
-      <legend>적용 방식</legend>
-      <div class="install-options">
-        <label>
+  <div class="flex flex-wrap items-end gap-4">
+    <fieldset class="flex flex-col gap-1.5">
+      <legend class="text-xs font-medium text-surface-400">적용 방식</legend>
+      <div class="flex flex-wrap gap-2">
+        <label
+          class={[
+            "btn cursor-pointer text-sm",
+            method === "app"
+              ? "preset-filled-primary-500"
+              : "border border-surface-700 preset-tonal-surface",
+          ]}
+        >
           <input
             class="sr-only"
             type="radio"
@@ -69,7 +83,14 @@
           <Package size={16} aria-hidden="true" />
           앱에 설치
         </label>
-        <label>
+        <label
+          class={[
+            "btn cursor-pointer text-sm",
+            method === "cdn"
+              ? "preset-filled-primary-500"
+              : "border border-surface-700 preset-tonal-surface",
+          ]}
+        >
           <input
             class="sr-only"
             type="radio"
@@ -84,22 +105,35 @@
     </fieldset>
 
     {#if method === "app"}
-      <div class="search-field package-manager">
-        <label for="package-manager">패키지 관리자</label>
-        <select id="package-manager" name="package-manager" bind:value={manager}>
+      <label class="label w-40">
+        <span class="label-text text-xs font-medium text-surface-400">패키지 관리자</span>
+        <select
+          id="package-manager"
+          name="package-manager"
+          class="select bg-surface-950 text-sm"
+          bind:value={manager}
+        >
           {#each Object.keys(packageManagers) as managerName (managerName)}
             <option value={managerName}>{managerName}</option>
           {/each}
         </select>
-      </div>
+      </label>
     {/if}
 
     {#if !webfont.weightRange && webfont.stylesheets.length > 1}
-      <fieldset class="install-field install-weights">
-        <legend>적용할 굵기</legend>
-        <div class="install-options">
+      <fieldset class="flex flex-col gap-1.5 tabular-nums">
+        <legend class="text-xs font-medium text-surface-400">적용할 굵기</legend>
+        <div class="flex flex-wrap gap-1.5">
           {#each webfont.stylesheets as { weight } (weight)}
-            <label>
+            {@const checked = selectedWeights.includes(weight)}
+            <label
+              class={[
+                "btn min-w-12 cursor-pointer px-3 text-sm",
+                checked
+                  ? "preset-filled-primary-500"
+                  : "border border-surface-700 preset-tonal-surface",
+              ]}
+            >
               <input class="sr-only" type="checkbox" value={weight} bind:group={selectedWeights} />
               {weight}
             </label>
@@ -110,7 +144,7 @@
   </div>
 
   {#if sheets.length}
-    <div class="install-code">
+    <div class="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
       {#if method === "app"}
         <CopyCode label="설치 명령" code={packageManagers[manager] + " " + webfont.package} />
         <CopyCode
@@ -126,18 +160,21 @@
       <CopyCode label="전역 CSS" code={css} />
     </div>
     {#if method === "cdn"}
-      <ul class="webfont-stylesheets" role="list">
+      <ul class="flex flex-wrap gap-3 text-xs" role="list">
         {#each sheets as { weight, url } (url)}
           <li>
-            <a class="usage-reference" href={url}>
+            <a
+              class="inline-flex min-h-11 items-center gap-1 text-primary-300 no-underline hover:underline"
+              href={url}
+            >
               {weight.replace(" ", "–")} CSS 열기
-              <ArrowUpRight size={15} aria-hidden="true" />
+              <ArrowUpRight size={14} aria-hidden="true" />
             </a>
           </li>
         {/each}
       </ul>
     {/if}
   {:else}
-    <p class="install-hint" role="status">적용할 굵기를 선택하세요.</p>
+    <p class="text-sm text-surface-400" role="status">적용할 굵기를 선택하세요.</p>
   {/if}
 </section>
