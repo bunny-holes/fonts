@@ -24,3 +24,14 @@ for (const [path, image] of Object.entries(fontsourceImages)) {
   const id = path.slice("./assets/fontsource/".length, -".png".length);
   fontImages.set(id, { specimen: image, thumbnail: image });
 }
+
+const communityImages = import.meta.glob<string>("./assets/community/*.png", {
+  eager: true,
+  import: "default",
+  query: "?url",
+});
+
+for (const [path, image] of Object.entries(communityImages)) {
+  const id = path.slice("./assets/community/".length, -".png".length);
+  fontImages.set(id, { specimen: image, thumbnail: image });
+}

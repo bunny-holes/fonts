@@ -14,8 +14,9 @@
     Bun: "bun add",
     "Vite+ (vp)": "vp add",
   } as const;
+  const hasNpm = $derived(Boolean(webfont.package));
   const fallbacks: Record<string, string> = { 명조: "serif", 고정폭: "monospace" };
-  let method = $state<"app" | "cdn">("app");
+  let method = $state<"app" | "cdn">(untrack(() => (webfont.package ? "app" : "cdn")));
   let manager = $state<keyof typeof packageManagers>("npm");
   let selectedWeights = $state(
     untrack(() => (webfont.weightRange ? [] : [String(nearestRegular(webfont.stylesheets))])),
@@ -25,6 +26,13 @@
     webfont.weightRange
       ? webfont.stylesheets
       : webfont.stylesheets.filter(({ weight }) => selectedWeights.includes(weight)),
+  );
+  const importCode = $derived(
+    [
+      ...new Set(
+        sheets.flatMap(({ importPath }) => (importPath ? ['import "' + importPath + '";'] : [])),
+      ),
+    ].join("\n"),
   );
   const defaultWeight = $derived(
     webfont.weightRange
@@ -62,49 +70,51 @@
   </div>
 
   <div class="flex flex-wrap items-end gap-4">
-    <fieldset class="flex flex-col gap-1.5">
-      <legend class="text-xs font-medium text-surface-400">적용 방식</legend>
-      <div class="flex flex-wrap gap-2">
-        <label
-          class={[
-            "btn cursor-pointer text-sm",
-            method === "app"
-              ? "preset-filled-primary-500"
-              : "border border-surface-700 preset-tonal-surface",
-          ]}
-        >
-          <input
-            class="sr-only"
-            type="radio"
-            name="install-method"
-            value="app"
-            bind:group={method}
-          />
-          <Package size={16} aria-hidden="true" />
-          앱에 설치
-        </label>
-        <label
-          class={[
-            "btn cursor-pointer text-sm",
-            method === "cdn"
-              ? "preset-filled-primary-500"
-              : "border border-surface-700 preset-tonal-surface",
-          ]}
-        >
-          <input
-            class="sr-only"
-            type="radio"
-            name="install-method"
-            value="cdn"
-            bind:group={method}
-          />
-          <Globe size={16} aria-hidden="true" />
-          CDN
-        </label>
-      </div>
-    </fieldset>
+    {#if hasNpm}
+      <fieldset class="flex flex-col gap-1.5">
+        <legend class="text-xs font-medium text-surface-400">적용 방식</legend>
+        <div class="flex flex-wrap gap-2">
+          <label
+            class={[
+              "btn cursor-pointer text-sm",
+              method === "app"
+                ? "preset-filled-primary-500"
+                : "border border-surface-700 preset-tonal-surface",
+            ]}
+          >
+            <input
+              class="sr-only"
+              type="radio"
+              name="install-method"
+              value="app"
+              bind:group={method}
+            />
+            <Package size={16} aria-hidden="true" />
+            앱에 설치
+          </label>
+          <label
+            class={[
+              "btn cursor-pointer text-sm",
+              method === "cdn"
+                ? "preset-filled-primary-500"
+                : "border border-surface-700 preset-tonal-surface",
+            ]}
+          >
+            <input
+              class="sr-only"
+              type="radio"
+              name="install-method"
+              value="cdn"
+              bind:group={method}
+            />
+            <Globe size={16} aria-hidden="true" />
+            CDN
+          </label>
+        </div>
+      </fieldset>
+    {/if}
 
-    {#if method === "app"}
+    {#if hasNpm && method === "app"}
       <label class="label w-40">
         <span class="label-text text-xs font-medium text-surface-400">패키지 관리자</span>
         <select
@@ -145,12 +155,11 @@
 
   {#if sheets.length}
     <div class="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
-      {#if method === "app"}
+      {#if hasNpm && method === "app" && webfont.package}
         <CopyCode label="설치 명령" code={packageManagers[manager] + " " + webfont.package} />
-        <CopyCode
-          label="앱 진입 파일"
-          code={sheets.map(({ importPath }) => 'import "' + importPath + '";').join("\n")}
-        />
+        {#if importCode}
+          <CopyCode label="앱 진입 파일" code={importCode} />
+        {/if}
       {:else}
         <CopyCode
           label="HTML <head>"
@@ -159,7 +168,7 @@
       {/if}
       <CopyCode label="전역 CSS" code={css} />
     </div>
-    {#if method === "cdn"}
+    {#if !hasNpm || method === "cdn"}
       <ul class="flex flex-wrap gap-3 text-xs" role="list">
         {#each sheets as { weight, url } (url)}
           <li>

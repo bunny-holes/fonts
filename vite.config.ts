@@ -10,7 +10,7 @@ function fontImageManifest(): Plugin {
       for (const item of Object.values(bundle)) {
         if (item.type !== "asset") continue;
         for (const source of item.originalFileNames) {
-          const fontsource = /^src\/assets\/fontsource\/([^/]+)\.png$/.exec(source);
+          const fontsource = /^src\/assets\/(?:fontsource|community)\/([^/]+)\.png$/.exec(source);
           if (fontsource) {
             const url = "./" + item.fileName;
             images[fontsource[1]] = { thumbnail: url, specimen: url };

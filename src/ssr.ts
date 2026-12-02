@@ -249,10 +249,14 @@ function renderDetail(font: FontFamily, images: FontImageMap) {
     <span class="badge preset-tonal-surface">WOFF2 · unicode-range</span>
   </div>
   <div class="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
-    <div class="card flex min-w-0 flex-col overflow-hidden border border-surface-800 bg-surface-950">
+    ${
+      font.webfont.package
+        ? `<div class="card flex min-w-0 flex-col overflow-hidden border border-surface-800 bg-surface-950">
       <div class="border-b border-surface-800 px-3 py-2 text-xs font-semibold text-surface-300">설치 명령</div>
       <pre class="overflow-x-auto p-3 font-mono text-xs leading-relaxed whitespace-pre-wrap wrap-anywhere text-surface-100"><code>${esc("npm install " + font.webfont.package)}</code></pre>
-    </div>
+    </div>`
+        : ""
+    }
     ${
       first
         ? `<div class="card flex min-w-0 flex-col overflow-hidden border border-surface-800 bg-surface-950">

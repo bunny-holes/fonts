@@ -81,7 +81,7 @@ function describeFont(font: FontFamily) {
           "",
           "## 웹폰트 CSS",
           `CSS 글꼴 이름 ${font.webfont.family}`,
-          `설치 패키지 ${font.webfont.package}`,
+          ...(font.webfont.package ? [`설치 패키지 ${font.webfont.package}`] : []),
           ...font.webfont.stylesheets.map(
             ({ weight, url }) => `- [${weight.replace(" ", "–")} CSS](${url})`,
           ),
@@ -110,7 +110,7 @@ function createFontServer() {
     {
       title: "글꼴 검색",
       description:
-        "Search in Korean or English. Use an empty query to browse up to 50 families. Optional filters combine, and a weight within a variable font's supported range matches that font.",
+        "Search in Korean or English. Use an empty query to browse up to 100 families. Optional filters combine, and a weight within a variable font's supported range matches that font.",
       inputSchema: z.object({
         query: z.string().trim().max(120),
         script: z.enum(scripts).optional().describe("Primary writing system"),
@@ -124,7 +124,7 @@ function createFontServer() {
     },
     (filters) => {
       const matches = searchFonts(filters);
-      return jsonResult({ results: matches.slice(0, 50).map(searchHit) });
+      return jsonResult({ results: matches.slice(0, 100).map(searchHit) });
     },
   );
 

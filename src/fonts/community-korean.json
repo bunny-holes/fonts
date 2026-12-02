@@ -1,0 +1,1033 @@
+[
+  {
+    "id": "pretendard",
+    "name": "Pretendard",
+    "family": "Pretendard",
+    "cssFamily": "Pretendard Variable",
+    "publisher": "길형진 (Orioncactus)",
+    "script": "한글",
+    "style": "고딕",
+    "aliases": ["프리텐다드", "프리텐다드 가변", "Pretendard Variable", "UI 고딕"],
+    "version": "1.3.9",
+    "source": "https://github.com/orioncactus/pretendard",
+    "download": {
+      "url": "https://github.com/orioncactus/pretendard/releases/download/v1.3.9/Pretendard-1.3.9.zip",
+      "kind": "file",
+      "formats": ["otf", "ttf", "woff2"],
+      "provider": "GitHub"
+    },
+    "npmPackage": "pretendard@1.3.9",
+    "weightRange": {
+      "min": 45,
+      "max": 920
+    },
+    "weights": [
+      {
+        "value": 100,
+        "label": "Thin"
+      },
+      {
+        "value": 200,
+        "label": "ExtraLight"
+      },
+      {
+        "value": 300,
+        "label": "Light"
+      },
+      {
+        "value": 400,
+        "label": "Regular"
+      },
+      {
+        "value": 500,
+        "label": "Medium"
+      },
+      {
+        "value": 600,
+        "label": "SemiBold"
+      },
+      {
+        "value": 700,
+        "label": "Bold"
+      },
+      {
+        "value": 800,
+        "label": "ExtraBold"
+      },
+      {
+        "value": 900,
+        "label": "Black"
+      }
+    ],
+    "stylesheets": [
+      {
+        "weight": "45 920",
+        "file": "index.css",
+        "importPath": "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css"
+      }
+    ],
+    "codepoints": 14336,
+    "coverage": [
+      {
+        "label": "현대 한글 음절",
+        "detail": "11,172자 전체 · U+AC00–U+D7A3"
+      },
+      {
+        "label": "한글 호환 자모",
+        "detail": "53 / 94자 · U+3131–U+318E"
+      },
+      {
+        "label": "기본 영문·숫자·기호",
+        "detail": "95자 전체 · U+0020–U+007E"
+      },
+      {
+        "label": "CJK 통합 한자",
+        "detail": "0 / 20,992자 · U+4E00–U+9FFF",
+        "unsupported": true
+      }
+    ]
+  },
+  {
+    "id": "wanted-sans",
+    "name": "Wanted Sans",
+    "family": "Wanted Sans",
+    "cssFamily": "Wanted Sans Variable",
+    "publisher": "원티드랩",
+    "script": "한글",
+    "style": "고딕",
+    "aliases": ["원티드 산스", "원티드산스", "Wanted Sans Variable"],
+    "version": "1.0.3",
+    "source": "https://github.com/wanteddev/wanted-sans",
+    "download": {
+      "url": "https://github.com/wanteddev/wanted-sans/releases/download/v1.0.3/WantedSans-1.0.3.zip",
+      "kind": "file",
+      "formats": ["otf", "ttf", "woff2"],
+      "provider": "GitHub"
+    },
+    "npmPackage": "wanted-sans@1.0.3",
+    "weightRange": {
+      "min": 400,
+      "max": 1000
+    },
+    "weights": [
+      {
+        "value": 400,
+        "label": "Regular"
+      },
+      {
+        "value": 500,
+        "label": "Medium"
+      },
+      {
+        "value": 600,
+        "label": "SemiBold"
+      },
+      {
+        "value": 700,
+        "label": "Bold"
+      },
+      {
+        "value": 800,
+        "label": "ExtraBold"
+      },
+      {
+        "value": 900,
+        "label": "Black"
+      }
+    ],
+    "stylesheets": [
+      {
+        "weight": "400 1000",
+        "file": "index.css",
+        "importPath": "wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.css"
+      }
+    ],
+    "codepoints": 12032,
+    "coverage": [
+      {
+        "label": "현대 한글 음절",
+        "detail": "11,172자 전체 · U+AC00–U+D7A3"
+      },
+      {
+        "label": "한글 호환 자모",
+        "detail": "52 / 94자 · U+3131–U+318E"
+      },
+      {
+        "label": "기본 영문·숫자·기호",
+        "detail": "95자 전체 · U+0020–U+007E"
+      },
+      {
+        "label": "CJK 통합 한자",
+        "detail": "0 / 20,992자 · U+4E00–U+9FFF",
+        "unsupported": true
+      }
+    ]
+  },
+  {
+    "id": "freesentation",
+    "name": "Freesentation",
+    "family": "Freesentation",
+    "cssFamily": "Freesentation",
+    "publisher": "프리젠테이션",
+    "script": "한글",
+    "style": "고딕",
+    "aliases": ["프리젠테이션", "프리젠테이션 가변", "Freesentation VF"],
+    "version": "2.001",
+    "source": "https://github.com/freesentation/freesentation",
+    "download": {
+      "url": "https://raw.githubusercontent.com/freesentation/freesentation/main/FreesentationVF-2.001.zip",
+      "kind": "file",
+      "formats": ["ttf"],
+      "provider": "GitHub"
+    },
+    "weightRange": {
+      "min": 100,
+      "max": 900
+    },
+    "weights": [
+      {
+        "value": 100,
+        "label": "Thin"
+      },
+      {
+        "value": 200,
+        "label": "ExtraLight"
+      },
+      {
+        "value": 300,
+        "label": "Light"
+      },
+      {
+        "value": 400,
+        "label": "Regular"
+      },
+      {
+        "value": 500,
+        "label": "Medium"
+      },
+      {
+        "value": 600,
+        "label": "SemiBold"
+      },
+      {
+        "value": 700,
+        "label": "Bold"
+      },
+      {
+        "value": 800,
+        "label": "ExtraBold"
+      },
+      {
+        "value": 900,
+        "label": "Black"
+      }
+    ],
+    "stylesheets": [
+      {
+        "weight": "100 900",
+        "file": "index.css"
+      }
+    ],
+    "codepoints": 14527,
+    "coverage": [
+      {
+        "label": "현대 한글 음절",
+        "detail": "11,172자 전체 · U+AC00–U+D7A3"
+      },
+      {
+        "label": "한글 호환 자모",
+        "detail": "52 / 94자 · U+3131–U+318E"
+      },
+      {
+        "label": "기본 영문·숫자·기호",
+        "detail": "95자 전체 · U+0020–U+007E"
+      },
+      {
+        "label": "CJK 통합 한자",
+        "detail": "1,801 / 20,992자 · U+4E00–U+9FFF"
+      }
+    ]
+  },
+  {
+    "id": "nanumsquare-neo",
+    "name": "나눔스퀘어 네오",
+    "family": "NanumSquare Neo",
+    "cssFamily": "NanumSquare Neo",
+    "publisher": "네이버",
+    "script": "한글",
+    "style": "고딕",
+    "aliases": ["NanumSquare Neo", "나눔스퀘어네오", "Naver"],
+    "version": "1.00",
+    "source": "https://hangeul.naver.com/font",
+    "download": {
+      "url": "https://hangeul.pstatic.net/hangeul_static/webfont/zips/nanum-square-neo.zip",
+      "kind": "file",
+      "formats": ["ttf", "otf"],
+      "provider": "네이버"
+    },
+    "weightRange": {
+      "min": 100,
+      "max": 900
+    },
+    "weights": [
+      {
+        "value": 100,
+        "label": "Thin"
+      },
+      {
+        "value": 200,
+        "label": "ExtraLight"
+      },
+      {
+        "value": 300,
+        "label": "Light"
+      },
+      {
+        "value": 400,
+        "label": "Regular"
+      },
+      {
+        "value": 500,
+        "label": "Medium"
+      },
+      {
+        "value": 600,
+        "label": "SemiBold"
+      },
+      {
+        "value": 700,
+        "label": "Bold"
+      },
+      {
+        "value": 800,
+        "label": "ExtraBold"
+      },
+      {
+        "value": 900,
+        "label": "Black"
+      }
+    ],
+    "stylesheets": [
+      {
+        "weight": "100 900",
+        "file": "index.css"
+      }
+    ],
+    "codepoints": 12168,
+    "coverage": [
+      {
+        "label": "현대 한글 음절",
+        "detail": "11,172자 전체 · U+AC00–U+D7A3"
+      },
+      {
+        "label": "한글 호환 자모",
+        "detail": "94자 전체 · U+3131–U+318E"
+      },
+      {
+        "label": "기본 영문·숫자·기호",
+        "detail": "95자 전체 · U+0020–U+007E"
+      },
+      {
+        "label": "CJK 통합 한자",
+        "detail": "0 / 20,992자 · U+4E00–U+9FFF",
+        "unsupported": true
+      }
+    ]
+  },
+  {
+    "id": "spoqa-han-sans-neo",
+    "name": "Spoqa Han Sans Neo",
+    "family": "Spoqa Han Sans Neo",
+    "cssFamily": "Spoqa Han Sans Neo",
+    "publisher": "스포카",
+    "script": "한글",
+    "style": "고딕",
+    "aliases": ["스포카 한 산스 네오", "스포카한산스", "Spoqa"],
+    "version": "3.3.0",
+    "source": "https://github.com/spoqa/spoqa-han-sans",
+    "download": {
+      "url": "https://github.com/spoqa/spoqa-han-sans/releases/download/v3.3.0/SpoqaHanSansNeo_TTF_original.zip",
+      "kind": "file",
+      "formats": ["ttf"],
+      "provider": "GitHub"
+    },
+    "weights": [
+      {
+        "value": 100,
+        "label": "Thin"
+      },
+      {
+        "value": 300,
+        "label": "Light"
+      },
+      {
+        "value": 400,
+        "label": "Regular"
+      },
+      {
+        "value": 500,
+        "label": "Medium"
+      },
+      {
+        "value": 700,
+        "label": "Bold"
+      }
+    ],
+    "stylesheets": [
+      {
+        "weight": "100",
+        "file": "100.css"
+      },
+      {
+        "weight": "300",
+        "file": "300.css"
+      },
+      {
+        "weight": "400",
+        "file": "400.css"
+      },
+      {
+        "weight": "500",
+        "file": "500.css"
+      },
+      {
+        "weight": "700",
+        "file": "700.css"
+      }
+    ],
+    "codepoints": 44648,
+    "coverage": [
+      {
+        "label": "현대 한글 음절",
+        "detail": "11,172자 전체 · U+AC00–U+D7A3"
+      },
+      {
+        "label": "한글 호환 자모",
+        "detail": "94자 전체 · U+3131–U+318E"
+      },
+      {
+        "label": "기본 영문·숫자·기호",
+        "detail": "95자 전체 · U+0020–U+007E"
+      },
+      {
+        "label": "CJK 통합 한자",
+        "detail": "20,945 / 20,992자 · U+4E00–U+9FFF"
+      }
+    ]
+  },
+  {
+    "id": "paperlogy",
+    "name": "Paperlogy",
+    "family": "Paperlogy",
+    "cssFamily": "Paperlogy",
+    "publisher": "프리젠테이션",
+    "script": "한글",
+    "style": "장식체",
+    "aliases": ["페이퍼로지", "제목용", "타이틀"],
+    "version": "1.001",
+    "source": "https://github.com/freesentation/paperlogy",
+    "download": {
+      "url": "https://raw.githubusercontent.com/freesentation/paperlogy/main/Paperlogy-1.001.zip",
+      "kind": "file",
+      "formats": ["ttf"],
+      "provider": "GitHub"
+    },
+    "weights": [
+      {
+        "value": 100,
+        "label": "Thin"
+      },
+      {
+        "value": 200,
+        "label": "ExtraLight"
+      },
+      {
+        "value": 300,
+        "label": "Light"
+      },
+      {
+        "value": 400,
+        "label": "Regular"
+      },
+      {
+        "value": 500,
+        "label": "Medium"
+      },
+      {
+        "value": 600,
+        "label": "SemiBold"
+      },
+      {
+        "value": 700,
+        "label": "Bold"
+      },
+      {
+        "value": 800,
+        "label": "ExtraBold"
+      },
+      {
+        "value": 900,
+        "label": "Black"
+      }
+    ],
+    "stylesheets": [
+      {
+        "weight": "100",
+        "file": "100.css"
+      },
+      {
+        "weight": "200",
+        "file": "200.css"
+      },
+      {
+        "weight": "300",
+        "file": "300.css"
+      },
+      {
+        "weight": "400",
+        "file": "400.css"
+      },
+      {
+        "weight": "500",
+        "file": "500.css"
+      },
+      {
+        "weight": "600",
+        "file": "600.css"
+      },
+      {
+        "weight": "700",
+        "file": "700.css"
+      },
+      {
+        "weight": "800",
+        "file": "800.css"
+      },
+      {
+        "weight": "900",
+        "file": "900.css"
+      }
+    ],
+    "codepoints": 14093,
+    "coverage": [
+      {
+        "label": "현대 한글 음절",
+        "detail": "11,172자 전체 · U+AC00–U+D7A3"
+      },
+      {
+        "label": "한글 호환 자모",
+        "detail": "52 / 94자 · U+3131–U+318E"
+      },
+      {
+        "label": "기본 영문·숫자·기호",
+        "detail": "95자 전체 · U+0020–U+007E"
+      },
+      {
+        "label": "CJK 통합 한자",
+        "detail": "2,135 / 20,992자 · U+4E00–U+9FFF"
+      }
+    ]
+  },
+  {
+    "id": "maruburi",
+    "name": "마루 부리",
+    "family": "MaruBuri",
+    "cssFamily": "MaruBuri",
+    "publisher": "네이버",
+    "script": "한글",
+    "style": "명조",
+    "aliases": ["MaruBuri", "마루부리", "Naver", "화면용 명조"],
+    "version": "1.00",
+    "source": "https://hangeul.naver.com/font",
+    "download": {
+      "url": "https://hangeul.naver.com/hangeul_static/webfont/zips/maruburi.zip",
+      "kind": "file",
+      "formats": ["ttf", "otf"],
+      "provider": "네이버"
+    },
+    "weights": [
+      {
+        "value": 200,
+        "label": "ExtraLight"
+      },
+      {
+        "value": 300,
+        "label": "Light"
+      },
+      {
+        "value": 400,
+        "label": "Regular"
+      },
+      {
+        "value": 600,
+        "label": "SemiBold"
+      },
+      {
+        "value": 700,
+        "label": "Bold"
+      }
+    ],
+    "stylesheets": [
+      {
+        "weight": "200",
+        "file": "200.css"
+      },
+      {
+        "weight": "300",
+        "file": "300.css"
+      },
+      {
+        "weight": "400",
+        "file": "400.css"
+      },
+      {
+        "weight": "600",
+        "file": "600.css"
+      },
+      {
+        "weight": "700",
+        "file": "700.css"
+      }
+    ],
+    "codepoints": 12398,
+    "coverage": [
+      {
+        "label": "현대 한글 음절",
+        "detail": "11,172자 전체 · U+AC00–U+D7A3"
+      },
+      {
+        "label": "한글 호환 자모",
+        "detail": "51 / 94자 · U+3131–U+318E"
+      },
+      {
+        "label": "기본 영문·숫자·기호",
+        "detail": "95자 전체 · U+0020–U+007E"
+      },
+      {
+        "label": "CJK 통합 한자",
+        "detail": "0 / 20,992자 · U+4E00–U+9FFF",
+        "unsupported": true
+      }
+    ]
+  },
+  {
+    "id": "galmuri11",
+    "name": "Galmuri11",
+    "family": "Galmuri11",
+    "cssFamily": "Galmuri11",
+    "publisher": "Quiple",
+    "script": "한글",
+    "style": "픽셀",
+    "aliases": ["갈무리11", "갈무리", "픽셀", "레트로", "도트", "비트맵", "Galmuri"],
+    "version": "2.40.4",
+    "source": "https://github.com/quiple/galmuri",
+    "download": {
+      "url": "https://github.com/quiple/galmuri/releases/download/v2.40.4/Galmuri-v2.40.4.zip",
+      "kind": "file",
+      "formats": ["ttf"],
+      "provider": "GitHub"
+    },
+    "npmPackage": "galmuri@2.40.3",
+    "weights": [
+      {
+        "value": 400,
+        "label": "Regular"
+      },
+      {
+        "value": 700,
+        "label": "Bold"
+      }
+    ],
+    "stylesheets": [
+      {
+        "weight": "400",
+        "file": "400.css",
+        "importPath": "galmuri/dist/galmuri.css"
+      },
+      {
+        "weight": "700",
+        "file": "700.css",
+        "importPath": "galmuri/dist/galmuri.css"
+      }
+    ],
+    "codepoints": 20965,
+    "coverage": [
+      {
+        "label": "현대 한글 음절",
+        "detail": "11,172자 전체 · U+AC00–U+D7A3"
+      },
+      {
+        "label": "한글 호환 자모",
+        "detail": "94자 전체 · U+3131–U+318E"
+      },
+      {
+        "label": "기본 영문·숫자·기호",
+        "detail": "95자 전체 · U+0020–U+007E"
+      },
+      {
+        "label": "CJK 통합 한자",
+        "detail": "6,477 / 20,992자 · U+4E00–U+9FFF"
+      }
+    ]
+  },
+  {
+    "id": "galmuri9",
+    "name": "Galmuri9",
+    "family": "Galmuri9",
+    "cssFamily": "Galmuri9",
+    "publisher": "Quiple",
+    "script": "한글",
+    "style": "픽셀",
+    "aliases": ["갈무리9", "갈무리", "픽셀", "레트로", "도트", "비트맵", "Galmuri"],
+    "version": "2.40.4",
+    "source": "https://github.com/quiple/galmuri",
+    "download": {
+      "url": "https://github.com/quiple/galmuri/releases/download/v2.40.4/Galmuri-v2.40.4.zip",
+      "kind": "file",
+      "formats": ["ttf"],
+      "provider": "GitHub"
+    },
+    "npmPackage": "galmuri@2.40.3",
+    "weights": [
+      {
+        "value": 400,
+        "label": "Regular"
+      }
+    ],
+    "stylesheets": [
+      {
+        "weight": "400",
+        "file": "400.css",
+        "importPath": "galmuri/dist/galmuri.css"
+      }
+    ],
+    "codepoints": 20711,
+    "coverage": [
+      {
+        "label": "현대 한글 음절",
+        "detail": "11,172자 전체 · U+AC00–U+D7A3"
+      },
+      {
+        "label": "한글 호환 자모",
+        "detail": "94자 전체 · U+3131–U+318E"
+      },
+      {
+        "label": "기본 영문·숫자·기호",
+        "detail": "95자 전체 · U+0020–U+007E"
+      },
+      {
+        "label": "CJK 통합 한자",
+        "detail": "6,375 / 20,992자 · U+4E00–U+9FFF"
+      }
+    ]
+  },
+  {
+    "id": "galmuri14",
+    "name": "Galmuri14",
+    "family": "Galmuri14",
+    "cssFamily": "Galmuri14",
+    "publisher": "Quiple",
+    "script": "한글",
+    "style": "픽셀",
+    "aliases": ["갈무리14", "갈무리", "픽셀", "레트로", "도트", "비트맵", "Galmuri"],
+    "version": "2.40.4",
+    "source": "https://github.com/quiple/galmuri",
+    "download": {
+      "url": "https://github.com/quiple/galmuri/releases/download/v2.40.4/Galmuri-v2.40.4.zip",
+      "kind": "file",
+      "formats": ["ttf"],
+      "provider": "GitHub"
+    },
+    "npmPackage": "galmuri@2.40.3",
+    "weights": [
+      {
+        "value": 400,
+        "label": "Regular"
+      }
+    ],
+    "stylesheets": [
+      {
+        "weight": "400",
+        "file": "400.css",
+        "importPath": "galmuri/dist/galmuri.css"
+      }
+    ],
+    "codepoints": 19222,
+    "coverage": [
+      {
+        "label": "현대 한글 음절",
+        "detail": "11,172자 전체 · U+AC00–U+D7A3"
+      },
+      {
+        "label": "한글 호환 자모",
+        "detail": "94자 전체 · U+3131–U+318E"
+      },
+      {
+        "label": "기본 영문·숫자·기호",
+        "detail": "95자 전체 · U+0020–U+007E"
+      },
+      {
+        "label": "CJK 통합 한자",
+        "detail": "6,356 / 20,992자 · U+4E00–U+9FFF"
+      }
+    ]
+  },
+  {
+    "id": "galmuri-mono11",
+    "name": "GalmuriMono11",
+    "family": "GalmuriMono11",
+    "cssFamily": "GalmuriMono11",
+    "publisher": "Quiple",
+    "script": "한글",
+    "style": "고정폭",
+    "aliases": ["갈무리 모노11", "갈무리", "픽셀", "코딩", "레트로", "도트", "Galmuri"],
+    "version": "2.40.4",
+    "source": "https://github.com/quiple/galmuri",
+    "download": {
+      "url": "https://github.com/quiple/galmuri/releases/download/v2.40.4/Galmuri-v2.40.4.zip",
+      "kind": "file",
+      "formats": ["ttf"],
+      "provider": "GitHub"
+    },
+    "npmPackage": "galmuri@2.40.3",
+    "weights": [
+      {
+        "value": 400,
+        "label": "Regular"
+      }
+    ],
+    "stylesheets": [
+      {
+        "weight": "400",
+        "file": "400.css",
+        "importPath": "galmuri/dist/galmuri.css"
+      }
+    ],
+    "codepoints": 20324,
+    "coverage": [
+      {
+        "label": "현대 한글 음절",
+        "detail": "11,172자 전체 · U+AC00–U+D7A3"
+      },
+      {
+        "label": "한글 호환 자모",
+        "detail": "94자 전체 · U+3131–U+318E"
+      },
+      {
+        "label": "기본 영문·숫자·기호",
+        "detail": "95자 전체 · U+0020–U+007E"
+      },
+      {
+        "label": "CJK 통합 한자",
+        "detail": "6,477 / 20,992자 · U+4E00–U+9FFF"
+      }
+    ]
+  },
+  {
+    "id": "neodgm",
+    "name": "Neo둥근모",
+    "family": "NeoDunggeunmo",
+    "cssFamily": "NeoDunggeunmo",
+    "publisher": "Eunbin Jeong (Dalgona.)",
+    "script": "한글",
+    "style": "픽셀",
+    "aliases": ["네오둥근모", "둥근모", "NeoDunggeunmo", "픽셀", "레트로", "도트", "비트맵"],
+    "version": "1.601",
+    "source": "https://github.com/Dalgona/neodgm",
+    "download": {
+      "url": "https://github.com/Dalgona/neodgm/releases/download/v1.601/neodgm.ttf",
+      "kind": "file",
+      "formats": ["ttf"],
+      "provider": "GitHub"
+    },
+    "weights": [
+      {
+        "value": 400,
+        "label": "Regular"
+      }
+    ],
+    "stylesheets": [
+      {
+        "weight": "400",
+        "file": "400.css"
+      }
+    ],
+    "codepoints": 12506,
+    "coverage": [
+      {
+        "label": "현대 한글 음절",
+        "detail": "11,172자 전체 · U+AC00–U+D7A3"
+      },
+      {
+        "label": "한글 호환 자모",
+        "detail": "51 / 94자 · U+3131–U+318E"
+      },
+      {
+        "label": "기본 영문·숫자·기호",
+        "detail": "95자 전체 · U+0020–U+007E"
+      },
+      {
+        "label": "CJK 통합 한자",
+        "detail": "0 / 20,992자 · U+4E00–U+9FFF",
+        "unsupported": true
+      }
+    ]
+  },
+  {
+    "id": "neodgm-pro",
+    "name": "Neo둥근모 Pro",
+    "family": "NeoDunggeunmo Pro",
+    "cssFamily": "NeoDunggeunmo Pro",
+    "publisher": "Eunbin Jeong (Dalgona.)",
+    "script": "한글",
+    "style": "픽셀",
+    "aliases": ["네오둥근모 프로", "둥근모", "NeoDunggeunmo Pro", "픽셀", "레트로", "도트"],
+    "version": "1.020",
+    "source": "https://github.com/Dalgona/neodgm-pro",
+    "download": {
+      "url": "https://github.com/Dalgona/neodgm-pro/releases/download/v1.020/NeoDunggeunmoPro-Regular.ttf",
+      "kind": "file",
+      "formats": ["ttf"],
+      "provider": "GitHub"
+    },
+    "weights": [
+      {
+        "value": 400,
+        "label": "Regular"
+      }
+    ],
+    "stylesheets": [
+      {
+        "weight": "400",
+        "file": "400.css"
+      }
+    ],
+    "codepoints": 12505,
+    "coverage": [
+      {
+        "label": "현대 한글 음절",
+        "detail": "11,172자 전체 · U+AC00–U+D7A3"
+      },
+      {
+        "label": "한글 호환 자모",
+        "detail": "51 / 94자 · U+3131–U+318E"
+      },
+      {
+        "label": "기본 영문·숫자·기호",
+        "detail": "95자 전체 · U+0020–U+007E"
+      },
+      {
+        "label": "CJK 통합 한자",
+        "detail": "0 / 20,992자 · U+4E00–U+9FFF",
+        "unsupported": true
+      }
+    ]
+  },
+  {
+    "id": "neodgm-code",
+    "name": "Neo둥근모 Code",
+    "family": "NeoDunggeunmo Code",
+    "cssFamily": "NeoDunggeunmo Code",
+    "publisher": "Eunbin Jeong (Dalgona.)",
+    "script": "한글",
+    "style": "고정폭",
+    "aliases": ["네오둥근모 코드", "NeoDunggeunmo Code", "픽셀", "코딩", "터미널", "합자"],
+    "version": "1.601",
+    "source": "https://github.com/Dalgona/neodgm",
+    "download": {
+      "url": "https://github.com/Dalgona/neodgm/releases/download/v1.601/neodgm_code.ttf",
+      "kind": "file",
+      "formats": ["ttf"],
+      "provider": "GitHub"
+    },
+    "weights": [
+      {
+        "value": 400,
+        "label": "Regular"
+      }
+    ],
+    "stylesheets": [
+      {
+        "weight": "400",
+        "file": "400.css"
+      }
+    ],
+    "codepoints": 12506,
+    "coverage": [
+      {
+        "label": "현대 한글 음절",
+        "detail": "11,172자 전체 · U+AC00–U+D7A3"
+      },
+      {
+        "label": "한글 호환 자모",
+        "detail": "51 / 94자 · U+3131–U+318E"
+      },
+      {
+        "label": "기본 영문·숫자·기호",
+        "detail": "95자 전체 · U+0020–U+007E"
+      },
+      {
+        "label": "CJK 통합 한자",
+        "detail": "0 / 20,992자 · U+4E00–U+9FFF",
+        "unsupported": true
+      }
+    ]
+  },
+  {
+    "id": "d2coding",
+    "name": "D2Coding",
+    "family": "D2Coding",
+    "cssFamily": "D2Coding",
+    "publisher": "네이버",
+    "script": "한글",
+    "style": "고정폭",
+    "aliases": ["D2 코딩", "디투코딩", "네이버 코딩", "코딩", "개발자", "터미널", "Naver"],
+    "version": "1.4.0",
+    "source": "https://github.com/naver/d2codingfont",
+    "download": {
+      "url": "https://github.com/naver/d2codingfont/releases/download/VER1.4.0/D2Coding-Ver1.4.0-20261003.zip",
+      "kind": "file",
+      "formats": ["ttf"],
+      "provider": "GitHub"
+    },
+    "weights": [
+      {
+        "value": 400,
+        "label": "Regular"
+      },
+      {
+        "value": 700,
+        "label": "Bold"
+      }
+    ],
+    "stylesheets": [
+      {
+        "weight": "400",
+        "file": "400.css"
+      },
+      {
+        "weight": "700",
+        "file": "700.css"
+      }
+    ],
+    "codepoints": 19936,
+    "coverage": [
+      {
+        "label": "현대 한글 음절",
+        "detail": "11,172자 전체 · U+AC00–U+D7A3"
+      },
+      {
+        "label": "한글 호환 자모",
+        "detail": "94자 전체 · U+3131–U+318E"
+      },
+      {
+        "label": "기본 영문·숫자·기호",
+        "detail": "95자 전체 · U+0020–U+007E"
+      },
+      {
+        "label": "CJK 통합 한자",
+        "detail": "4,620 / 20,992자 · U+4E00–U+9FFF"
+      }
+    ]
+  }
+]

@@ -1,4 +1,5 @@
 import { arita } from "./fonts/arita";
+import { communityKorean } from "./fonts/community";
 import { fontsourceKorean } from "./fonts/fontsource";
 import type { FontFamily } from "./fonts/types";
 
@@ -42,7 +43,7 @@ export const emptyCatalogFilters: CatalogFilters = {
   sort: "recommended",
 };
 
-export const catalog: readonly FontFamily[] = [...fontsourceKorean, ...arita];
+export const catalog: readonly FontFamily[] = [...communityKorean, ...fontsourceKorean, ...arita];
 export const scripts = [...new Set(catalog.map((font) => font.script))];
 export const styles = [...new Set(catalog.map((font) => font.style))];
 export const kinds = ["static", "variable"] as const;

@@ -1,5 +1,5 @@
 {
-  "release": "8c2b3d40764f3e17",
+  "release": "cefe4eec3f42f74a",
   "fonts": {
     "42dot-sans": {
       "version": "5.3.0",
@@ -659,6 +659,246 @@
         "name": "arita-sans-sc-1.01-original.zip",
         "bytes": 5614416,
         "sha256": "29f2efebb57b358ad74c03de65813f4ab88612c39af53a1e5a0c4cbf8ec48a90"
+      }
+    },
+    "pretendard": {
+      "version": "1.3.9",
+      "cssBaseUrl": "https://font-assets.xiyo.dev/pretendard/1.3.9/",
+      "original": {
+        "url": "https://font-assets.xiyo.dev/pretendard/1.3.9/pretendard-1.3.9.tgz",
+        "name": "pretendard-1.3.9.tgz",
+        "bytes": 72081687,
+        "sha256": "0ffc240cee83be02520fb4ac1b2a0a51052b9d13506ade0ba90c591dbbb3bd53"
+      },
+      "webfonts": {
+        "url": "https://font-assets.xiyo.dev/pretendard/1.3.9/pretendard-1.3.9-webfonts.zip",
+        "name": "pretendard-1.3.9-webfonts.zip",
+        "bytes": 2995200,
+        "sha256": "848e50e06bb138b31b55abb53ad142d2478895b7a331238a57778347646b93a9"
+      }
+    },
+    "wanted-sans": {
+      "version": "1.0.3",
+      "cssBaseUrl": "https://font-assets.xiyo.dev/wanted-sans/1.0.3/",
+      "original": {
+        "url": "https://font-assets.xiyo.dev/wanted-sans/1.0.3/wanted-sans-1.0.3.tgz",
+        "name": "wanted-sans-1.0.3.tgz",
+        "bytes": 32923585,
+        "sha256": "43116ff89a3560fe01458b633b72e38e555f954e86206d1f4c3675ae722f1093"
+      },
+      "webfonts": {
+        "url": "https://font-assets.xiyo.dev/wanted-sans/1.0.3/wanted-sans-1.0.3-webfonts.zip",
+        "name": "wanted-sans-1.0.3-webfonts.zip",
+        "bytes": 2318460,
+        "sha256": "9c51894274bc203db5a8ee3367f733f5eb321df70a1d3e65723eb35976f1f6ba"
+      }
+    },
+    "freesentation": {
+      "version": "2.001",
+      "cssBaseUrl": "https://font-assets.xiyo.dev/freesentation/2.001/",
+      "original": {
+        "url": "https://font-assets.xiyo.dev/freesentation/2.001/freesentation-2.001-original.zip",
+        "name": "freesentation-2.001-original.zip",
+        "bytes": 3328439,
+        "sha256": "f7abca64649c6015c73fe34cf3b08e5103f109eb443d5637311b58c5d3b98cfa"
+      },
+      "webfonts": {
+        "url": "https://font-assets.xiyo.dev/freesentation/2.001/freesentation-2.001-webfonts.zip",
+        "name": "freesentation-2.001-webfonts.zip",
+        "bytes": 2747561,
+        "sha256": "ec50f68f40913c7fc83a7ab5efabb3d6d38258c0f794ecec451429691bdc2c37"
+      }
+    },
+    "nanumsquare-neo": {
+      "version": "1.00",
+      "cssBaseUrl": "https://font-assets.xiyo.dev/nanumsquare-neo/1.00/",
+      "original": {
+        "url": "https://font-assets.xiyo.dev/nanumsquare-neo/1.00/nanumsquare-neo-1.00-original.zip",
+        "name": "nanumsquare-neo-1.00-original.zip",
+        "bytes": 3058564,
+        "sha256": "c6df4b1829f78c18e5f5048a07f3719fef5d2c0ab3faa0a940255dcf9241b68c"
+      },
+      "webfonts": {
+        "url": "https://font-assets.xiyo.dev/nanumsquare-neo/1.00/nanumsquare-neo-1.00-webfonts.zip",
+        "name": "nanumsquare-neo-1.00-webfonts.zip",
+        "bytes": 2214236,
+        "sha256": "3099aefd2dc2f704fbadbc7a6a0de6b3bbd12cf4265c6667fba0e4aea1f5db48"
+      }
+    },
+    "spoqa-han-sans-neo": {
+      "version": "3.3.0",
+      "cssBaseUrl": "https://font-assets.xiyo.dev/spoqa-han-sans-neo/3.3.0/",
+      "original": {
+        "url": "https://font-assets.xiyo.dev/spoqa-han-sans-neo/3.3.0/spoqa-han-sans-neo-3.3.0-original.zip",
+        "name": "spoqa-han-sans-neo-3.3.0-original.zip",
+        "bytes": 39041943,
+        "sha256": "f218c15cf778252b1ff374d0ccef0b960fa1452a02bb17bbd5f6ea3959b3eb7a"
+      },
+      "webfonts": {
+        "url": "https://font-assets.xiyo.dev/spoqa-han-sans-neo/3.3.0/spoqa-han-sans-neo-3.3.0-webfonts.zip",
+        "name": "spoqa-han-sans-neo-3.3.0-webfonts.zip",
+        "bytes": 30024136,
+        "sha256": "ad114e2e4b99cbbcbb80c433b68e31e5268bf7a50d551e32b9880d82b4047070"
+      }
+    },
+    "paperlogy": {
+      "version": "1.001",
+      "cssBaseUrl": "https://font-assets.xiyo.dev/paperlogy/1.001/",
+      "original": {
+        "url": "https://font-assets.xiyo.dev/paperlogy/1.001/paperlogy-1.001-original.zip",
+        "name": "paperlogy-1.001-original.zip",
+        "bytes": 5605310,
+        "sha256": "da46484accaef02ec94e6b00aabc3d3fd0f4f800a7e4ceeb3e699e65f21d4636"
+      },
+      "webfonts": {
+        "url": "https://font-assets.xiyo.dev/paperlogy/1.001/paperlogy-1.001-webfonts.zip",
+        "name": "paperlogy-1.001-webfonts.zip",
+        "bytes": 4537105,
+        "sha256": "e34449975e950ba66b5502f18044133ded34f238bad5daa802f1f2b795cbe8f2"
+      }
+    },
+    "maruburi": {
+      "version": "1.00",
+      "cssBaseUrl": "https://font-assets.xiyo.dev/maruburi/1.00/",
+      "original": {
+        "url": "https://font-assets.xiyo.dev/maruburi/1.00/maruburi-1.00-original.zip",
+        "name": "maruburi-1.00-original.zip",
+        "bytes": 5068063,
+        "sha256": "492f7ccbe64c110533f35abf38d5998f12832d8149001cc0241eb8f400678592"
+      },
+      "webfonts": {
+        "url": "https://font-assets.xiyo.dev/maruburi/1.00/maruburi-1.00-webfonts.zip",
+        "name": "maruburi-1.00-webfonts.zip",
+        "bytes": 3324651,
+        "sha256": "3fe745c7b93350bd5748d9abab1a9454dec6640c7bfbd19f83befd3785144fe1"
+      }
+    },
+    "galmuri11": {
+      "version": "2.40.4",
+      "cssBaseUrl": "https://font-assets.xiyo.dev/galmuri11/2.40.4/",
+      "original": {
+        "url": "https://font-assets.xiyo.dev/galmuri11/2.40.4/galmuri11-2.40.4-original.zip",
+        "name": "galmuri11-2.40.4-original.zip",
+        "bytes": 1227301,
+        "sha256": "526a8984a7c4201690f903cada32f9dc747b087ef1cd404cf5a56e898bf24258"
+      },
+      "webfonts": {
+        "url": "https://font-assets.xiyo.dev/galmuri11/2.40.4/galmuri11-2.40.4-webfonts.zip",
+        "name": "galmuri11-2.40.4-webfonts.zip",
+        "bytes": 882690,
+        "sha256": "2eb0ec30d6eed8b7420d7626e75c36eeed3371bd1723bbf1db8e4d718a9c8648"
+      }
+    },
+    "galmuri9": {
+      "version": "2.40.4",
+      "cssBaseUrl": "https://font-assets.xiyo.dev/galmuri9/2.40.4/",
+      "original": {
+        "url": "https://font-assets.xiyo.dev/galmuri9/2.40.4/galmuri9-2.40.4-original.zip",
+        "name": "galmuri9-2.40.4-original.zip",
+        "bytes": 758379,
+        "sha256": "2e279a7abfcd53c92838906c3d7f9e2027ea15235d32e291c312638021b5069e"
+      },
+      "webfonts": {
+        "url": "https://font-assets.xiyo.dev/galmuri9/2.40.4/galmuri9-2.40.4-webfonts.zip",
+        "name": "galmuri9-2.40.4-webfonts.zip",
+        "bytes": 546132,
+        "sha256": "797ddbba7b701495d7b9b6d6dfaa6d349b788a3e3d10c9f2c3fc86b292514b7a"
+      }
+    },
+    "galmuri14": {
+      "version": "2.40.4",
+      "cssBaseUrl": "https://font-assets.xiyo.dev/galmuri14/2.40.4/",
+      "original": {
+        "url": "https://font-assets.xiyo.dev/galmuri14/2.40.4/galmuri14-2.40.4-original.zip",
+        "name": "galmuri14-2.40.4-original.zip",
+        "bytes": 931771,
+        "sha256": "d0d3efc556b28b01a65ec4304170892289d3e100f423e01850a50bd1e2fe171e"
+      },
+      "webfonts": {
+        "url": "https://font-assets.xiyo.dev/galmuri14/2.40.4/galmuri14-2.40.4-webfonts.zip",
+        "name": "galmuri14-2.40.4-webfonts.zip",
+        "bytes": 703214,
+        "sha256": "8ebf79afb3301f3d8a69db89ae881d6f65e9fcae56298759586115beef928e81"
+      }
+    },
+    "galmuri-mono11": {
+      "version": "2.40.4",
+      "cssBaseUrl": "https://font-assets.xiyo.dev/galmuri-mono11/2.40.4/",
+      "original": {
+        "url": "https://font-assets.xiyo.dev/galmuri-mono11/2.40.4/galmuri-mono11-2.40.4-original.zip",
+        "name": "galmuri-mono11-2.40.4-original.zip",
+        "bytes": 840123,
+        "sha256": "c1535a54c34bf95eb50519f896ba5b5799bad40d6c04ff036def4648848bd06a"
+      },
+      "webfonts": {
+        "url": "https://font-assets.xiyo.dev/galmuri-mono11/2.40.4/galmuri-mono11-2.40.4-webfonts.zip",
+        "name": "galmuri-mono11-2.40.4-webfonts.zip",
+        "bytes": 620502,
+        "sha256": "2d3184f0de7110496fc133aedb39d76fb748a41e2d1944b9d856f6e82548c8ff"
+      }
+    },
+    "neodgm": {
+      "version": "1.601",
+      "cssBaseUrl": "https://font-assets.xiyo.dev/neodgm/1.601/",
+      "original": {
+        "url": "https://font-assets.xiyo.dev/neodgm/1.601/neodgm-1.601-original.zip",
+        "name": "neodgm-1.601-original.zip",
+        "bytes": 156110,
+        "sha256": "d812d7549bb78f35339bc42096d5daaedd903d1b737d0b1192144d7f68cf17a3"
+      },
+      "webfonts": {
+        "url": "https://font-assets.xiyo.dev/neodgm/1.601/neodgm-1.601-webfonts.zip",
+        "name": "neodgm-1.601-webfonts.zip",
+        "bytes": 110695,
+        "sha256": "7d501dab45c5199c5119bfeb7a98ec5e8da3c8e27ec33393d4b93430a6443cf6"
+      }
+    },
+    "neodgm-pro": {
+      "version": "1.020",
+      "cssBaseUrl": "https://font-assets.xiyo.dev/neodgm-pro/1.020/",
+      "original": {
+        "url": "https://font-assets.xiyo.dev/neodgm-pro/1.020/neodgm-pro-1.020-original.zip",
+        "name": "neodgm-pro-1.020-original.zip",
+        "bytes": 154876,
+        "sha256": "4c13698af8dcd00c5b068b8ec46c65e0b32b87ddb0d114997dafe97c8611ed05"
+      },
+      "webfonts": {
+        "url": "https://font-assets.xiyo.dev/neodgm-pro/1.020/neodgm-pro-1.020-webfonts.zip",
+        "name": "neodgm-pro-1.020-webfonts.zip",
+        "bytes": 107804,
+        "sha256": "e38f673b224ea74c9f0749dd891e0239c39a566ca17d75512e53fbe0c4eae357"
+      }
+    },
+    "neodgm-code": {
+      "version": "1.601",
+      "cssBaseUrl": "https://font-assets.xiyo.dev/neodgm-code/1.601/",
+      "original": {
+        "url": "https://font-assets.xiyo.dev/neodgm-code/1.601/neodgm-code-1.601-original.zip",
+        "name": "neodgm-code-1.601-original.zip",
+        "bytes": 157644,
+        "sha256": "35289557ddb88848d95c5abca41a289875958866d9105a8102133b168e7d8c96"
+      },
+      "webfonts": {
+        "url": "https://font-assets.xiyo.dev/neodgm-code/1.601/neodgm-code-1.601-webfonts.zip",
+        "name": "neodgm-code-1.601-webfonts.zip",
+        "bytes": 112091,
+        "sha256": "f198d0e7778d4e97da090b70fe21e1180fe71b8d4c9816c90ee15da6742e30b7"
+      }
+    },
+    "d2coding": {
+      "version": "1.4.0",
+      "cssBaseUrl": "https://font-assets.xiyo.dev/d2coding/1.4.0/",
+      "original": {
+        "url": "https://font-assets.xiyo.dev/d2coding/1.4.0/d2coding-1.4.0-original.zip",
+        "name": "d2coding-1.4.0-original.zip",
+        "bytes": 4268484,
+        "sha256": "db259d0efd0dc5cf473d6fc78437214346749b1edc1f3f520329b67bcba74796"
+      },
+      "webfonts": {
+        "url": "https://font-assets.xiyo.dev/d2coding/1.4.0/d2coding-1.4.0-webfonts.zip",
+        "name": "d2coding-1.4.0-webfonts.zip",
+        "bytes": 3641527,
+        "sha256": "938ac2ec4fab38c0d9e65c15dc3901c28651c03b123d06392912badaa63839f3"
       }
     }
   }

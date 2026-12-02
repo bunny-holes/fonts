@@ -9,6 +9,7 @@
     "preview": "vp preview",
     "dev:mcp": "vp build && wrangler dev --local --ip 127.0.0.1",
     "fonts:sync": "node scripts/sync-fontsource-korean.ts && vp fmt src/fonts/fontsource-korean.json",
+    "fonts:community": "node scripts/sync-community-fonts.ts",
     "fonts:stage": "node scripts/prepare-font-assets.ts",
     "fonts:publish": "node scripts/publish-font-assets.ts",
     "deploy": "vp build && wrangler deploy"
@@ -32,6 +33,7 @@
     "@types/tar-stream": "3.1.5",
     "aws4fetch": "1.0.20",
     "fontkit": "3.0.0",
+    "subset-font": "^2.9.0",
     "svelte": "^5.59.1",
     "tailwindcss": "^4.3.5",
     "tar-stream": "3.3.0",
