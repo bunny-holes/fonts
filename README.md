@@ -1,6 +1,6 @@
 # Bunny Holes Fonts
 
-Svelte 5와 Vite+로 만든 Bunny Holes의 글꼴 카탈로그다. 한글·영문 이름과 제작자로 검색하고 주 문자와 스타일로 좁힐 수 있다. 각 글꼴의 제작자, 공식 다운로드, 견본, 지원 문자, 굵기와 이용 조건을 볼 수 있다. 상세 페이지에 제공되는 웹폰트 ZIP과 CDN CSS도 연결한다.
+Svelte 5와 Vite+로 만든 Bunny Holes의 글꼴 카탈로그다. 한글·영문 이름과 제작자로 검색하고 주 문자, 스타일, 글꼴 유형, 실제 지원 굵기와 이용 조건으로 좁힐 수 있다. 각 글꼴의 제작자, 공식 다운로드, 견본과 지원 문자도 확인할 수 있다.
 
 - [아모레퍼시픽 공식 다운로드](https://www.apgroup.com/int/ko/about-us/visual-identity/arita-typeface/arita-typeface.html)
 
@@ -16,7 +16,7 @@ vp dev
 
 ## 웹폰트 적용
 
-Fontsource 글꼴을 앱에서 직접 호스팅하려면 버전이 고정된 패키지를 설치하고 필요한 굵기의 CSS를 가져온다. 예시는 고운돋움 400이다. [Fontsource 자체 호스팅 안내](https://fontsource.org/docs/getting-started/install)
+글꼴 상세의 **웹폰트 적용**에서 **앱에 설치**를 선택한다. npm, pnpm, Yarn, Bun, Vite+에 맞는 설치 명령과 앱 진입 파일에 넣을 import, 전역 CSS를 복사할 수 있다. 정적 글꼴은 쓸 굵기를 고른다. 가변 글꼴은 CSS 한 개로 표시된 굵기 범위 전체를 쓸 수 있다. 예시는 고운돋움 400이다. [고운돋움 적용 코드](https://fonts.xiyo.dev/?font=gowun-dodum#webfont) · [Fontsource 자체 호스팅 안내](https://fontsource.org/docs/getting-started/install)
 
 ```sh
 vp add @fontsource/gowun-dodum@5.3.0
@@ -26,18 +26,17 @@ vp add @fontsource/gowun-dodum@5.3.0
 import "@fontsource/gowun-dodum/400.css";
 ```
 
-HTML에서 CDN으로 연결할 때는 글꼴 상세의 **CDN CSS**에서 굵기별 주소를 확인한다. 브라우저는 해당 CSS의 `unicode-range`에 따라 페이지에 쓰인 문자에 해당하는 WOFF2 파일을 받는다. [Fontsource 서브셋 안내](https://fontsource.org/docs/getting-started/subsets)
-
-정적 폰트는 필요한 숫자 굵기의 CSS를 각각 연결한다. 가변 폰트의 CSS 한 개는 상세에 표시된 굵기 범위를 제공한다.
-
-```html
-<link rel="stylesheet" href="https://font-assets.xiyo.dev/gowun-dodum/5.3.0/400.css" />
-```
-
 ```css
 body {
   font-family: "Gowun Dodum", sans-serif;
+  font-weight: 400;
 }
+```
+
+HTML에서 CDN으로 연결할 때는 **CDN**을 선택해 `<head>`에 넣을 코드를 복사한다. 두 방식 모두 브라우저가 CSS의 `unicode-range`를 읽고 페이지에 쓰인 문자에 해당하는 WOFF2 서브셋을 가져간다. [Fontsource 서브셋 안내](https://fontsource.org/docs/getting-started/subsets)
+
+```html
+<link rel="stylesheet" href="https://font-assets.xiyo.dev/gowun-dodum/5.3.0/400.css" />
 ```
 
 ## 다운로드
@@ -68,10 +67,16 @@ claude mcp add --transport http fonts-xiyo https://fonts.xiyo.dev/mcp
 
 ### 제공 도구
 
-| 도구     | 인자 예시               | 결과                                                                                         |
-| -------- | ----------------------- | -------------------------------------------------------------------------------------------- |
-| `search` | `{"query":"한글 고딕"}` | 검색 결과의 글꼴 ID, 이름, 인용용 상세 URL. 빈 문자열로 최대 50개 조회                       |
-| `fetch`  | `{"id":"gowun-dodum"}`  | 제작자, 공식 다운로드, 웹폰트 버전, 굵기, 문자 범위, 이용 조건, 제공되는 CDN CSS와 설치 경로 |
+| 도구     | 인자 예시               | 결과                                                                        |
+| -------- | ----------------------- | --------------------------------------------------------------------------- |
+| `search` | `{"query":"한글 고딕"}` | 글꼴 ID, 이름, 인용용 상세 URL 최대 50개                                    |
+| `fetch`  | `{"id":"gowun-dodum"}`  | 제작자, 원본 주소, 굵기, 문자 범위, 이용 조건, 제공되는 CDN CSS와 설치 경로 |
+
+`search`는 빈 검색어도 받는다. 글꼴을 좁히려면 `script`, `style`, `kind`, `weight`, `license`를 함께 전달한다. 아래 요청은 굵기 450을 지원하는 OFL 1.1 가변 고딕을 찾는다.
+
+```json
+{ "query": "", "style": "고딕", "kind": "variable", "weight": 450, "license": "OFL-1.1" }
+```
 
 연결한 뒤 “한글 고딕 서체 중에서 아리따 돋움 KR을 찾아 굵기와 WOFF2 변환 조건을 알려줘”처럼 요청한다. 도구는 읽기 전용이며 결과를 `structuredContent`와 JSON 텍스트로 함께 반환한다. [ChatGPT 검색·가져오기 도구 호환 형식](https://developers.openai.com/api/docs/mcp)
 

@@ -6,7 +6,17 @@ import {
   originValidationResponse,
 } from "@modelcontextprotocol/server";
 import * as z from "zod";
-import { catalog, catalogHref, searchFonts } from "./catalog";
+import {
+  catalog,
+  catalogHref,
+  emptyCatalogFilters,
+  fontKind,
+  kinds,
+  licenses,
+  scripts,
+  searchFonts,
+  styles,
+} from "./catalog";
 import type { FontFamily } from "./fonts/types";
 
 const site = new URL("https://fonts.xiyo.dev/");
@@ -20,7 +30,7 @@ const readOnly = {
 const searchHitSchema = z.object({ id: z.string(), title: z.string(), url: z.url() });
 
 function searchHit(font: FontFamily) {
-  const href = catalogHref({ query: "", script: "", style: "" }, font.id);
+  const href = catalogHref(emptyCatalogFilters, font.id);
   return { id: font.id, title: font.name, url: new URL(href, site).href };
 }
 
@@ -33,11 +43,14 @@ function jsonResult<T extends Record<string, unknown>>(data: T) {
 
 function describeFont(font: FontFamily) {
   const terms = font.usageTerms;
+  const range = font.webfont?.weightRange;
   return [
     `# ${font.name}`,
     `${font.family} · ${font.publisher} · ${font.script} · ${font.style}`,
     `${font.webfont ? "웹폰트 패키지" : "원본"} ${font.version}${font.build ? " · 빌드 " + font.build : ""}`,
-    `굵기 ${font.weights.map(({ label, value }) => `${label} ${value}`).join(" · ")}`,
+    range
+      ? `가변 굵기 ${range.min}–${range.max}`
+      : `굵기 ${font.weights.map(({ label, value }) => `${label} ${value}`).join(" · ")}`,
     `${font.webfont ? "공통" : "굵기당"} 코드포인트 ${font.codepoints.toLocaleString("ko-KR")}개`,
     "",
     "## 지원 범위",
@@ -86,7 +99,7 @@ function createFontServer() {
     {
       capabilities: { tools: { listChanged: false } },
       instructions:
-        "Search by font name, publisher, script, or style. Fetch a font by ID for license conditions, its official download, and versioned webfont CSS.",
+        "Search by font name or publisher and filter by script, style, font kind, weight, or license. Fetch a font by ID for license conditions, its official download, and versioned webfont CSS.",
     },
   );
 
@@ -95,13 +108,20 @@ function createFontServer() {
     {
       title: "글꼴 검색",
       description:
-        "Search the font catalog using Korean or English keywords for a font name, publisher, script, or style. Use an empty query to browse the first 50 families.",
-      inputSchema: z.object({ query: z.string().trim().max(120) }),
+        "Search in Korean or English. Use an empty query to browse up to 50 families. Optional filters combine, and a weight within a variable font's supported range matches that font.",
+      inputSchema: z.object({
+        query: z.string().trim().max(120),
+        script: z.enum(scripts).optional().describe("Primary writing system"),
+        style: z.enum(styles).optional().describe("Font style category"),
+        kind: z.enum(kinds).optional().describe("Static or variable font"),
+        weight: z.number().min(1).max(1000).optional().describe("Supported CSS font weight"),
+        license: z.enum(licenses).optional().describe("SPDX identifier or publisher terms"),
+      }),
       outputSchema: z.object({ results: z.array(searchHitSchema) }),
       annotations: readOnly,
     },
-    ({ query }) => {
-      const matches = searchFonts({ query, script: "", style: "" });
+    (filters) => {
+      const matches = searchFonts(filters);
       return jsonResult({ results: matches.slice(0, 50).map(searchHit) });
     },
   );
@@ -136,6 +156,7 @@ function createFontServer() {
           publisher: font.publisher,
           script: font.script,
           style: font.style,
+          kind: fontKind(font),
           version: font.version,
           versionKind: font.webfont ? "webfontPackage" : "original",
           ...(font.build ? { build: font.build } : {}),

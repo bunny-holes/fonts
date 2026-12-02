@@ -13,6 +13,7 @@
   import Minus from "@lucide/svelte/icons/minus";
   import Shield from "@lucide/svelte/icons/shield";
   import Tag from "@lucide/svelte/icons/tag";
+  import FontWebfont from "./FontWebfont.svelte";
   import { fontImages } from "./font-images";
   import { downloadSize } from "./fonts/downloads";
   import type { FontFamily, UsageTopic } from "./fonts/types";
@@ -69,7 +70,7 @@
       {#if font.webfont}
         <a class="download-link" href="#webfont">
           <Globe size={18} aria-hidden="true" />
-          CDN CSS
+          웹폰트 적용
         </a>
       {/if}
     </div>
@@ -96,33 +97,22 @@
       height={font.webfont ? 270 : 640}
     />
     <figcaption>
-      <ul class="weight-list" role="list" aria-label="굵기">
-        {#each font.weights as { label, value } (value)}
-          <li><strong>{value}</strong> <span lang="en">{label}</span></li>
-        {/each}
+      <ul class="weight-list" role="list" aria-label="지원 굵기">
+        {#if font.webfont?.weightRange}
+          {@const { min, max } = font.webfont.weightRange}
+          <li><strong>{min}–{max}</strong> 가변</li>
+        {:else}
+          {#each font.weights as { label, value } (value)}
+            <li><strong>{value}</strong> <span lang="en">{label}</span></li>
+          {/each}
+        {/if}
       </ul>
     </figcaption>
   </figure>
 </section>
 
 {#if font.webfont}
-  <section id="webfont" class="detail-section webfont-section" aria-labelledby="webfont-title">
-    <div class="detail-heading">
-      <h2 id="webfont-title"><Globe size={20} aria-hidden="true" />웹폰트 CSS</h2>
-      <p>{font.downloads ? "Bunny Holes Fonts CDN" : "jsDelivr"}</p>
-    </div>
-    <p class="webfont-family"><code>font-family: "{font.webfont.family}"</code></p>
-    <ul class="webfont-stylesheets" role="list">
-      {#each font.webfont.stylesheets as sheet (sheet.url)}
-        <li>
-          <a class="download-link" href={sheet.url}>
-            {sheet.weight.replace(" ", "–")} CSS
-            <ArrowUpRight size={15} aria-hidden="true" />
-          </a>
-        </li>
-      {/each}
-    </ul>
-  </section>
+  <FontWebfont webfont={font.webfont} style={font.style} />
 {/if}
 
 <div class="font-details">

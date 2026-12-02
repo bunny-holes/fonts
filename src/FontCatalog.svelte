@@ -7,14 +7,24 @@
   import {
     catalog,
     catalogHref,
+    emptyCatalogFilters,
+    kinds,
+    licenses,
     scripts,
     searchFonts,
     styles,
+    weights,
     type CatalogFilters,
   } from "./catalog";
   import { fontImages } from "./font-images";
 
   const { initial }: { initial: CatalogFilters } = $props();
+  const kindLabels = { static: "고정 굵기", variable: "가변" } as const;
+  const licenseLabels: Record<string, string> = {
+    "OFL-1.1": "OFL 1.1",
+    publisher: "제작사 조건",
+    unverified: "미확인",
+  };
   const downloadable = catalog.filter((font) => font.downloads);
   let filters = $state({ ...untrack(() => initial) });
   let searchInput: HTMLInputElement;
@@ -26,7 +36,12 @@
     visible.length > 0 && visible.every(({ id }) => selectedIds.has(id)),
   );
   const listHref = $derived(catalogHref(filters));
-  const hasFilters = $derived(Boolean(filters.query || filters.script || filters.style));
+  const filterWeights = $derived(
+    filters.weight && !weights.includes(filters.weight)
+      ? [...weights, filters.weight].sort((a, b) => a - b)
+      : weights,
+  );
+  const hasFilters = $derived(Object.values(filters).some(Boolean));
 
   function updateAddress(href: string) {
     const address = new URL(href, location.href);
@@ -34,7 +49,7 @@
   }
 
   function resetFilters() {
-    filters = { query: "", script: "", style: "" };
+    filters = { ...emptyCatalogFilters };
     searchInput.focus();
   }
 
@@ -63,6 +78,7 @@
       <input
         bind:this={searchInput}
         id="font-query"
+        name="q"
         type="search"
         placeholder="이름, 제작사 또는 스타일"
         autocomplete="off"
@@ -71,7 +87,7 @@
     </div>
     <div class="search-field">
       <label for="font-script">주 문자</label>
-      <select id="font-script" bind:value={filters.script}>
+      <select id="font-script" name="script" bind:value={filters.script}>
         <option value="">전체 문자</option>
         {#each scripts as script (script)}
           <option value={script}>{script}</option>
@@ -80,10 +96,37 @@
     </div>
     <div class="search-field">
       <label for="font-style">스타일</label>
-      <select id="font-style" bind:value={filters.style}>
+      <select id="font-style" name="style" bind:value={filters.style}>
         <option value="">전체 스타일</option>
         {#each styles as style (style)}
           <option value={style}>{style}</option>
+        {/each}
+      </select>
+    </div>
+    <div class="search-field">
+      <label for="font-kind">글꼴 유형</label>
+      <select id="font-kind" name="kind" bind:value={filters.kind}>
+        <option value="">전체 유형</option>
+        {#each kinds as kind (kind)}
+          <option value={kind}>{kindLabels[kind]}</option>
+        {/each}
+      </select>
+    </div>
+    <div class="search-field">
+      <label for="font-weight">굵기</label>
+      <select id="font-weight" name="weight" bind:value={filters.weight}>
+        <option value="">전체 굵기</option>
+        {#each filterWeights as weight (weight)}
+          <option value={weight}>{weight}</option>
+        {/each}
+      </select>
+    </div>
+    <div class="search-field">
+      <label for="font-license">이용 조건</label>
+      <select id="font-license" name="license" bind:value={filters.license}>
+        <option value="">전체 조건</option>
+        {#each licenses as license (license)}
+          <option value={license}>{licenseLabels[license] ?? license}</option>
         {/each}
       </select>
     </div>
@@ -128,7 +171,8 @@
             <p>
               <span>{font.publisher}</span>
               <span>{font.script} · {font.style}</span>
-              {#if font.webfont}<span>웹폰트</span>{/if}
+              {#if font.webfont}<span>{font.webfont.weightRange ? "가변 웹폰트" : "웹폰트"}</span
+                >{/if}
             </p>
             <footer>
               {#if font.downloads}

@@ -19,6 +19,7 @@ export interface UsageTerms {
 export interface WebFont {
   family: string;
   package: string;
+  weightRange?: { min: number; max: number };
   stylesheets: readonly { weight: string; url: string; importPath: string }[];
 }
 

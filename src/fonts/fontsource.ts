@@ -71,6 +71,8 @@ export const fontsourceKorean: readonly FontFamily[] = data.map((entry) => {
   const hosted = publishedFont(entry.id, entry.version);
   const origin = officialSources[entry.id];
   const cdn = hosted?.cssBaseUrl ?? `https://cdn.jsdelivr.net/npm/${pinned}/`;
+  const range = entry.stylesheets.find(({ weight }) => weight.includes(" "));
+  const [min, max] = range?.weight.split(" ").map(Number) ?? [];
   return {
     id: entry.id,
     name: entry.family,
@@ -96,6 +98,7 @@ export const fontsourceKorean: readonly FontFamily[] = data.map((entry) => {
     webfont: {
       family: entry.cssFamily,
       package: pinned,
+      ...(range ? { weightRange: { min, max } } : {}),
       stylesheets: entry.stylesheets.map(({ file, weight }) => ({
         weight,
         url: cdn + file,
