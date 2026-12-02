@@ -4,6 +4,7 @@ export interface SelectedDownload {
   id: string;
   version: string;
   source?: string;
+  kind: DownloadKind;
   asset: DownloadAsset;
 }
 
@@ -61,7 +62,6 @@ async function fetchAsset(asset: DownloadAsset, signal: AbortSignal) {
 
 export async function buildSelectionZip(
   files: readonly SelectedDownload[],
-  kind: DownloadKind,
   signal: AbortSignal,
   update: (completed: number) => void,
 ) {
@@ -81,12 +81,12 @@ export async function buildSelectionZip(
     outputStream = await output?.createWritable();
     const buffer = new BlobWriter("application/zip");
     const archive = new ZipWriter(outputStream ?? buffer, { useWebWorkers: false });
-    const scratch =
-      kind === "webfonts"
-        ? await workspace?.directory.getFileHandle("input.zip", { create: true })
-        : undefined;
+    const needsScratch = files.some(({ kind }) => kind !== "npm");
+    const scratch = needsScratch
+      ? await workspace?.directory.getFileHandle("input.zip", { create: true })
+      : undefined;
 
-    for (const [index, { id, version, asset }] of files.entries()) {
+    for (const [index, { id, version, kind, asset }] of files.entries()) {
       signal.throwIfAborted();
       const stream = await fetchAsset(asset, signal);
       if (kind === "npm") {
@@ -105,9 +105,10 @@ export async function buildSelectionZip(
       new TextReader(
         JSON.stringify(
           {
-            fonts: files.map(({ id, version, source, asset }) => ({
+            fonts: files.map(({ id, version, kind, source, asset }) => ({
               id,
               version,
+              kind,
               source,
               package: asset,
             })),

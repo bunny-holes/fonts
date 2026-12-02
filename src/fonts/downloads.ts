@@ -1,6 +1,6 @@
 import release from "./hosted-assets.json";
 
-export type DownloadKind = "webfonts" | "npm";
+export type DownloadKind = "webfonts" | "npm" | "original";
 
 export interface DownloadAsset {
   url: string;
@@ -9,12 +9,12 @@ export interface DownloadAsset {
   sha256: string;
 }
 
-export type FontDownloads = Record<DownloadKind, DownloadAsset>;
+export type FontDownloads = Partial<Record<DownloadKind, DownloadAsset>>;
 
 interface PublishedFont {
   version: string;
-  cssBaseUrl: string;
-  webfonts: DownloadAsset;
+  cssBaseUrl?: string;
+  webfonts?: DownloadAsset;
   original: DownloadAsset;
 }
 
@@ -27,5 +27,6 @@ export function publishedFont(id: string, version: string) {
 
 export function downloadSize(bytes: number) {
   const size = bytes / 1024 ** 2;
+  if (size < 0.1) return Math.max(1, Math.round(bytes / 1024)) + " KiB";
   return size.toLocaleString("ko-KR", { maximumFractionDigits: size < 10 ? 1 : 0 }) + " MiB";
 }

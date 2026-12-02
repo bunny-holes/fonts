@@ -72,7 +72,8 @@ function describeFont(font: FontFamily) {
             : `[공식 다운로드](${font.download.url})`,
         ]
       : []),
-    ...(font.downloads ? [`[웹폰트 ZIP](${font.downloads.webfonts.url})`] : []),
+    ...(font.downloads?.webfonts ? [`[웹폰트 ZIP](${font.downloads.webfonts.url})`] : []),
+    ...(font.downloads?.original ? [`[원본 ZIP](${font.downloads.original.url})`] : []),
     ...(font.source ? [`[${font.download?.provider ?? "공식"} 배포처](${font.source})`] : []),
     ...(font.webfont
       ? [

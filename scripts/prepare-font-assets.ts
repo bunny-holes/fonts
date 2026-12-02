@@ -4,6 +4,7 @@ import { mkdir, readdir, readFile, stat, writeFile } from "node:fs/promises";
 import { basename, extname, join, relative, resolve, sep } from "node:path";
 import { Readable, Writable } from "node:stream";
 import { ZipWriter } from "@zip.js/zip.js";
+import { aritaRedistributable, stageAritaFont } from "./arita-release.ts";
 import {
   extractPackage,
   fetchRelease,
@@ -131,7 +132,13 @@ const staged = await inBatches(
   entries,
   async (font) => [font.id, await stageFont(objects, font)] as const,
 );
-const fonts = Object.fromEntries(staged);
+const stagedArita = await inBatches(
+  aritaRedistributable,
+  async (font) => [font.id, await stageAritaFont(objects, font)] as const,
+);
+const fonts = Object.fromEntries([...staged, ...stagedArita]);
 const release = createHash("sha256").update(jsonText(fonts)).digest("hex").slice(0, 16);
 await writeFile(join(output, "manifest.json"), jsonText({ release, fonts }));
-process.stdout.write(`Staged ${staged.length} fonts · release ${release} · ${output}\n`);
+process.stdout.write(
+  `Staged ${staged.length + stagedArita.length} fonts · release ${release} · ${output}\n`,
+);

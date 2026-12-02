@@ -235,6 +235,8 @@
                   </span>
                 {:else if font.webfont}
                   <span class="badge shrink-0 preset-tonal-surface">웹폰트</span>
+                {:else if font.downloads?.original}
+                  <span class="badge shrink-0 preset-tonal-surface">원본 TTF</span>
                 {/if}
               </div>
 
@@ -275,7 +277,7 @@
                     <span>원본</span>
                   {/if}
                 </a>
-              {:else if font.downloads}
+              {:else if font.downloads?.webfonts}
                 <a
                   class="btn border border-surface-700 preset-tonal-surface text-sm"
                   href={font.downloads.webfonts.url}
@@ -283,6 +285,15 @@
                 >
                   <Download size={16} aria-hidden="true" />
                   <span>ZIP</span>
+                </a>
+              {:else if font.downloads?.original}
+                <a
+                  class="btn border border-surface-700 preset-tonal-surface text-sm"
+                  href={font.downloads.original.url}
+                  aria-label={"원본 ZIP · " + font.name}
+                >
+                  <Download size={16} aria-hidden="true" />
+                  <span>원본</span>
                 </a>
               {/if}
             </footer>

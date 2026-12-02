@@ -1,3 +1,4 @@
+import { publishedFont } from "./downloads";
 import type { FontFamily, OfficialDownload, UsageTerms } from "./types";
 
 const officialSource =
@@ -8,6 +9,11 @@ const distribution = { publisher: "아모레퍼시픽", source: officialSource }
 
 function original(filename: string): OfficialDownload {
   return { url: downloads + filename, kind: "file", formats: ["ttf"] };
+}
+
+function hostedOriginal(id: string, version: string) {
+  const hosted = publishedFont(id, version);
+  return hosted ? { downloads: { original: hosted.original } } : {};
 }
 
 const identityRestriction = {
@@ -109,6 +115,7 @@ export const arita: readonly FontFamily[] = [
     version: "4.00",
     build: "240904",
     download: original("Arita_Dotum_KR.zip"),
+    ...hostedOriginal("arita-dotum-kr", "4.00"),
     usageTerms: publishedUsageTerms("아리따 돋움", koreanUsage),
     weights: fiveWeights,
     codepoints: 12_277,
@@ -125,6 +132,7 @@ export const arita: readonly FontFamily[] = [
     version: "1.000",
     build: "240904",
     download: original("Arita_Buri_KR.zip"),
+    ...hostedOriginal("arita-buri-kr", "1.000"),
     usageTerms: publishedUsageTerms("아리따 부리", koreanUsage),
     weights: [{ label: "HairLine", value: 250 }, ...fiveWeights.slice(1)],
     codepoints: 12_312,
@@ -140,6 +148,7 @@ export const arita: readonly FontFamily[] = [
     aliases: ["Amorepacific", "영문", "라틴", "산세리프"],
     version: "1.000",
     download: original("Arita_Sans_LTN.zip"),
+    ...hostedOriginal("arita-sans-ltn", "1.000"),
     usageTerms: publishedUsageTerms("아리따 산스", {
       summary: verifiedUsageSummary,
       rules: [...useRestrictions, ...fileRestrictions],

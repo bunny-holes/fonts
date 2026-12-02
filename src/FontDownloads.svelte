@@ -7,19 +7,52 @@
   import X from "@lucide/svelte/icons/x";
   import { tick } from "svelte";
   import { cartCapacity } from "./font-cart";
-  import { downloadSize, type DownloadKind } from "./fonts/downloads";
+  import { downloadSize } from "./fonts/downloads";
   import type { FontFamily } from "./fonts/types";
   import { buildSelectionZip, type SelectedDownload } from "./selection-zip";
 
   const { selected }: { selected: readonly FontFamily[] } = $props();
 
-  const choices = [
-    { kind: "webfonts", title: "웹폰트" },
-    { kind: "npm", title: "npm 패키지" },
-  ] as const;
+  interface ZipChoice {
+    id: "bundle" | "npm";
+    title: string;
+    slug: string;
+    primary: boolean;
+    downloads: SelectedDownload[];
+  }
 
-  type ZipChoice = (typeof choices)[number];
   const canPrepare = $derived(selected.length > 0 && selected.length <= cartCapacity);
+
+  const choices = $derived.by<ZipChoice[]>(() => {
+    const bundle: SelectedDownload[] = selected.flatMap(({ id, version, source, downloads }) => {
+      if (downloads?.webfonts) {
+        return [{ id, version, source, kind: "webfonts", asset: downloads.webfonts }];
+      }
+      if (downloads?.original) {
+        return [{ id, version, source, kind: "original", asset: downloads.original }];
+      }
+      return [];
+    });
+    const npm: SelectedDownload[] = selected.flatMap(({ id, version, source, downloads }) =>
+      downloads?.npm ? [{ id, version, source, kind: "npm", asset: downloads.npm }] : [],
+    );
+    const hasWebfonts = bundle.some(({ kind }) => kind === "webfonts");
+    const hasOriginals = bundle.some(({ kind }) => kind === "original");
+
+    const list: ZipChoice[] = [];
+    if (bundle.length) {
+      const title =
+        hasWebfonts && hasOriginals ? "선택 글꼴" : hasWebfonts ? "웹폰트" : "원본 폰트";
+      const slug =
+        hasWebfonts && hasOriginals ? "fonts" : hasWebfonts ? "webfonts" : "original-fonts";
+      list.push({ id: "bundle", title, slug, primary: true, downloads: bundle });
+    }
+    if (npm.length) {
+      const title = npm.length < selected.length ? `npm 패키지 (${npm.length}종)` : "npm 패키지";
+      list.push({ id: "npm", title, slug: "npm-packages", primary: false, downloads: npm });
+    }
+    return list;
+  });
 
   let active = $state<{ controller: AbortController; choice: ZipChoice }>();
   let progress = $state({ completed: 0, total: 0 });
@@ -44,16 +77,9 @@
     prepared = undefined;
   }
 
-  function selection(kind: DownloadKind) {
-    return selected.flatMap(({ id, version, source, downloads }) =>
-      downloads ? [{ id, version, source, asset: downloads[kind] }] : [],
-    );
-  }
-
   async function makeZip(choice: ZipChoice, trigger: HTMLButtonElement) {
-    if (!canPrepare || active) return;
-    const { kind, title } = choice;
-    const downloads = selection(kind);
+    if (!canPrepare || active || !choice.downloads.length) return;
+    const { downloads, title, slug } = choice;
     const controller = new AbortController();
     active = { controller, choice };
     failure = undefined;
@@ -63,7 +89,6 @@
     try {
       const { blob, remove } = await buildSelectionZip(
         downloads,
-        kind,
         controller.signal,
         (completed) => {
           progress = { completed, total: downloads.length };
@@ -73,7 +98,7 @@
         await remove?.();
         return;
       }
-      const name = `bunny-holes-${kind === "npm" ? "npm-packages" : kind}-${downloads.length}.zip`;
+      const name = `bunny-holes-${slug}-${downloads.length}.zip`;
       prepared = {
         choice,
         url: URL.createObjectURL(blob),
@@ -150,13 +175,13 @@
     </div>
   {:else if canPrepare}
     <div class="flex flex-col gap-2">
-      {#each choices as choice (choice.kind)}
-        {@const bytes = selection(choice.kind).reduce((total, { asset }) => total + asset.bytes, 0)}
+      {#each choices as choice (choice.id)}
+        {@const bytes = choice.downloads.reduce((total, { asset }) => total + asset.bytes, 0)}
         <button
           data-zip-action=""
           class={[
             "btn w-full justify-between font-semibold",
-            choice.kind === "webfonts"
+            choice.primary
               ? "preset-filled-primary-500"
               : "border border-surface-700 preset-tonal-surface",
             active && "pointer-events-none opacity-55",
@@ -166,7 +191,7 @@
           onclick={(event) => makeZip(choice, event.currentTarget)}
         >
           <span class="inline-flex items-center gap-2">
-            {#if choice.kind === "webfonts"}
+            {#if choice.id === "bundle"}
               <Archive size={16} aria-hidden="true" />
             {:else}
               <Package size={16} aria-hidden="true" />

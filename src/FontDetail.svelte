@@ -94,7 +94,7 @@
           {/if}
         </a>
       {/if}
-      {#if font.downloads}
+      {#if font.downloads?.webfonts}
         <a
           class="btn border border-surface-700 preset-tonal-surface text-sm"
           href={font.downloads.webfonts.url}

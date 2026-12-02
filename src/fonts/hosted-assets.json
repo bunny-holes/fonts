@@ -1,5 +1,5 @@
 {
-  "release": "9c63b3ce2786576e",
+  "release": "ed50d4e89995e4f4",
   "fonts": {
     "42dot-sans": {
       "version": "5.3.0",
@@ -623,6 +623,33 @@
         "name": "yeon-sung-5.3.0-webfonts.zip",
         "bytes": 1211628,
         "sha256": "8c6780ef3788f4ae2bcffb7c906f1a4600ba1b6a19ae343fb6e3fa1198e0f35d"
+      }
+    },
+    "arita-dotum-kr": {
+      "version": "4.00",
+      "original": {
+        "url": "https://font-assets.xiyo.dev/arita-dotum-kr/4.00/arita-dotum-kr-4.00-original.zip",
+        "name": "arita-dotum-kr-4.00-original.zip",
+        "bytes": 7235229,
+        "sha256": "eaa4116dce4949ec48dcdd6e3ca8955be233f835730803db6886de825507903a"
+      }
+    },
+    "arita-buri-kr": {
+      "version": "1.000",
+      "original": {
+        "url": "https://font-assets.xiyo.dev/arita-buri-kr/1.000/arita-buri-kr-1.000-original.zip",
+        "name": "arita-buri-kr-1.000-original.zip",
+        "bytes": 15601833,
+        "sha256": "597b2c28ed25a05c71375a4dac871ae385c281cc554b13a4d91de55455567cc4"
+      }
+    },
+    "arita-sans-ltn": {
+      "version": "1.000",
+      "original": {
+        "url": "https://font-assets.xiyo.dev/arita-sans-ltn/1.000/arita-sans-ltn-1.000-original.zip",
+        "name": "arita-sans-ltn-1.000-original.zip",
+        "bytes": 206644,
+        "sha256": "6757ed776c04e0782a65f861b0054fefdc0fa52af00f03c18ede239911f12237"
       }
     }
   }

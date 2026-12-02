@@ -93,7 +93,12 @@
         {#each fonts as font, index (font.id)}
           <li class="flex items-center justify-between gap-3 py-3">
             <div class="min-w-0">
-              <p class="truncate font-semibold text-surface-50">{font.name}</p>
+              <div class="flex items-center gap-2">
+                <p class="truncate font-semibold text-surface-50">{font.name}</p>
+                <span class="badge shrink-0 preset-tonal-surface">
+                  {font.downloads?.webfonts ? "웹폰트" : "원본 TTF"}
+                </span>
+              </div>
               <p class="truncate text-xs text-surface-400">
                 {font.publisher} · {font.style}
               </p>

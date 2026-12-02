@@ -85,7 +85,7 @@ export const fontsourceKorean: readonly FontFamily[] = data.map((entry) => {
       entry.id === "nanum-gothic-coding" ? "고정폭" : (styles[entry.category] ?? entry.category),
     aliases: [...(aliases[entry.id] ?? []), "Fontsource"],
     version: entry.version,
-    ...(hosted ? { downloads: { npm: hosted.original, webfonts: hosted.webfonts } } : {}),
+    ...(hosted?.webfonts ? { downloads: { npm: hosted.original, webfonts: hosted.webfonts } } : {}),
     weights: entry.weights.map((value) => ({ value, label: weightLabels[value] })),
     codepoints: entry.codepoints,
     coverage: entry.coverage,
