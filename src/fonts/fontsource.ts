@@ -1,4 +1,5 @@
 import data from "./fontsource-korean.json";
+import { publishedFont } from "./downloads";
 import type { FontFamily, UsageTerms } from "./types";
 
 const styles: Record<string, string> = {
@@ -66,7 +67,8 @@ const oflRules: UsageTerms["rules"] = [
 
 export const fontsourceKorean: readonly FontFamily[] = data.map((entry) => {
   const pinned = `${entry.package}@${entry.version}`;
-  const cdn = `https://cdn.jsdelivr.net/npm/${pinned}/`;
+  const hosted = publishedFont(entry.id, entry.version);
+  const cdn = hosted?.cssBaseUrl ?? `https://cdn.jsdelivr.net/npm/${pinned}/`;
   return {
     id: entry.id,
     name: entry.family,
@@ -78,7 +80,8 @@ export const fontsourceKorean: readonly FontFamily[] = data.map((entry) => {
       entry.id === "nanum-gothic-coding" ? "고정폭" : (styles[entry.category] ?? entry.category),
     aliases: aliases[entry.id],
     version: entry.version,
-    archive: entry.archive,
+    archive: hosted?.original.url ?? entry.archive,
+    ...(hosted ? { downloads: { original: hosted.original, webfonts: hosted.webfonts } } : {}),
     formats: entry.formats,
     weights: entry.weights.map((value) => ({ value, label: weightLabels[value] })),
     codepoints: entry.codepoints,

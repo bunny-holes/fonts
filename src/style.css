@@ -202,6 +202,81 @@ nav,
   }
 }
 
+.bulk-downloads {
+  display: grid;
+  gap: 0.4rem;
+  margin-block-start: 1.2rem;
+  padding: 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 0.45rem;
+  background: var(--paper);
+  font-size: 0.875rem;
+}
+
+.bulk-row,
+.bulk-actions,
+.bulk-count {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.55rem;
+}
+
+.bulk-count {
+  margin: 0 0.25rem 0 0;
+  font-weight: 650;
+}
+
+.bulk-downloads .download-link {
+  padding-inline: 0.7rem;
+}
+
+.bulk-selection,
+.bulk-progress {
+  color: var(--muted);
+}
+
+.bulk-clear {
+  min-block-size: 2.75rem;
+  padding: 0 0.3rem;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+}
+
+.bulk-progress progress {
+  flex: 1;
+  min-inline-size: 4rem;
+  accent-color: var(--accent);
+}
+
+.bulk-problem {
+  padding-inline: 0.3rem;
+  overflow-wrap: anywhere;
+}
+
+.bulk-problem p {
+  margin-block: 0.2rem;
+}
+
+.bulk-problem ul {
+  margin-block: 0.35rem 0.65rem;
+  padding-inline-start: 1.25rem;
+}
+
+.sr-only {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 .catalog-status {
   display: flex;
   flex-wrap: wrap;
@@ -315,6 +390,29 @@ nav,
   padding: 0.5rem 0.9rem 0.7rem 0.65rem;
 }
 
+.card-select {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  cursor: pointer;
+}
+
+.card-select input {
+  inline-size: 1.15rem;
+  block-size: 1.15rem;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.font-card:has(.card-select input:checked) {
+  border-color: var(--accent);
+}
+
 .font-card .download-link {
   position: relative;
   z-index: 1;
@@ -413,6 +511,7 @@ h1 {
 }
 
 .download-link {
+  box-sizing: border-box;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -424,6 +523,27 @@ h1 {
   color: var(--accent);
   font-weight: 650;
   text-decoration: none;
+}
+
+.download-size {
+  flex: none;
+  opacity: 0.76;
+  font-size: 0.8em;
+  font-weight: 450;
+  font-variant-numeric: tabular-nums;
+}
+
+button.download-link {
+  background: transparent;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+button.download-link:disabled {
+  opacity: 0.48;
+  text-decoration: none;
+  cursor: default;
 }
 
 .download-link:hover {

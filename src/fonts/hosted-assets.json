@@ -1,0 +1,647 @@
+{
+  "release": "9c63b3ce2786576e",
+  "fonts": {
+    "42dot-sans": {
+      "version": "5.3.0",
+      "cssBaseUrl": "https://font-assets.xiyo.dev/42dot-sans/5.3.0/",
+      "original": {
+        "url": "https://font-assets.xiyo.dev/42dot-sans/5.3.0/42dot-sans-5.3.0.tgz",
+        "name": "42dot-sans-5.3.0.tgz",
+        "bytes": 2053394,
+        "sha256": "d853fd7f282e938a78f221b69329b624e739b6e7254da0dea4411d988f8369f4"
+      },
+      "webfonts": {
+        "url": "https://font-assets.xiyo.dev/42dot-sans/5.3.0/42dot-sans-5.3.0-webfonts.zip",
+        "name": "42dot-sans-5.3.0-webfonts.zip",
+        "bytes": 2030081,
+        "sha256": "f2524d2704f81ea5cc221db870705cf96f349b414d784df6d94bbf98a5942f8c"
+      }
+    },
+    "asta-sans": {
+      "version": "5.3.0",
+      "cssBaseUrl": "https://font-assets.xiyo.dev/asta-sans/5.3.0/",
+      "original": {
+        "url": "https://font-assets.xiyo.dev/asta-sans/5.3.0/asta-sans-5.3.0.tgz",
+        "name": "asta-sans-5.3.0.tgz",
+        "bytes": 2057512,
+        "sha256": "485487d9e6eb2dfee8b2453e7a45e3cb4f3e68a6c9fb07dd1c14bddfcab2a71e"
+      },
+      "webfonts": {
+        "url": "https://font-assets.xiyo.dev/asta-sans/5.3.0/asta-sans-5.3.0-webfonts.zip",
+        "name": "asta-sans-5.3.0-webfonts.zip",
+        "bytes": 2033404,
+        "sha256": "86c01e3c1ca2c1c17ebd6ccb1a195297e531b0b151529d56ad7a1df8fde87569"
+      }
+    },
+    "bagel-fat-one": {
+      "version": "5.3.0",
+      "cssBaseUrl": "https://font-assets.xiyo.dev/bagel-fat-one/5.3.0/",
+      "original": {
+        "url": "https://font-assets.xiyo.dev/bagel-fat-one/5.3.0/bagel-fat-one-5.3.0.tgz",
+        "name": "bagel-fat-one-5.3.0.tgz",
+        "bytes": 2738734,
+        "sha256": "c683ee0a70a4b8b7cd13f080e8c9ea0c3a405ef5fd54db0484d56a5454fda95b"
+      },
+      "webfonts": {
+        "url": "https://font-assets.xiyo.dev/bagel-fat-one/5.3.0/bagel-fat-one-5.3.0-webfonts.zip",
+        "name": "bagel-fat-one-5.3.0-webfonts.zip",
+        "bytes": 1051842,
+        "sha256": "caaf7ba5b0768882c1fc2f761badb2bdb61ff4158c65f683be39043318cd59fc"
+      }
+    },
+    "black-and-white-picture": {
+      "version": "5.3.0",
+      "cssBaseUrl": "https://font-assets.xiyo.dev/black-and-white-picture/5.3.0/",
+      "original": {
+        "url": "https://font-assets.xiyo.dev/black-and-white-picture/5.3.0/black-and-white-picture-5.3.0.tgz",
+        "name": "black-and-white-picture-5.3.0.tgz",
+        "bytes": 5455782,
+        "sha256": "8c2807617729ba6db2fd885ccee4d36ed5decb142809c4b2d2980a324e6ad942"
+      },
+      "webfonts": {
+        "url": "https://font-assets.xiyo.dev/black-and-white-picture/5.3.0/black-and-white-picture-5.3.0-webfonts.zip",
+        "name": "black-and-white-picture-5.3.0-webfonts.zip",
+        "bytes": 1528773,
+        "sha256": "030c2d6771f4f73e3b037b4b40c367a9926a270be87afaf19bbab84bf4663bbf"
+      }
+    },
+    "black-han-sans": {
+      "version": "5.3.0",
+      "cssBaseUrl": "https://font-assets.xiyo.dev/black-han-sans/5.3.0/",
+      "original": {
+        "url": "https://font-assets.xiyo.dev/black-han-sans/5.3.0/black-han-sans-5.3.0.tgz",
+        "name": "black-han-sans-5.3.0.tgz",
+        "bytes": 1374338,
+        "sha256": "5bca3ef2d1dd47c9d47a50db37467cde5050d514fea95863ddbab193bc503b81"
+      },
+      "webfonts": {
+        "url": "https://font-assets.xiyo.dev/black-han-sans/5.3.0/black-han-sans-5.3.0-webfonts.zip",
+        "name": "black-han-sans-5.3.0-webfonts.zip",
+        "bytes": 624111,
+        "sha256": "619365d3e0ee219d1d07a568f62f14f1aa668563d61db9ab56f7e358bd15ac62"
+      }
+    },
+    "cute-font": {
+      "version": "5.3.0",
+      "cssBaseUrl": "https://font-assets.xiyo.dev/cute-font/5.3.0/",
+      "original": {
+        "url": "https://font-assets.xiyo.dev/cute-font/5.3.0/cute-font-5.3.0.tgz",
+        "name": "cute-font-5.3.0.tgz",
+        "bytes": 1182444,
+        "sha256": "5624342e0674d412bc65be560f455fe4a15663f84df7f3bec2ae715a710a6d60"
+      },
+      "webfonts": {
+        "url": "https://font-assets.xiyo.dev/cute-font/5.3.0/cute-font-5.3.0-webfonts.zip",
+        "name": "cute-font-5.3.0-webfonts.zip",
+        "bytes": 488520,
+        "sha256": "ba79f2df5abe040a478215b6759c80ae7970bffed9923de64253a33a13c52942"
+      }
+    },
+    "diphylleia": {
+      "version": "5.3.0",
+      "cssBaseUrl": "https://font-assets.xiyo.dev/diphylleia/5.3.0/",
+      "original": {
+        "url": "https://font-assets.xiyo.dev/diphylleia/5.3.0/diphylleia-5.3.0.tgz",
+        "name": "diphylleia-5.3.0.tgz",
+        "bytes": 2774541,
+        "sha256": "836c83d217035842c050177eb2b539f9865dabc43c739ed9f65fe18323af5275"
+      },
+      "webfonts": {
+        "url": "https://font-assets.xiyo.dev/diphylleia/5.3.0/diphylleia-5.3.0-webfonts.zip",
+        "name": "diphylleia-5.3.0-webfonts.zip",
+        "bytes": 1048563,
+        "sha256": "f70dabcb3d38263d343f18a21a4b82fbf5c16544451c37d86ed8c0d8da0483f6"
+      }
+    },
+    "do-hyeon": {
+      "version": "5.3.0",
+      "cssBaseUrl": "https://font-assets.xiyo.dev/do-hyeon/5.3.0/",
+      "original": {
+        "url": "https://font-assets.xiyo.dev/do-hyeon/5.3.0/do-hyeon-5.3.0.tgz",
+        "name": "do-hyeon-5.3.0.tgz",
+        "bytes": 1227643,
+        "sha256": "0af507daa8ee270bd99a066dc8690b6e9a159ed24958e944b72262fc7c02738c"
+      },
+      "webfonts": {
+        "url": "https://font-assets.xiyo.dev/do-hyeon/5.3.0/do-hyeon-5.3.0-webfonts.zip",
+        "name": "do-hyeon-5.3.0-webfonts.zip",
+        "bytes": 474993,
+        "sha256": "33dbcf07e4928bf6026feebee4b8d19542354bb92f9fb8685cdcc8fc3dfbf821"
+      }
+    },
+    "dokdo": {
+      "version": "5.3.0",
+      "cssBaseUrl": "https://font-assets.xiyo.dev/dokdo/5.3.0/",
+      "original": {
+        "url": "https://font-assets.xiyo.dev/dokdo/5.3.0/dokdo-5.3.0.tgz",
+        "name": "dokdo-5.3.0.tgz",
+        "bytes": 2752918,
+        "sha256": "449864c21f7c2b70fef2de4993343f5914dba9a79a36c2d422c32fc3dea63e43"
+      },
+      "webfonts": {
+        "url": "https://font-assets.xiyo.dev/dokdo/5.3.0/dokdo-5.3.0-webfonts.zip",
+        "name": "dokdo-5.3.0-webfonts.zip",
+        "bytes": 986997,
+        "sha256": "e96cd0c6e0cd629289f42fd7fcc26a3717bac543b3abc1f06cf86cb7802e936c"
+      }
+    },
+    "dongle": {
+      "version": "5.3.0",
+      "cssBaseUrl": "https://font-assets.xiyo.dev/dongle/5.3.0/",
+      "original": {
+        "url": "https://font-assets.xiyo.dev/dongle/5.3.0/dongle-5.3.0.tgz",
+        "name": "dongle-5.3.0.tgz",
+        "bytes": 6470810,
+        "sha256": "e556010ee04fa2233a9ffd00965f00a9f1dfa42cb98b5bc84e3ae6791a188e70"
+      },
+      "webfonts": {
+        "url": "https://font-assets.xiyo.dev/dongle/5.3.0/dongle-5.3.0-webfonts.zip",
+        "name": "dongle-5.3.0-webfonts.zip",
+        "bytes": 2026035,
+        "sha256": "8cd080b356c001905fa5a4023bd040bf8b7dff9a70769747ff4b8f76044d221a"
+      }
+    },
+    "east-sea-dokdo": {
+      "version": "5.3.0",
+      "cssBaseUrl": "https://font-assets.xiyo.dev/east-sea-dokdo/5.3.0/",
+      "original": {
+        "url": "https://font-assets.xiyo.dev/east-sea-dokdo/5.3.0/east-sea-dokdo-5.3.0.tgz",
+        "name": "east-sea-dokdo-5.3.0.tgz",
+        "bytes": 3457357,
+        "sha256": "339f551a03f269f099637baa38180ec917e6119b6a7b9630e4954e81f59f6a00"
+      },
+      "webfonts": {
+        "url": "https://font-assets.xiyo.dev/east-sea-dokdo/5.3.0/east-sea-dokdo-5.3.0-webfonts.zip",
+        "name": "east-sea-dokdo-5.3.0-webfonts.zip",
+        "bytes": 1171757,
+        "sha256": "58aca5452ae8bbb17870648d2f49cbccecb75611b31315e6ea4abff592eb2dc6"
+      }
+    },
+    "gaegu": {
+      "version": "5.3.0",
+      "cssBaseUrl": "https://font-assets.xiyo.dev/gaegu/5.3.0/",
+      "original": {
+        "url": "https://font-assets.xiyo.dev/gaegu/5.3.0/gaegu-5.3.0.tgz",
+        "name": "gaegu-5.3.0.tgz",
+        "bytes": 9082652,
+        "sha256": "a288e8e1d8ba3b288bee36088ad49f3e393797b96c2cca489efcbce47d918f6f"
+      },
+      "webfonts": {
+        "url": "https://font-assets.xiyo.dev/gaegu/5.3.0/gaegu-5.3.0-webfonts.zip",
+        "name": "gaegu-5.3.0-webfonts.zip",
+        "bytes": 3371271,
+        "sha256": "45d618043462c2884a0ae56f21931e0d2f98bffe0b0b42de544f0de13ceebc98"
+      }
+    },
+    "gamja-flower": {
+      "version": "5.3.0",
+      "cssBaseUrl": "https://font-assets.xiyo.dev/gamja-flower/5.3.0/",
+      "original": {
+        "url": "https://font-assets.xiyo.dev/gamja-flower/5.3.0/gamja-flower-5.3.0.tgz",
+        "name": "gamja-flower-5.3.0.tgz",
+        "bytes": 6696855,
+        "sha256": "39b21876792be48fb2701baacab1a75566c2926ae06a109a4ff73510d77d1d7f"
+      },
+      "webfonts": {
+        "url": "https://font-assets.xiyo.dev/gamja-flower/5.3.0/gamja-flower-5.3.0-webfonts.zip",
+        "name": "gamja-flower-5.3.0-webfonts.zip",
+        "bytes": 2169091,
+        "sha256": "31ce0a3c49ab7e2ccf22bfb6e1cf18c17d39ebee9e96d2f5923fc79c59a0a5a8"
+      }
+    },
+    "gasoek-one": {
+      "version": "5.3.0",
+      "cssBaseUrl": "https://font-assets.xiyo.dev/gasoek-one/5.3.0/",
+      "original": {
+        "url": "https://font-assets.xiyo.dev/gasoek-one/5.3.0/gasoek-one-5.3.0.tgz",
+        "name": "gasoek-one-5.3.0.tgz",
+        "bytes": 1911358,
+        "sha256": "e3f74419ada652d1dc83a5edc7cc0bcf006acf6e7032f2837546723f76387163"
+      },
+      "webfonts": {
+        "url": "https://font-assets.xiyo.dev/gasoek-one/5.3.0/gasoek-one-5.3.0-webfonts.zip",
+        "name": "gasoek-one-5.3.0-webfonts.zip",
+        "bytes": 792548,
+        "sha256": "0a778ff6773cd9215f9d626855a731101b1aa27b93f9dcb95013a617acee4996"
+      }
+    },
+    "gothic-a1": {
+      "version": "5.3.0",
+      "cssBaseUrl": "https://font-assets.xiyo.dev/gothic-a1/5.3.0/",
+      "original": {
+        "url": "https://font-assets.xiyo.dev/gothic-a1/5.3.0/gothic-a1-5.3.0.tgz",
+        "name": "gothic-a1-5.3.0.tgz",
+        "bytes": 24062173,
+        "sha256": "a9d3574eb64f471015aae0e429ecb5a49a2839897bd3e7991712fb6fc62d11c0"
+      },
+      "webfonts": {
+        "url": "https://font-assets.xiyo.dev/gothic-a1/5.3.0/gothic-a1-5.3.0-webfonts.zip",
+        "name": "gothic-a1-5.3.0-webfonts.zip",
+        "bytes": 9762310,
+        "sha256": "ffa7f3b254e81b41de9c967c4884e28f4d5620161e858cd28508e5013efddbf1"
+      }
+    },
+    "gowun-batang": {
+      "version": "5.3.0",
+      "cssBaseUrl": "https://font-assets.xiyo.dev/gowun-batang/5.3.0/",
+      "original": {
+        "url": "https://font-assets.xiyo.dev/gowun-batang/5.3.0/gowun-batang-5.3.0.tgz",
+        "name": "gowun-batang-5.3.0.tgz",
+        "bytes": 11277228,
+        "sha256": "305cf15f2df0d335cac472f8f983de0aa9467fa69eb38c7a646199697477def6"
+      },
+      "webfonts": {
+        "url": "https://font-assets.xiyo.dev/gowun-batang/5.3.0/gowun-batang-5.3.0-webfonts.zip",
+        "name": "gowun-batang-5.3.0-webfonts.zip",
+        "bytes": 3145415,
+        "sha256": "bb97f3cc8317391a5a16b72b9add83fe941a241190c98965967253e69eefbe5b"
+      }
+    },
+    "gowun-dodum": {
+      "version": "5.3.0",
+      "cssBaseUrl": "https://font-assets.xiyo.dev/gowun-dodum/5.3.0/",
+      "original": {
+        "url": "https://font-assets.xiyo.dev/gowun-dodum/5.3.0/gowun-dodum-5.3.0.tgz",
+        "name": "gowun-dodum-5.3.0.tgz",
+        "bytes": 4851141,
+        "sha256": "298faad907f6ed1a95cc48f838c0b9f3d882a81ce739c27c93f8107bc8abd4a6"
+      },
+      "webfonts": {
+        "url": "https://font-assets.xiyo.dev/gowun-dodum/5.3.0/gowun-dodum-5.3.0-webfonts.zip",
+        "name": "gowun-dodum-5.3.0-webfonts.zip",
+        "bytes": 1372568,
+        "sha256": "58f9c453ed3756ffd055d8afbcebd9c6571773a1d541dc07a7bb0c28661e32cc"
+      }
+    },
+    "grandiflora-one": {
+      "version": "5.3.0",
+      "cssBaseUrl": "https://font-assets.xiyo.dev/grandiflora-one/5.3.0/",
+      "original": {
+        "url": "https://font-assets.xiyo.dev/grandiflora-one/5.3.0/grandiflora-one-5.3.0.tgz",
+        "name": "grandiflora-one-5.3.0.tgz",
+        "bytes": 2324267,
+        "sha256": "efd7a339a5a21f56de149bcc4614c492b6c878e085fce8d5e464d21ab4aafd11"
+      },
+      "webfonts": {
+        "url": "https://font-assets.xiyo.dev/grandiflora-one/5.3.0/grandiflora-one-5.3.0-webfonts.zip",
+        "name": "grandiflora-one-5.3.0-webfonts.zip",
+        "bytes": 991933,
+        "sha256": "932e473008eae74d7a34b7bf342b1cb10c2bff33f2b6d001e8b1ca83fa8ef4f3"
+      }
+    },
+    "gugi": {
+      "version": "5.3.0",
+      "cssBaseUrl": "https://font-assets.xiyo.dev/gugi/5.3.0/",
+      "original": {
+        "url": "https://font-assets.xiyo.dev/gugi/5.3.0/gugi-5.3.0.tgz",
+        "name": "gugi-5.3.0.tgz",
+        "bytes": 1289507,
+        "sha256": "048733ff0b9795beb57218166f328a2fde134f5395b5c391bae5019b0312bbe6"
+      },
+      "webfonts": {
+        "url": "https://font-assets.xiyo.dev/gugi/5.3.0/gugi-5.3.0-webfonts.zip",
+        "name": "gugi-5.3.0-webfonts.zip",
+        "bytes": 495419,
+        "sha256": "1334826112621a0739467dc600aea1e43d02451634569edc6ca6af5d4947d4e8"
+      }
+    },
+    "hahmlet": {
+      "version": "5.3.0",
+      "cssBaseUrl": "https://font-assets.xiyo.dev/hahmlet/5.3.0/",
+      "original": {
+        "url": "https://font-assets.xiyo.dev/hahmlet/5.3.0/hahmlet-5.3.0.tgz",
+        "name": "hahmlet-5.3.0.tgz",
+        "bytes": 1917637,
+        "sha256": "a120f60dbb957d35dbab340fbaa8ea2ded5c764a14665fe12574e7b9aeefb51a"
+      },
+      "webfonts": {
+        "url": "https://font-assets.xiyo.dev/hahmlet/5.3.0/hahmlet-5.3.0-webfonts.zip",
+        "name": "hahmlet-5.3.0-webfonts.zip",
+        "bytes": 1889996,
+        "sha256": "9a4e18711a4d1a11f74b1aad1e6bfdc88d3bb9b86230088262dc615ea641313d"
+      }
+    },
+    "hi-melody": {
+      "version": "5.3.0",
+      "cssBaseUrl": "https://font-assets.xiyo.dev/hi-melody/5.3.0/",
+      "original": {
+        "url": "https://font-assets.xiyo.dev/hi-melody/5.3.0/hi-melody-5.3.0.tgz",
+        "name": "hi-melody-5.3.0.tgz",
+        "bytes": 6008876,
+        "sha256": "7c863e00f03dc1bf22282cc73045afce6d517c055f512e6880ca0f14a3ab662c"
+      },
+      "webfonts": {
+        "url": "https://font-assets.xiyo.dev/hi-melody/5.3.0/hi-melody-5.3.0-webfonts.zip",
+        "name": "hi-melody-5.3.0-webfonts.zip",
+        "bytes": 2016089,
+        "sha256": "3ceafcebed73bbc2a4da95c7919c460ddceb7fe013600c995af285c9d26a332a"
+      }
+    },
+    "ibm-plex-sans-kr": {
+      "version": "5.3.0",
+      "cssBaseUrl": "https://font-assets.xiyo.dev/ibm-plex-sans-kr/5.3.0/",
+      "original": {
+        "url": "https://font-assets.xiyo.dev/ibm-plex-sans-kr/5.3.0/ibm-plex-sans-kr-5.3.0.tgz",
+        "name": "ibm-plex-sans-kr-5.3.0.tgz",
+        "bytes": 23959146,
+        "sha256": "eba19ac984a2b36b4a6d685ae3710d26117e275e3e7e3e0d509acbbd60a079fc"
+      },
+      "webfonts": {
+        "url": "https://font-assets.xiyo.dev/ibm-plex-sans-kr/5.3.0/ibm-plex-sans-kr-5.3.0-webfonts.zip",
+        "name": "ibm-plex-sans-kr-5.3.0-webfonts.zip",
+        "bytes": 7906442,
+        "sha256": "92415e507e9596bd71b6907f3471f57d5f7198111a9980385ab8489c6f13d33b"
+      }
+    },
+    "jua": {
+      "version": "5.3.0",
+      "cssBaseUrl": "https://font-assets.xiyo.dev/jua/5.3.0/",
+      "original": {
+        "url": "https://font-assets.xiyo.dev/jua/5.3.0/jua-5.3.0.tgz",
+        "name": "jua-5.3.0.tgz",
+        "bytes": 2612622,
+        "sha256": "71e6a7f9d472ebecf36a7067d4c061a1ff1c9beeb83617cf418200619a928a94"
+      },
+      "webfonts": {
+        "url": "https://font-assets.xiyo.dev/jua/5.3.0/jua-5.3.0-webfonts.zip",
+        "name": "jua-5.3.0-webfonts.zip",
+        "bytes": 905968,
+        "sha256": "d77489e5ce9596b7e65a71b7826ba1cac5a1bff3f914e7ddda232fdb13dced8f"
+      }
+    },
+    "kirang-haerang": {
+      "version": "5.3.0",
+      "cssBaseUrl": "https://font-assets.xiyo.dev/kirang-haerang/5.3.0/",
+      "original": {
+        "url": "https://font-assets.xiyo.dev/kirang-haerang/5.3.0/kirang-haerang-5.3.0.tgz",
+        "name": "kirang-haerang-5.3.0.tgz",
+        "bytes": 6562126,
+        "sha256": "5ec981e2278e7c836508adf8d7123d7458d49754f4ebf9028955fe5ccfc65d34"
+      },
+      "webfonts": {
+        "url": "https://font-assets.xiyo.dev/kirang-haerang/5.3.0/kirang-haerang-5.3.0-webfonts.zip",
+        "name": "kirang-haerang-5.3.0-webfonts.zip",
+        "bytes": 2171056,
+        "sha256": "5a99144cf3d02e4361547a0d5b61c6b0d6d1bbb27ebbfc73740e3c07503cf25f"
+      }
+    },
+    "moirai-one": {
+      "version": "5.3.0",
+      "cssBaseUrl": "https://font-assets.xiyo.dev/moirai-one/5.3.0/",
+      "original": {
+        "url": "https://font-assets.xiyo.dev/moirai-one/5.3.0/moirai-one-5.3.0.tgz",
+        "name": "moirai-one-5.3.0.tgz",
+        "bytes": 3594677,
+        "sha256": "e0718e51d8207dad8702d9262364e826d0b7d6cbeb9bfad2a3297385548f6b73"
+      },
+      "webfonts": {
+        "url": "https://font-assets.xiyo.dev/moirai-one/5.3.0/moirai-one-5.3.0-webfonts.zip",
+        "name": "moirai-one-5.3.0-webfonts.zip",
+        "bytes": 1328546,
+        "sha256": "478a50f20b1eed690f9a3baa759b1a634ed054531b9a64755dfeef2b7128851a"
+      }
+    },
+    "nanum-brush-script": {
+      "version": "5.3.0",
+      "cssBaseUrl": "https://font-assets.xiyo.dev/nanum-brush-script/5.3.0/",
+      "original": {
+        "url": "https://font-assets.xiyo.dev/nanum-brush-script/5.3.0/nanum-brush-script-5.3.0.tgz",
+        "name": "nanum-brush-script-5.3.0.tgz",
+        "bytes": 5658551,
+        "sha256": "1020ce15896a863639d83948298ac823873fa2683e0a6020f78275be5ec01520"
+      },
+      "webfonts": {
+        "url": "https://font-assets.xiyo.dev/nanum-brush-script/5.3.0/nanum-brush-script-5.3.0-webfonts.zip",
+        "name": "nanum-brush-script-5.3.0-webfonts.zip",
+        "bytes": 2062555,
+        "sha256": "513ce45309006fbfef6a6de2b8c46c0adb561787dfd5709a942fa07a1017dc7d"
+      }
+    },
+    "nanum-gothic": {
+      "version": "5.3.0",
+      "cssBaseUrl": "https://font-assets.xiyo.dev/nanum-gothic/5.3.0/",
+      "original": {
+        "url": "https://font-assets.xiyo.dev/nanum-gothic/5.3.0/nanum-gothic-5.3.0.tgz",
+        "name": "nanum-gothic-5.3.0.tgz",
+        "bytes": 11115551,
+        "sha256": "908812fdb83adc1f889b62465f5bfd091baebf5cda0fff85bb099218498add71"
+      },
+      "webfonts": {
+        "url": "https://font-assets.xiyo.dev/nanum-gothic/5.3.0/nanum-gothic-5.3.0-webfonts.zip",
+        "name": "nanum-gothic-5.3.0-webfonts.zip",
+        "bytes": 4511135,
+        "sha256": "2404b3f87867e7983ee2eb67a00d64f490bacf90eb010836d75a4717f22d5a59"
+      }
+    },
+    "nanum-gothic-coding": {
+      "version": "5.3.0",
+      "cssBaseUrl": "https://font-assets.xiyo.dev/nanum-gothic-coding/5.3.0/",
+      "original": {
+        "url": "https://font-assets.xiyo.dev/nanum-gothic-coding/5.3.0/nanum-gothic-coding-5.3.0.tgz",
+        "name": "nanum-gothic-coding-5.3.0.tgz",
+        "bytes": 8297633,
+        "sha256": "697b9adfa0a0188e727a2d2928460b3cb588f4fe06e9712b77f495f61b754fb9"
+      },
+      "webfonts": {
+        "url": "https://font-assets.xiyo.dev/nanum-gothic-coding/5.3.0/nanum-gothic-coding-5.3.0-webfonts.zip",
+        "name": "nanum-gothic-coding-5.3.0-webfonts.zip",
+        "bytes": 3144527,
+        "sha256": "dc213e7d50fee173e5170b8690b212dfc0994138f848b640ca6c81c3709207b6"
+      }
+    },
+    "nanum-myeongjo": {
+      "version": "5.3.0",
+      "cssBaseUrl": "https://font-assets.xiyo.dev/nanum-myeongjo/5.3.0/",
+      "original": {
+        "url": "https://font-assets.xiyo.dev/nanum-myeongjo/5.3.0/nanum-myeongjo-5.3.0.tgz",
+        "name": "nanum-myeongjo-5.3.0.tgz",
+        "bytes": 16004138,
+        "sha256": "77f6bfc143a7e40a67969faee96daf2c10f84d8b762c9f35671dc6b3777c10d1"
+      },
+      "webfonts": {
+        "url": "https://font-assets.xiyo.dev/nanum-myeongjo/5.3.0/nanum-myeongjo-5.3.0-webfonts.zip",
+        "name": "nanum-myeongjo-5.3.0-webfonts.zip",
+        "bytes": 6111993,
+        "sha256": "a164919782a674a5c67d3b8f455907a95b5ed137fb259b096348beb9f064709f"
+      }
+    },
+    "nanum-pen-script": {
+      "version": "5.3.0",
+      "cssBaseUrl": "https://font-assets.xiyo.dev/nanum-pen-script/5.3.0/",
+      "original": {
+        "url": "https://font-assets.xiyo.dev/nanum-pen-script/5.3.0/nanum-pen-script-5.3.0.tgz",
+        "name": "nanum-pen-script-5.3.0.tgz",
+        "bytes": 5025053,
+        "sha256": "91c7118b1d68e8ab576addbae76351857cf5c3656b7ee496c51fe16f01258a44"
+      },
+      "webfonts": {
+        "url": "https://font-assets.xiyo.dev/nanum-pen-script/5.3.0/nanum-pen-script-5.3.0-webfonts.zip",
+        "name": "nanum-pen-script-5.3.0-webfonts.zip",
+        "bytes": 1766563,
+        "sha256": "75786fc2462ce9b4762c7d71acd7b6f510288386248cc5b433a713ec91b8715c"
+      }
+    },
+    "noto-sans-kr": {
+      "version": "5.3.1",
+      "cssBaseUrl": "https://font-assets.xiyo.dev/noto-sans-kr/5.3.1/",
+      "original": {
+        "url": "https://font-assets.xiyo.dev/noto-sans-kr/5.3.1/noto-sans-kr-5.3.1.tgz",
+        "name": "noto-sans-kr-5.3.1.tgz",
+        "bytes": 3615517,
+        "sha256": "9bbb1134818e567b21024f0bf842b53a9419de67608febbf18b23072385c8bfa"
+      },
+      "webfonts": {
+        "url": "https://font-assets.xiyo.dev/noto-sans-kr/5.3.1/noto-sans-kr-5.3.1-webfonts.zip",
+        "name": "noto-sans-kr-5.3.1-webfonts.zip",
+        "bytes": 3563437,
+        "sha256": "5d4c0b0d634c357398271dc32e48538e8e62500bf26eeb79abd150092d38b4c0"
+      }
+    },
+    "noto-serif-kr": {
+      "version": "5.3.1",
+      "cssBaseUrl": "https://font-assets.xiyo.dev/noto-serif-kr/5.3.1/",
+      "original": {
+        "url": "https://font-assets.xiyo.dev/noto-serif-kr/5.3.1/noto-serif-kr-5.3.1.tgz",
+        "name": "noto-serif-kr-5.3.1.tgz",
+        "bytes": 6379196,
+        "sha256": "845079cc0359e946936957abc4a7b506f6734f1f47c25ba5d6525c6944f2c8a4"
+      },
+      "webfonts": {
+        "url": "https://font-assets.xiyo.dev/noto-serif-kr/5.3.1/noto-serif-kr-5.3.1-webfonts.zip",
+        "name": "noto-serif-kr-5.3.1-webfonts.zip",
+        "bytes": 6314206,
+        "sha256": "cc97dbaef910ed90b5030847df7192eee6fa2faac7c25d007578149efdb94c74"
+      }
+    },
+    "orbit": {
+      "version": "5.3.0",
+      "cssBaseUrl": "https://font-assets.xiyo.dev/orbit/5.3.0/",
+      "original": {
+        "url": "https://font-assets.xiyo.dev/orbit/5.3.0/orbit-5.3.0.tgz",
+        "name": "orbit-5.3.0.tgz",
+        "bytes": 1495022,
+        "sha256": "e353854e0fd6471702fd20bf91a88d9de5791fdc9f3aeee413cc57b40022a8e1"
+      },
+      "webfonts": {
+        "url": "https://font-assets.xiyo.dev/orbit/5.3.0/orbit-5.3.0-webfonts.zip",
+        "name": "orbit-5.3.0-webfonts.zip",
+        "bytes": 646312,
+        "sha256": "f99794cbd23a8f176a58c320e4576ab712e447b85780c49fbc9f28fab1e3fa0c"
+      }
+    },
+    "poor-story": {
+      "version": "5.3.0",
+      "cssBaseUrl": "https://font-assets.xiyo.dev/poor-story/5.3.0/",
+      "original": {
+        "url": "https://font-assets.xiyo.dev/poor-story/5.3.0/poor-story-5.3.0.tgz",
+        "name": "poor-story-5.3.0.tgz",
+        "bytes": 2893030,
+        "sha256": "01497fc5e67f86260082878abfbdf266d902d6cfcc328a36f2fb4956f368bf9b"
+      },
+      "webfonts": {
+        "url": "https://font-assets.xiyo.dev/poor-story/5.3.0/poor-story-5.3.0-webfonts.zip",
+        "name": "poor-story-5.3.0-webfonts.zip",
+        "bytes": 973483,
+        "sha256": "b7c6f051465390a2706a0f6d97bc2fbf8f60258796dd0c539b5ce263ebabe718"
+      }
+    },
+    "single-day": {
+      "version": "5.3.1",
+      "cssBaseUrl": "https://font-assets.xiyo.dev/single-day/5.3.1/",
+      "original": {
+        "url": "https://font-assets.xiyo.dev/single-day/5.3.1/single-day-5.3.1.tgz",
+        "name": "single-day-5.3.1.tgz",
+        "bytes": 1915121,
+        "sha256": "133ad639f50a5f2803d5783fce68c5eabcfd79a2b183a4f2474ecf72785d8f7d"
+      },
+      "webfonts": {
+        "url": "https://font-assets.xiyo.dev/single-day/5.3.1/single-day-5.3.1-webfonts.zip",
+        "name": "single-day-5.3.1-webfonts.zip",
+        "bytes": 934700,
+        "sha256": "8591d26dfcb8a7eafa132c958f21074e64e659bd1c6dd94ca5e362bd032df1b0"
+      }
+    },
+    "song-myung": {
+      "version": "5.3.1",
+      "cssBaseUrl": "https://font-assets.xiyo.dev/song-myung/5.3.1/",
+      "original": {
+        "url": "https://font-assets.xiyo.dev/song-myung/5.3.1/song-myung-5.3.1.tgz",
+        "name": "song-myung-5.3.1.tgz",
+        "bytes": 2285278,
+        "sha256": "0d3d1db0f0629c1f0d8981ea233d53ff10ffa045256c7f9db4814b98bdcae389"
+      },
+      "webfonts": {
+        "url": "https://font-assets.xiyo.dev/song-myung/5.3.1/song-myung-5.3.1-webfonts.zip",
+        "name": "song-myung-5.3.1-webfonts.zip",
+        "bytes": 842650,
+        "sha256": "cca28bd7925fab893b32c5e349ddab6167eacb60713be7d291647095fa7424fa"
+      }
+    },
+    "stylish": {
+      "version": "5.3.1",
+      "cssBaseUrl": "https://font-assets.xiyo.dev/stylish/5.3.1/",
+      "original": {
+        "url": "https://font-assets.xiyo.dev/stylish/5.3.1/stylish-5.3.1.tgz",
+        "name": "stylish-5.3.1.tgz",
+        "bytes": 6749412,
+        "sha256": "fd9fc29ef82a80cef43217700f7255eff5acb0de09b6e1d2e620e2d608a4df6e"
+      },
+      "webfonts": {
+        "url": "https://font-assets.xiyo.dev/stylish/5.3.1/stylish-5.3.1-webfonts.zip",
+        "name": "stylish-5.3.1-webfonts.zip",
+        "bytes": 2148134,
+        "sha256": "9dd5b1e562e1ee69309146fc89e3e4163e5e8f0ac2a8a1484e52101a878f4216"
+      }
+    },
+    "sunflower": {
+      "version": "5.3.1",
+      "cssBaseUrl": "https://font-assets.xiyo.dev/sunflower/5.3.1/",
+      "original": {
+        "url": "https://font-assets.xiyo.dev/sunflower/5.3.1/sunflower-5.3.1.tgz",
+        "name": "sunflower-5.3.1.tgz",
+        "bytes": 2688456,
+        "sha256": "a67980d9dd5a4d4df4e677a96efa230504a150329566a32211cc2a3514d6f20b"
+      },
+      "webfonts": {
+        "url": "https://font-assets.xiyo.dev/sunflower/5.3.1/sunflower-5.3.1-webfonts.zip",
+        "name": "sunflower-5.3.1-webfonts.zip",
+        "bytes": 1166708,
+        "sha256": "28a7b218f7d68594083c77a48929c4bfc241b3e361b8a26b9617e7b87a00d50b"
+      }
+    },
+    "yeon-sung": {
+      "version": "5.3.0",
+      "cssBaseUrl": "https://font-assets.xiyo.dev/yeon-sung/5.3.0/",
+      "original": {
+        "url": "https://font-assets.xiyo.dev/yeon-sung/5.3.0/yeon-sung-5.3.0.tgz",
+        "name": "yeon-sung-5.3.0.tgz",
+        "bytes": 3593115,
+        "sha256": "114e0fc0463d42d6a6d8bad29f82e0938a81f4f5829a3a9eb310c09ddcf5465d"
+      },
+      "webfonts": {
+        "url": "https://font-assets.xiyo.dev/yeon-sung/5.3.0/yeon-sung-5.3.0-webfonts.zip",
+        "name": "yeon-sung-5.3.0-webfonts.zip",
+        "bytes": 1211628,
+        "sha256": "8c6780ef3788f4ae2bcffb7c906f1a4600ba1b6a19ae343fb6e3fa1198e0f35d"
+      }
+    }
+  },
+  "bundles": {
+    "webfonts": [
+      {
+        "url": "https://font-assets.xiyo.dev/bundles/9c63b3ce2786576e/bunny-holes-webfonts.zip",
+        "name": "bunny-holes-webfonts.zip",
+        "bytes": 87184052,
+        "sha256": "df5f021df6b6b8418cd159796f060dd23ebdcf836856d8a9fa01066b0f82716d"
+      }
+    ],
+    "original": [
+      {
+        "url": "https://font-assets.xiyo.dev/bundles/9c63b3ce2786576e/bunny-holes-originals.zip",
+        "name": "bunny-holes-originals.zip",
+        "bytes": 215504364,
+        "sha256": "9eb59803ec7b113a8ea3b14d7417732d3dc007c7f2e69b4081763614b3f8103a"
+      }
+    ]
+  }
+}

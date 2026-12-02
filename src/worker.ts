@@ -7,6 +7,7 @@ import {
 } from "@modelcontextprotocol/server";
 import * as z from "zod";
 import { catalog, catalogHref, searchFonts } from "./catalog";
+import { publication, publishedFontCount } from "./fonts/downloads";
 import type { FontFamily } from "./fonts/types";
 
 const site = new URL("https://fonts.xiyo.dev/");
@@ -18,6 +19,12 @@ const readOnly = {
   openWorldHint: false,
 };
 const searchHitSchema = z.object({ id: z.string(), title: z.string(), url: z.url() });
+const downloadAssetSchema = z.object({
+  url: z.url(),
+  name: z.string(),
+  bytes: z.number().int().positive(),
+  sha256: z.string().regex(/^[0-9a-f]{64}$/),
+});
 
 function searchHit(font: FontFamily) {
   const href = catalogHref({ query: "", script: "", style: "" }, font.id);
@@ -53,6 +60,7 @@ function describeFont(font: FontFamily) {
       : ["공개 이용 조건 미확인"]),
     "",
     `[다운로드 (${font.formats.map((format) => format.toUpperCase()).join(", ")})](${font.archive})`,
+    ...(font.downloads ? [`[웹폰트 ZIP](${font.downloads.webfonts.url})`] : []),
     `[${font.publisher} 배포 안내](${font.source})`,
     ...(font.webfont
       ? [
@@ -79,7 +87,7 @@ function createFontServer() {
     {
       capabilities: { tools: { listChanged: false } },
       instructions:
-        "Search by font name, publisher, script, or style. Fetch each result by ID for verified coverage, weights, usage conditions, download URL, and available versioned webfont CSS.",
+        "Search by font name, publisher, script, or style. Fetch a font by ID for license conditions and versioned webfont CSS. Use download_bundles for the versioned archives of all hosted families.",
     },
   );
 
@@ -139,9 +147,34 @@ function createFontServer() {
           usageTerms: font.usageTerms ?? null,
           sourceUrl: font.source,
           download: { url: font.archive, formats: font.formats },
+          ...(font.downloads ? { downloads: font.downloads } : {}),
         },
       });
     },
+  );
+
+  server.registerTool(
+    "download_bundles",
+    {
+      title: "전체 글꼴 묶음 다운로드",
+      description:
+        "Get the current release's versioned ZIP URLs, byte sizes, and SHA-256 hashes for hosted webfonts and original packages. The webfont archives include CSS, WOFF2 subsets, and licenses.",
+      inputSchema: z.object({}),
+      outputSchema: z.object({
+        release: z.string(),
+        fontCount: z.number().int(),
+        webfonts: z.array(downloadAssetSchema),
+        originals: z.array(downloadAssetSchema),
+      }),
+      annotations: readOnly,
+    },
+    () =>
+      jsonResult({
+        release: publication.release,
+        fontCount: publishedFontCount,
+        webfonts: publication.bundles.webfonts,
+        originals: publication.bundles.original,
+      }),
   );
 
   return server;

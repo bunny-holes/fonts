@@ -1,13 +1,28 @@
 <script lang="ts">
   import Download from "@lucide/svelte/icons/download";
   import { untrack } from "svelte";
-  import { catalogHref, scripts, searchFonts, styles, type CatalogFilters } from "./catalog";
+  import { SvelteSet } from "svelte/reactivity";
+  import FontDownloads from "./FontDownloads.svelte";
+  import {
+    catalog,
+    catalogHref,
+    scripts,
+    searchFonts,
+    styles,
+    type CatalogFilters,
+  } from "./catalog";
   import { fontImages } from "./font-images";
 
   const { initial }: { initial: CatalogFilters } = $props();
   let filters = $state({ ...untrack(() => initial) });
   let searchInput: HTMLInputElement;
+  const selectedIds = new SvelteSet<string>();
   const results = $derived(searchFonts(filters));
+  const visible = $derived(results.filter((font) => font.downloads));
+  const selected = $derived(catalog.filter(({ id }) => selectedIds.has(id)));
+  const visibleSelected = $derived(
+    visible.length > 0 && visible.every(({ id }) => selectedIds.has(id)),
+  );
   const listHref = $derived(catalogHref(filters));
   const hasFilters = $derived(Boolean(filters.query || filters.script || filters.style));
 
@@ -19,6 +34,16 @@
   function resetFilters() {
     filters = { query: "", script: "", style: "" };
     searchInput.focus();
+  }
+
+  function select(id: string, checked: boolean) {
+    if (checked) selectedIds.add(id);
+    else selectedIds.delete(id);
+  }
+
+  function toggleVisible() {
+    const checked = !visibleSelected;
+    for (const { id } of visible) select(id, checked);
   }
 
   $effect(() => {
@@ -62,6 +87,14 @@
     </div>
   </search>
 
+  <FontDownloads
+    {selected}
+    visibleCount={visible.length}
+    {visibleSelected}
+    {toggleVisible}
+    clearSelection={() => selectedIds.clear()}
+  />
+
   <div class="catalog-status">
     <p role="status">{results.length}개 글꼴</p>
     {#if hasFilters}
@@ -95,12 +128,20 @@
               {#if font.webfont}<span>웹폰트</span>{/if}
             </p>
             <footer>
+              {#if font.downloads}
+                <label class="card-select">
+                  <input
+                    type="checkbox"
+                    aria-label={font.name + " 선택"}
+                    checked={selectedIds.has(font.id)}
+                    onchange={(event) => select(font.id, event.currentTarget.checked)}
+                  />
+                </label>
+              {/if}
               <a
                 class="download-link"
-                href={font.archive}
-                aria-label={"다운로드 · " +
-                  font.name +
-                  (font.webfont ? " 웹폰트 패키지" : " 공식 TTF")}
+                href={font.downloads?.webfonts.url ?? font.archive}
+                aria-label={"다운로드 · " + font.name + (font.webfont ? " 웹폰트" : " 공식 TTF")}
               >
                 <Download size={16} aria-hidden="true" />
                 다운로드

@@ -1,3 +1,5 @@
+import type { FontDownloads } from "./downloads";
+
 interface Coverage {
   label: string;
   detail: string;
@@ -31,6 +33,7 @@ export interface FontFamily {
   version: string;
   build?: string;
   archive: string;
+  downloads?: FontDownloads;
   formats: readonly string[];
   source: string;
   usageTerms?: UsageTerms;

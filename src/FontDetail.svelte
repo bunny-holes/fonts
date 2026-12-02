@@ -14,6 +14,7 @@
   import Shield from "@lucide/svelte/icons/shield";
   import Tag from "@lucide/svelte/icons/tag";
   import { fontImages } from "./font-images";
+  import { downloadSize } from "./fonts/downloads";
   import type { FontFamily, UsageTopic } from "./fonts/types";
 
   const { font }: { font: FontFamily } = $props();
@@ -45,10 +46,22 @@
     </p>
 
     <div class="download-actions">
-      <a class="download-link primary-download" href={font.archive}>
-        <Download size={18} aria-hidden="true" />
-        {font.webfont ? "웹폰트 패키지" : "공식 TTF 다운로드"}
-      </a>
+      {#if font.downloads}
+        <a class="download-link primary-download" href={font.downloads.webfonts.url}>
+          <Download size={18} aria-hidden="true" />
+          웹폰트 ZIP
+          <span class="download-size">{downloadSize(font.downloads.webfonts.bytes)}</span>
+        </a>
+        <a class="download-link" href={font.downloads.original.url}>
+          원본 패키지
+          <span class="download-size">{downloadSize(font.downloads.original.bytes)}</span>
+        </a>
+      {:else}
+        <a class="download-link primary-download" href={font.archive}>
+          <Download size={18} aria-hidden="true" />
+          {font.webfont ? "웹폰트 패키지" : "공식 TTF 다운로드"}
+        </a>
+      {/if}
       {#if font.webfont}
         <a class="download-link" href="#webfont">
           <Globe size={18} aria-hidden="true" />
@@ -92,7 +105,7 @@
   <section id="webfont" class="detail-section webfont-section" aria-labelledby="webfont-title">
     <div class="detail-heading">
       <h2 id="webfont-title"><Globe size={20} aria-hidden="true" />웹폰트 CSS</h2>
-      <p>jsDelivr</p>
+      <p>{font.downloads ? "Bunny Holes Fonts CDN" : "jsDelivr"}</p>
     </div>
     <p class="webfont-family"><code>font-family: "{font.webfont.family}"</code></p>
     <ul class="webfont-stylesheets" role="list">
