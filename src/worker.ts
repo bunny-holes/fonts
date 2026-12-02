@@ -7,7 +7,6 @@ import {
 } from "@modelcontextprotocol/server";
 import * as z from "zod";
 import { catalog, catalogHref, searchFonts } from "./catalog";
-import { bundles, publication, publishedFontCount } from "./fonts/downloads";
 import type { FontFamily } from "./fonts/types";
 
 const site = new URL("https://fonts.xiyo.dev/");
@@ -19,12 +18,6 @@ const readOnly = {
   openWorldHint: false,
 };
 const searchHitSchema = z.object({ id: z.string(), title: z.string(), url: z.url() });
-const downloadAssetSchema = z.object({
-  url: z.url(),
-  name: z.string(),
-  bytes: z.number().int().positive(),
-  sha256: z.string().regex(/^[0-9a-f]{64}$/),
-});
 
 function searchHit(font: FontFamily) {
   const href = catalogHref({ query: "", script: "", style: "" }, font.id);
@@ -93,7 +86,7 @@ function createFontServer() {
     {
       capabilities: { tools: { listChanged: false } },
       instructions:
-        "Search by font name, publisher, script, or style. Fetch a font by ID for license conditions and versioned webfont CSS. Use download_bundles for the versioned archives of all hosted families.",
+        "Search by font name, publisher, script, or style. Fetch a font by ID for license conditions, its official download, and versioned webfont CSS.",
     },
   );
 
@@ -158,30 +151,6 @@ function createFontServer() {
         },
       });
     },
-  );
-
-  server.registerTool(
-    "download_bundles",
-    {
-      title: "전체 글꼴 묶음 다운로드",
-      description:
-        "Get versioned ZIP URLs, byte sizes, and SHA-256 hashes for hosted CSS and WOFF2 assets or Fontsource npm packages. Use fetch for individual official downloads.",
-      inputSchema: z.object({}),
-      outputSchema: z.object({
-        release: z.string(),
-        fontCount: z.number().int(),
-        webfonts: z.array(downloadAssetSchema),
-        npmPackages: z.array(downloadAssetSchema),
-      }),
-      annotations: readOnly,
-    },
-    () =>
-      jsonResult({
-        release: publication.release,
-        fontCount: publishedFontCount,
-        webfonts: bundles.webfonts,
-        npmPackages: bundles.npm,
-      }),
   );
 
   return server;

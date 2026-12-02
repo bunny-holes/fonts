@@ -18,21 +18,10 @@ interface PublishedFont {
   original: DownloadAsset;
 }
 
-interface Publication {
-  release: string;
-  fonts: Record<string, PublishedFont | undefined>;
-  bundles: { webfonts: DownloadAsset[]; original: DownloadAsset[] };
-}
-
-export const publication: Publication = release;
-export const publishedFontCount = Object.keys(publication.fonts).length;
-export const bundles: Record<DownloadKind, DownloadAsset[]> = {
-  webfonts: publication.bundles.webfonts,
-  npm: publication.bundles.original,
-};
+const fonts: Record<string, PublishedFont | undefined> = release.fonts;
 
 export function publishedFont(id: string, version: string) {
-  const font = publication.fonts[id];
+  const font = fonts[id];
   return font?.version === version ? font : undefined;
 }
 

@@ -1,19 +1,20 @@
 <script lang="ts">
-  import Archive from "@lucide/svelte/icons/archive";
   import Download from "@lucide/svelte/icons/download";
   import { onDestroy } from "svelte";
-  import { downloadSize, bundles, publishedFontCount, type DownloadKind } from "./fonts/downloads";
+  import { downloadSize, type DownloadKind } from "./fonts/downloads";
   import type { FontFamily } from "./fonts/types";
   import { buildSelectionZip, type SelectedDownload } from "./selection-zip";
 
   const {
     selected,
+    downloadableCount,
     visibleCount,
     visibleSelected,
     toggleVisible,
     clearSelection,
   }: {
     selected: readonly FontFamily[];
+    downloadableCount: number;
     visibleCount: number;
     visibleSelected: boolean;
     toggleVisible: () => void;
@@ -24,6 +25,8 @@
     { kind: "webfonts", title: "웹폰트" },
     { kind: "npm", title: "npm 패키지" },
   ] as const;
+
+  const allSelected = $derived(selected.length > 0 && selected.length === downloadableCount);
 
   let active = $state<AbortController>();
   let progress = $state({ completed: 0, total: 0 });
@@ -51,8 +54,8 @@
   }
 
   async function makeZip(kind: DownloadKind) {
+    if (!selected.length || allSelected || active) return;
     const downloads = selection(kind);
-    if (!downloads.length || active) return;
     const controller = new AbortController();
     active = controller;
     releasePrepared();
@@ -102,40 +105,22 @@
   });
 </script>
 
-<section class="bulk-downloads" aria-label="묶음 다운로드">
-  <div class="bulk-row">
-    <p class="bulk-count"><Archive size={18} aria-hidden="true" /> 묶음 {publishedFontCount}종</p>
-    <div class="bulk-actions">
-      {#each choices as { kind, title } (kind)}
-        {@const builds = bundles[kind]}
-        {#each builds as file, index (file.url)}
-          <a class="download-link" href={file.url}>
-            <Download size={16} aria-hidden="true" />
-            전체 {title} ZIP{builds.length > 1 ? " " + (index + 1) + "/" + builds.length : ""}
-            <span class="download-size">{downloadSize(file.bytes)}</span>
-          </a>
-        {/each}
-      {/each}
-    </div>
-  </div>
+<section class="bulk-downloads" aria-label="선택 다운로드">
   <div class="bulk-row bulk-selection">
     <button class="download-link" type="button" disabled={!visibleCount} onclick={toggleVisible}>
       {visibleSelected ? "검색 결과 선택 해제" : "검색 결과 모두 선택"}
     </button>
+    <span aria-live="polite">
+      {#if selected.length}
+        {selected.length}종 선택{allSelected ? " · 한 종 이상 선택 해제하세요." : ""}
+      {/if}
+    </span>
     {#if selected.length}
-      <span aria-live="polite">{selected.length}종 선택</span>
       <button type="button" class="bulk-clear" onclick={clearSelection}>선택 초기화</button>
-      <div class="bulk-actions">
-        {#each choices as { kind, title } (kind)}
-          {@const files = selection(kind)}
-          {@const all = files.length === publishedFontCount && bundles[kind].length === 1}
-          {@const bytes = files.reduce((total, { asset }) => total + asset.bytes, 0)}
-          {#if all}
-            <a class="download-link" href={bundles[kind][0].url}>
-              선택 {title} ZIP
-              <span class="download-size">{downloadSize(bundles[kind][0].bytes)}</span>
-            </a>
-          {:else}
+      {#if !allSelected}
+        <div class="bulk-actions">
+          {#each choices as { kind, title } (kind)}
+            {@const bytes = selection(kind).reduce((total, { asset }) => total + asset.bytes, 0)}
             <button
               class="download-link"
               type="button"
@@ -145,9 +130,9 @@
               선택 {title} ZIP 만들기
               <span class="download-size">{downloadSize(bytes)}</span>
             </button>
-          {/if}
-        {/each}
-      </div>
+          {/each}
+        </div>
+      {/if}
     {/if}
   </div>
   <p class="sr-only" role="status">{announcement}</p>

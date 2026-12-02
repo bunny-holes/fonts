@@ -39,12 +39,7 @@ const manifest = JSON.parse(await readFile(join(directory, "manifest.json"), "ut
 };
 const paths = (await readdir(root, { recursive: true, withFileTypes: true }))
   .filter((entry) => entry.isFile())
-  .map((entry) => join(entry.parentPath, entry.name))
-  .sort(
-    (a, b) =>
-      Number(a.startsWith(join(root, "bundles") + sep)) -
-      Number(b.startsWith(join(root, "bundles") + sep)),
-  );
+  .map((entry) => join(entry.parentPath, entry.name));
 if (!paths.length) throw new Error("No files in the staging directory");
 
 async function upload(path: string) {

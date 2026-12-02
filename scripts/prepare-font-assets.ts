@@ -1,9 +1,9 @@
 import { createHash } from "node:crypto";
 import { createReadStream, createWriteStream } from "node:fs";
 import { mkdir, readdir, readFile, stat, writeFile } from "node:fs/promises";
-import { basename, dirname, extname, join, relative, resolve, sep } from "node:path";
+import { basename, extname, join, relative, resolve, sep } from "node:path";
 import { Readable, Writable } from "node:stream";
-import { TextReader, ZipWriter } from "@zip.js/zip.js";
+import { ZipWriter } from "@zip.js/zip.js";
 import {
   extractPackage,
   fetchRelease,
@@ -15,8 +15,6 @@ import {
 } from "./fontsource-release.ts";
 
 const origin = "https://font-assets.xiyo.dev/";
-const zipBudget = 500_000_000;
-const packed = new Set([".tgz", ".woff2", ".zip"]);
 const zipDate = new Date(2000, 0, 1);
 
 function jsonText(data: unknown) {
@@ -38,8 +36,7 @@ async function describeDownload(root: string, path: string) {
   };
 }
 
-async function writeZip(path: string, root: string, files: string[], manifest?: unknown) {
-  await mkdir(dirname(path), { recursive: true });
+async function writeZip(path: string, root: string, files: string[]) {
   const stream = createWriteStream(path, { flags: "wx" });
   const archive = new ZipWriter(Writable.toWeb(stream), {
     useWebWorkers: false,
@@ -49,11 +46,9 @@ async function writeZip(path: string, root: string, files: string[], manifest?: 
   try {
     for (const file of files.toSorted()) {
       await archive.add(objectKey(root, file), Readable.toWeb(createReadStream(file)), {
-        level: packed.has(extname(file)) ? 0 : 6,
+        level: extname(file) === ".woff2" ? 0 : 6,
       });
     }
-    if (manifest)
-      await archive.add("CATALOG.json", new TextReader(jsonText(manifest)), { level: 6 });
     await archive.close();
   } catch (error) {
     stream.destroy();
@@ -117,65 +112,11 @@ async function stageFont(root: string, font: FontsourceSnapshot) {
   await writeZip(webZip, root, webFiles);
   process.stdout.write(`${font.id} ${font.version} · ${webFiles.length} web files\n`);
   return {
-    font,
-    webFiles,
-    originalFiles: [packagePath, license],
-    links: {
-      version: font.version,
-      cssBaseUrl: origin + objectKey(root, prefix) + "/",
-      original: await describeDownload(root, packagePath),
-      webfonts: await describeDownload(root, webZip),
-    },
+    version: font.version,
+    cssBaseUrl: origin + objectKey(root, prefix) + "/",
+    original: await describeDownload(root, packagePath),
+    webfonts: await describeDownload(root, webZip),
   };
-}
-
-async function createBundles(
-  root: string,
-  release: string,
-  staged: Awaited<ReturnType<typeof stageFont>>[],
-  variant: "original" | "webfonts",
-) {
-  const groups: (typeof staged)[] = [];
-  const sources = (font: (typeof staged)[number]) =>
-    variant === "original" ? font.originalFiles : font.webFiles;
-  let group: typeof staged = [];
-  let bytes = 0;
-  for (const font of staged) {
-    const sizes = await Promise.all(
-      sources(font).map(
-        async (file) => (await stat(file)).size + 76 + 2 * Buffer.byteLength(objectKey(root, file)),
-      ),
-    );
-    const size = sizes.reduce((total, file) => total + file, 0);
-    if (group.length && bytes + size > zipBudget) {
-      groups.push(group);
-      group = [];
-      bytes = 0;
-    }
-    group.push(font);
-    bytes += size;
-  }
-  if (group.length) groups.push(group);
-
-  const downloads = [];
-  for (const [index, fonts] of groups.entries()) {
-    const part = groups.length > 1 ? "-" + String(index + 1).padStart(2, "0") : "";
-    const label = variant === "original" ? "npm-packages" : "webfonts";
-    const path = join(root, "bundles", release, `bunny-holes-${label}${part}.zip`);
-    const manifest = {
-      release,
-      fonts: fonts.map(({ font, links }) => ({
-        id: font.id,
-        version: font.version,
-        source: `https://fontsource.org/fonts/${font.id}`,
-        license: "OFL-1.1",
-        package: links[variant],
-      })),
-    };
-    await writeZip(path, root, fonts.flatMap(sources), manifest);
-    downloads.push(await describeDownload(root, path));
-  }
-  return downloads;
 }
 
 const directory = process.argv[2];
@@ -186,12 +127,11 @@ if ((await readdir(output)).length) throw new Error(`Use an empty staging direct
 const objects = join(output, "objects");
 const snapshot = new URL("../src/fonts/fontsource-korean.json", import.meta.url);
 const entries = JSON.parse(await readFile(snapshot, "utf8")) as FontsourceSnapshot[];
-const staged = await inBatches(entries, (font) => stageFont(objects, font));
-const fonts = Object.fromEntries(staged.map(({ font, links }) => [font.id, links]));
+const staged = await inBatches(
+  entries,
+  async (font) => [font.id, await stageFont(objects, font)] as const,
+);
+const fonts = Object.fromEntries(staged);
 const release = createHash("sha256").update(jsonText(fonts)).digest("hex").slice(0, 16);
-const bundles = {
-  webfonts: await createBundles(objects, release, staged, "webfonts"),
-  original: await createBundles(objects, release, staged, "original"),
-};
-await writeFile(join(output, "manifest.json"), jsonText({ release, fonts, bundles }));
+await writeFile(join(output, "manifest.json"), jsonText({ release, fonts }));
 process.stdout.write(`Staged ${staged.length} fonts · release ${release} · ${output}\n`);

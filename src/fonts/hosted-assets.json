@@ -625,23 +625,5 @@
         "sha256": "8c6780ef3788f4ae2bcffb7c906f1a4600ba1b6a19ae343fb6e3fa1198e0f35d"
       }
     }
-  },
-  "bundles": {
-    "webfonts": [
-      {
-        "url": "https://font-assets.xiyo.dev/bundles/9c63b3ce2786576e/bunny-holes-webfonts.zip",
-        "name": "bunny-holes-webfonts.zip",
-        "bytes": 87184052,
-        "sha256": "df5f021df6b6b8418cd159796f060dd23ebdcf836856d8a9fa01066b0f82716d"
-      }
-    ],
-    "original": [
-      {
-        "url": "https://font-assets.xiyo.dev/bundles/9c63b3ce2786576e/bunny-holes-originals.zip",
-        "name": "bunny-holes-npm-packages.zip",
-        "bytes": 215504364,
-        "sha256": "9eb59803ec7b113a8ea3b14d7417732d3dc007c7f2e69b4081763614b3f8103a"
-      }
-    ]
   }
 }

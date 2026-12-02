@@ -214,17 +214,11 @@ nav,
 }
 
 .bulk-row,
-.bulk-actions,
-.bulk-count {
+.bulk-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.4rem 0.55rem;
-}
-
-.bulk-count {
-  margin: 0 0.25rem 0 0;
-  font-weight: 650;
 }
 
 .bulk-downloads .download-link {

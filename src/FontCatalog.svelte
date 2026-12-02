@@ -15,12 +15,13 @@
   import { fontImages } from "./font-images";
 
   const { initial }: { initial: CatalogFilters } = $props();
+  const downloadable = catalog.filter((font) => font.downloads);
   let filters = $state({ ...untrack(() => initial) });
   let searchInput: HTMLInputElement;
   const selectedIds = new SvelteSet<string>();
   const results = $derived(searchFonts(filters));
   const visible = $derived(results.filter((font) => font.downloads));
-  const selected = $derived(catalog.filter(({ id }) => selectedIds.has(id)));
+  const selected = $derived(downloadable.filter(({ id }) => selectedIds.has(id)));
   const visibleSelected = $derived(
     visible.length > 0 && visible.every(({ id }) => selectedIds.has(id)),
   );
@@ -90,6 +91,7 @@
 
   <FontDownloads
     {selected}
+    downloadableCount={downloadable.length}
     visibleCount={visible.length}
     {visibleSelected}
     {toggleVisible}

@@ -44,9 +44,7 @@ body {
 
 **원본 다운로드**는 제작자가 공개한 파일이나 공식 배포처로 연결한다. 제작자가 공개한 다운로드 링크를 확인하기 어려우면 Google Fonts 저장소의 글꼴 파일이나 폴더로 연결한다.
 
-**전체 웹폰트 ZIP**에는 CDN에서 쓰는 CSS와 WOFF2, 글꼴별 라이선스가 들어 있다. **전체 npm 패키지 ZIP**에는 Fontsource의 버전 고정 npm 패키지와 라이선스가 들어 있다. 전체 ZIP은 버전별로 미리 생성해 R2에 저장한다.
-
-목록에서 글꼴을 골라 선택 ZIP을 만들고 **ZIP 저장**을 누른다. 지원되는 브라우저는 받는 파일을 브라우저 전용 저장소에 스트리밍으로 기록한다. 저장 공간이 부족하거나 큰 ZIP을 만들 수 없는 환경에서는 선택한 파일의 개별 링크를 표시한다. [글꼴 목록](https://fonts.xiyo.dev/)
+목록에서 일부 글꼴을 골라 웹폰트 또는 npm 패키지 ZIP을 만들고 **ZIP 저장**을 누른다. 지원되는 브라우저는 받는 파일을 브라우저 전용 저장소에 스트리밍으로 기록한다. 저장 공간이 부족하거나 큰 ZIP을 만들 수 없는 환경에서는 선택한 파일의 개별 링크를 표시한다. [글꼴 목록](https://fonts.xiyo.dev/)
 
 ## MCP 연결
 
@@ -70,11 +68,10 @@ claude mcp add --transport http fonts-xiyo https://fonts.xiyo.dev/mcp
 
 ### 제공 도구
 
-| 도구               | 인자 예시               | 결과                                                                                         |
-| ------------------ | ----------------------- | -------------------------------------------------------------------------------------------- |
-| `search`           | `{"query":"한글 고딕"}` | 검색 결과의 글꼴 ID, 이름, 인용용 상세 URL. 빈 문자열로 최대 50개 조회                       |
-| `fetch`            | `{"id":"gowun-dodum"}`  | 제작자, 공식 다운로드, 웹폰트 버전, 굵기, 문자 범위, 이용 조건, 제공되는 CDN CSS와 설치 경로 |
-| `download_bundles` | `{}`                    | 웹폰트와 npm 패키지 전체 ZIP의 버전, URL, 크기, SHA-256, 포함된 글꼴 수                      |
+| 도구     | 인자 예시               | 결과                                                                                         |
+| -------- | ----------------------- | -------------------------------------------------------------------------------------------- |
+| `search` | `{"query":"한글 고딕"}` | 검색 결과의 글꼴 ID, 이름, 인용용 상세 URL. 빈 문자열로 최대 50개 조회                       |
+| `fetch`  | `{"id":"gowun-dodum"}`  | 제작자, 공식 다운로드, 웹폰트 버전, 굵기, 문자 범위, 이용 조건, 제공되는 CDN CSS와 설치 경로 |
 
 연결한 뒤 “한글 고딕 서체 중에서 아리따 돋움 KR을 찾아 굵기와 WOFF2 변환 조건을 알려줘”처럼 요청한다. 도구는 읽기 전용이며 결과를 `structuredContent`와 JSON 텍스트로 함께 반환한다. [ChatGPT 검색·가져오기 도구 호환 형식](https://developers.openai.com/api/docs/mcp)
 
@@ -160,5 +157,3 @@ vp run deploy
 ```
 
 운영 Cloudflare 구성 규칙은 `fonts.xiyo.dev`의 경로가 정확히 `/mcp`일 때 Browser Integrity Check를 끈다. 이 규칙으로 HTTP 클라이언트가 브라우저 자동 판별을 거치지 않고 MCP에 연결할 수 있다. [Cloudflare 구성 규칙](https://developers.cloudflare.com/rules/configuration-rules/settings/#browser-integrity-check)
-
-첫 npm 패키지 묶음의 기존 URL에서는 Cloudflare 응답 헤더 규칙으로 저장 이름을 `bunny-holes-npm-packages.zip`으로 제공한다. [Cloudflare 응답 헤더 규칙](https://developers.cloudflare.com/rules/transform/response-header-modification/)
