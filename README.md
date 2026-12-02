@@ -1,6 +1,6 @@
 # Bunny Holes Fonts
 
-Svelte 5와 Vite+로 만든 Bunny Holes의 글꼴 카탈로그다. 한글·영문 이름과 배포처로 검색하고 주 문자와 스타일로 좁힐 수 있다. 아리따 4종과 Fontsource의 한국어 지원 글꼴을 모아 견본, 지원 문자, 굵기와 이용 조건을 제공한다. 상세 페이지에서 다운로드 주소와 제공되는 웹폰트 CSS를 확인할 수 있다.
+Svelte 5와 Vite+로 만든 Bunny Holes의 글꼴 카탈로그다. 한글·영문 이름과 제작자로 검색하고 주 문자와 스타일로 좁힐 수 있다. 각 글꼴의 제작자, 공식 다운로드, 견본, 지원 문자, 굵기와 이용 조건을 볼 수 있다. 상세 페이지에 제공되는 웹폰트 ZIP과 CDN CSS도 연결한다.
 
 - [아모레퍼시픽 공식 다운로드](https://www.apgroup.com/int/ko/about-us/visual-identity/arita-typeface/arita-typeface.html)
 
@@ -42,7 +42,9 @@ body {
 
 ## 다운로드
 
-**전체 웹폰트 ZIP**에는 CDN에서 쓰는 CSS와 WOFF2, 글꼴별 라이선스가 들어 있다. **전체 원본 패키지 ZIP**에는 버전이 고정된 배포 패키지와 라이선스가 들어 있다. 전체 ZIP은 버전별로 미리 생성해 R2에 저장한다. 아리따는 각 상세 페이지에서 아모레퍼시픽 공식 ZIP을 받을 수 있다.
+**원본 다운로드**는 제작자가 공개한 파일이나 공식 배포처로 연결한다. 제작자가 공개한 다운로드 링크를 확인하기 어려우면 Google Fonts 저장소의 글꼴 파일이나 폴더로 연결한다.
+
+**전체 웹폰트 ZIP**에는 CDN에서 쓰는 CSS와 WOFF2, 글꼴별 라이선스가 들어 있다. **전체 npm 패키지 ZIP**에는 Fontsource의 버전 고정 npm 패키지와 라이선스가 들어 있다. 전체 ZIP은 버전별로 미리 생성해 R2에 저장한다.
 
 목록에서 글꼴을 골라 선택 ZIP을 만들고 **ZIP 저장**을 누른다. 지원되는 브라우저는 받는 파일을 브라우저 전용 저장소에 스트리밍으로 기록한다. 저장 공간이 부족하거나 큰 ZIP을 만들 수 없는 환경에서는 선택한 파일의 개별 링크를 표시한다. [글꼴 목록](https://fonts.xiyo.dev/)
 
@@ -68,11 +70,11 @@ claude mcp add --transport http fonts-xiyo https://fonts.xiyo.dev/mcp
 
 ### 제공 도구
 
-| 도구               | 인자 예시               | 결과                                                                                          |
-| ------------------ | ----------------------- | --------------------------------------------------------------------------------------------- |
-| `search`           | `{"query":"한글 고딕"}` | 검색 결과의 글꼴 ID, 이름, 인용용 상세 URL. 빈 문자열로 최대 50개 조회                        |
-| `fetch`            | `{"id":"gowun-dodum"}`  | 버전, 굵기, 문자 범위, 이용 조건과 근거, 다운로드, 제공되는 CDN CSS와 자체 호스팅용 설치 경로 |
-| `download_bundles` | `{}`                    | 전체 ZIP의 버전, URL, 크기, SHA-256, 포함된 글꼴 수                                           |
+| 도구               | 인자 예시               | 결과                                                                                         |
+| ------------------ | ----------------------- | -------------------------------------------------------------------------------------------- |
+| `search`           | `{"query":"한글 고딕"}` | 검색 결과의 글꼴 ID, 이름, 인용용 상세 URL. 빈 문자열로 최대 50개 조회                       |
+| `fetch`            | `{"id":"gowun-dodum"}`  | 제작자, 공식 다운로드, 웹폰트 버전, 굵기, 문자 범위, 이용 조건, 제공되는 CDN CSS와 설치 경로 |
+| `download_bundles` | `{}`                    | 웹폰트와 npm 패키지 전체 ZIP의 버전, URL, 크기, SHA-256, 포함된 글꼴 수                      |
 
 연결한 뒤 “한글 고딕 서체 중에서 아리따 돋움 KR을 찾아 굵기와 WOFF2 변환 조건을 알려줘”처럼 요청한다. 도구는 읽기 전용이며 결과를 `structuredContent`와 JSON 텍스트로 함께 반환한다. [ChatGPT 검색·가져오기 도구 호환 형식](https://developers.openai.com/api/docs/mcp)
 
@@ -115,7 +117,7 @@ vp run dev:mcp
 
 `src/fonts/`의 컬렉션 파일에 이름, 제작사, 주 문자, 스타일, 공식 배포 주소와 파일 형식, 지원 범위, 이용 조건을 기록한다. `src/catalog.ts`에 등록하면 웹과 MCP의 검색 결과에 함께 반영된다. 견본과 목록 이미지는 `src/font-images.ts`에서 글꼴 ID에 연결한다. 공개한 상세 주소와 MCP 결과 ID가 유지되도록 기존 글꼴의 `id`는 그대로 둔다.
 
-Fontsource 한국어 목록의 스냅샷과 견본은 아래 명령으로 갱신한다. TypeScript로 작성한 도구가 패키지 무결성, OFL 1.1 전문, CSS에 연결된 WOFF2의 문자 매핑을 확인하고 글꼴 버전이 바뀌면 견본을 다시 만든다. [Fontsource 글꼴 API](https://fontsource.org/docs/api/fonts)
+Fontsource 한국어 웹폰트 목록의 스냅샷과 견본은 아래 명령으로 갱신한다. TypeScript 도구가 패키지 무결성, OFL 1.1 전문, CSS에 연결된 WOFF2 문자 매핑을 확인한다. 검증한 제작자와 공식 다운로드 주소는 `src/fonts/official-sources.ts`에 기록한다. [Fontsource 글꼴 API](https://fontsource.org/docs/api/fonts)
 
 ```sh
 vp run fonts:sync
@@ -158,3 +160,5 @@ vp run deploy
 ```
 
 운영 Cloudflare 구성 규칙은 `fonts.xiyo.dev`의 경로가 정확히 `/mcp`일 때 Browser Integrity Check를 끈다. 이 규칙으로 HTTP 클라이언트가 브라우저 자동 판별을 거치지 않고 MCP에 연결할 수 있다. [Cloudflare 구성 규칙](https://developers.cloudflare.com/rules/configuration-rules/settings/#browser-integrity-check)
+
+첫 npm 패키지 묶음의 기존 URL에서는 Cloudflare 응답 헤더 규칙으로 저장 이름을 `bunny-holes-npm-packages.zip`으로 제공한다. [Cloudflare 응답 헤더 규칙](https://developers.cloudflare.com/rules/transform/response-header-modification/)

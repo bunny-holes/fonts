@@ -1,10 +1,14 @@
-import type { FontFamily, UsageTerms } from "./types";
+import type { FontFamily, OfficialDownload, UsageTerms } from "./types";
 
 const officialSource =
   "https://www.apgroup.com/int/ko/about-us/visual-identity/arita-typeface/arita-typeface.html";
 const downloads = "https://www.apgroup.com/int/ko/resource/attach/dam/about-us/visual-identity/";
 
-const distribution = { publisher: "아모레퍼시픽", source: officialSource, formats: ["ttf"] };
+const distribution = { publisher: "아모레퍼시픽", source: officialSource };
+
+function original(filename: string): OfficialDownload {
+  return { url: downloads + filename, kind: "file", formats: ["ttf"] };
+}
 
 const identityRestriction = {
   status: "prohibited",
@@ -104,7 +108,7 @@ export const arita: readonly FontFamily[] = [
     aliases: ["Amorepacific", "돋움체", "한국어", "산세리프"],
     version: "4.00",
     build: "240904",
-    archive: downloads + "Arita_Dotum_KR.zip",
+    download: original("Arita_Dotum_KR.zip"),
     usageTerms: publishedUsageTerms("아리따 돋움", koreanUsage),
     weights: fiveWeights,
     codepoints: 12_277,
@@ -120,7 +124,7 @@ export const arita: readonly FontFamily[] = [
     aliases: ["Amorepacific", "부리체", "한국어", "세리프"],
     version: "1.000",
     build: "240904",
-    archive: downloads + "Arita_Buri_KR.zip",
+    download: original("Arita_Buri_KR.zip"),
     usageTerms: publishedUsageTerms("아리따 부리", koreanUsage),
     weights: [{ label: "HairLine", value: 250 }, ...fiveWeights.slice(1)],
     codepoints: 12_312,
@@ -135,7 +139,7 @@ export const arita: readonly FontFamily[] = [
     style: "고딕",
     aliases: ["Amorepacific", "영문", "라틴", "산세리프"],
     version: "1.000",
-    archive: downloads + "Arita_Sans_LTN.zip",
+    download: original("Arita_Sans_LTN.zip"),
     usageTerms: publishedUsageTerms("아리따 산스", {
       summary: verifiedUsageSummary,
       rules: [...useRestrictions, ...fileRestrictions],
@@ -158,7 +162,7 @@ export const arita: readonly FontFamily[] = [
     style: "고딕",
     aliases: ["Amorepacific", "흑체", "간체자", "산세리프"],
     version: "1.01",
-    archive: downloads + "Arita_Sans_SC.zip",
+    download: original("Arita_Sans_SC.zip"),
     usageTerms: publishedUsageTerms("아리따 흑체", {
       summary: heitiUsageSummary,
       rules: [identityRestriction, ...useRestrictions],

@@ -1,5 +1,6 @@
 import data from "./fontsource-korean.json";
 import { publishedFont } from "./downloads";
+import { officialSources } from "./official-sources";
 import type { FontFamily, UsageTerms } from "./types";
 
 const styles: Record<string, string> = {
@@ -68,21 +69,21 @@ const oflRules: UsageTerms["rules"] = [
 export const fontsourceKorean: readonly FontFamily[] = data.map((entry) => {
   const pinned = `${entry.package}@${entry.version}`;
   const hosted = publishedFont(entry.id, entry.version);
+  const origin = officialSources[entry.id];
   const cdn = hosted?.cssBaseUrl ?? `https://cdn.jsdelivr.net/npm/${pinned}/`;
   return {
     id: entry.id,
     name: entry.family,
     family: entry.family,
-    publisher: "Fontsource",
-    source: `https://fontsource.org/fonts/${entry.id}`,
+    publisher: origin?.publisher ?? "제작자 미확인",
+    source: origin?.source,
+    download: origin?.download,
     script: "한글",
     style:
       entry.id === "nanum-gothic-coding" ? "고정폭" : (styles[entry.category] ?? entry.category),
-    aliases: aliases[entry.id],
+    aliases: [...(aliases[entry.id] ?? []), "Fontsource"],
     version: entry.version,
-    archive: hosted?.original.url ?? entry.archive,
-    ...(hosted ? { downloads: { original: hosted.original, webfonts: hosted.webfonts } } : {}),
-    formats: entry.formats,
+    ...(hosted ? { downloads: { npm: hosted.original, webfonts: hosted.webfonts } } : {}),
     weights: entry.weights.map((value) => ({ value, label: weightLabels[value] })),
     codepoints: entry.codepoints,
     coverage: entry.coverage,

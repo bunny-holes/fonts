@@ -36,8 +36,9 @@
 <section class="hero" aria-labelledby="font-name">
   <div class="intro">
     <p class="origin">
-      {font.publisher} · {font.webfont ? "패키지" : "원본"}
-      {font.version}{font.build ? " · 빌드 " + font.build : ""}
+      {font.publisher} · {font.webfont ? "웹폰트 " : ""}{font.version}{font.build
+        ? " · 빌드 " + font.build
+        : ""}
     </p>
     <h1 id="font-name">{font.name}</h1>
     <p class="font-info">
@@ -46,20 +47,23 @@
     </p>
 
     <div class="download-actions">
+      {#if font.download}
+        <a class="download-link primary-download" href={font.download.url}>
+          {#if font.download.kind === "file"}
+            <Download size={18} aria-hidden="true" />
+            원본 다운로드
+            <span class="download-size">{font.download.formats.join(" · ").toUpperCase()}</span>
+          {:else}
+            <ArrowUpRight size={18} aria-hidden="true" />
+            공식 다운로드
+          {/if}
+        </a>
+      {/if}
       {#if font.downloads}
-        <a class="download-link primary-download" href={font.downloads.webfonts.url}>
+        <a class="download-link" href={font.downloads.webfonts.url}>
           <Download size={18} aria-hidden="true" />
           웹폰트 ZIP
           <span class="download-size">{downloadSize(font.downloads.webfonts.bytes)}</span>
-        </a>
-        <a class="download-link" href={font.downloads.original.url}>
-          원본 패키지
-          <span class="download-size">{downloadSize(font.downloads.original.bytes)}</span>
-        </a>
-      {:else}
-        <a class="download-link primary-download" href={font.archive}>
-          <Download size={18} aria-hidden="true" />
-          {font.webfont ? "웹폰트 패키지" : "공식 TTF 다운로드"}
         </a>
       {/if}
       {#if font.webfont}

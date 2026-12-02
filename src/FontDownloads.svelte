@@ -2,12 +2,7 @@
   import Archive from "@lucide/svelte/icons/archive";
   import Download from "@lucide/svelte/icons/download";
   import { onDestroy } from "svelte";
-  import {
-    downloadSize,
-    publication,
-    publishedFontCount,
-    type DownloadKind,
-  } from "./fonts/downloads";
+  import { downloadSize, bundles, publishedFontCount, type DownloadKind } from "./fonts/downloads";
   import type { FontFamily } from "./fonts/types";
   import { buildSelectionZip, type SelectedDownload } from "./selection-zip";
 
@@ -27,7 +22,7 @@
 
   const choices = [
     { kind: "webfonts", title: "웹폰트" },
-    { kind: "original", title: "원본 패키지" },
+    { kind: "npm", title: "npm 패키지" },
   ] as const;
 
   let active = $state<AbortController>();
@@ -78,7 +73,7 @@
         await remove?.();
         return;
       }
-      const name = `bunny-holes-${kind === "original" ? "originals" : kind}-${downloads.length}.zip`;
+      const name = `bunny-holes-${kind === "npm" ? "npm-packages" : kind}-${downloads.length}.zip`;
       prepared = {
         url: URL.createObjectURL(blob),
         name,
@@ -112,7 +107,7 @@
     <p class="bulk-count"><Archive size={18} aria-hidden="true" /> 묶음 {publishedFontCount}종</p>
     <div class="bulk-actions">
       {#each choices as { kind, title } (kind)}
-        {@const builds = publication.bundles[kind]}
+        {@const builds = bundles[kind]}
         {#each builds as file, index (file.url)}
           <a class="download-link" href={file.url}>
             <Download size={16} aria-hidden="true" />
@@ -133,13 +128,12 @@
       <div class="bulk-actions">
         {#each choices as { kind, title } (kind)}
           {@const files = selection(kind)}
-          {@const all =
-            files.length === publishedFontCount && publication.bundles[kind].length === 1}
+          {@const all = files.length === publishedFontCount && bundles[kind].length === 1}
           {@const bytes = files.reduce((total, { asset }) => total + asset.bytes, 0)}
           {#if all}
-            <a class="download-link" href={publication.bundles[kind][0].url}>
+            <a class="download-link" href={bundles[kind][0].url}>
               선택 {title} ZIP
-              <span class="download-size">{downloadSize(publication.bundles[kind][0].bytes)}</span>
+              <span class="download-size">{downloadSize(bundles[kind][0].bytes)}</span>
             </a>
           {:else}
             <button

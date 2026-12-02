@@ -1,4 +1,5 @@
 <script lang="ts">
+  import ArrowUpRight from "@lucide/svelte/icons/arrow-up-right";
   import Download from "@lucide/svelte/icons/download";
   import { untrack } from "svelte";
   import { SvelteSet } from "svelte/reactivity";
@@ -138,14 +139,31 @@
                   />
                 </label>
               {/if}
-              <a
-                class="download-link"
-                href={font.downloads?.webfonts.url ?? font.archive}
-                aria-label={"다운로드 · " + font.name + (font.webfont ? " 웹폰트" : " 공식 TTF")}
-              >
-                <Download size={16} aria-hidden="true" />
-                다운로드
-              </a>
+              {#if font.download}
+                {@const page = font.download.kind === "page"}
+                <a
+                  class="download-link"
+                  href={font.download.url}
+                  aria-label={(page ? "배포처 · " : "원본 · ") + font.name}
+                >
+                  {#if page}
+                    <ArrowUpRight size={16} aria-hidden="true" />
+                    배포처
+                  {:else}
+                    <Download size={16} aria-hidden="true" />
+                    원본
+                  {/if}
+                </a>
+              {:else if font.downloads}
+                <a
+                  class="download-link"
+                  href={font.downloads.webfonts.url}
+                  aria-label={"웹폰트 ZIP · " + font.name}
+                >
+                  <Download size={16} aria-hidden="true" />
+                  웹폰트 ZIP
+                </a>
+              {/if}
             </footer>
           </article>
         </li>

@@ -3,7 +3,7 @@ import type { DownloadAsset, DownloadKind } from "./fonts/downloads";
 export interface SelectedDownload {
   id: string;
   version: string;
-  source: string;
+  source?: string;
   asset: DownloadAsset;
 }
 
@@ -89,7 +89,7 @@ export async function buildSelectionZip(
     for (const [index, { id, version, asset }] of files.entries()) {
       signal.throwIfAborted();
       const stream = await fetchAsset(asset, signal);
-      if (kind === "original") {
+      if (kind === "npm") {
         await archive.add(`${id}/${version}/${asset.name}`, stream, { level: 0, signal });
       } else if (scratch) {
         await stream.pipeTo(await scratch.createWritable(), { signal });

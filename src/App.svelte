@@ -47,8 +47,8 @@
   <div class="shell footer-content">
     <a class="wordmark" href="https://github.com/bunny-holes" lang="en">Bunny Holes</a>
     <div class="credit">
-      {#if font}
-        <a href={font.source}>{font.publisher} 공식 배포</a>
+      {#if font?.source}
+        <a href={font.source}>{font.download?.provider ?? "공식"} 배포처</a>
       {:else}
         <a href="https://github.com/bunny-holes/fonts">GitHub</a>
       {/if}

@@ -1,6 +1,6 @@
 import release from "./hosted-assets.json";
 
-export type DownloadKind = "webfonts" | "original";
+export type DownloadKind = "webfonts" | "npm";
 
 export interface DownloadAsset {
   url: string;
@@ -11,19 +11,25 @@ export interface DownloadAsset {
 
 export type FontDownloads = Record<DownloadKind, DownloadAsset>;
 
-interface PublishedFont extends FontDownloads {
+interface PublishedFont {
   version: string;
   cssBaseUrl: string;
+  webfonts: DownloadAsset;
+  original: DownloadAsset;
 }
 
 interface Publication {
   release: string;
   fonts: Record<string, PublishedFont | undefined>;
-  bundles: Record<DownloadKind, DownloadAsset[]>;
+  bundles: { webfonts: DownloadAsset[]; original: DownloadAsset[] };
 }
 
 export const publication: Publication = release;
 export const publishedFontCount = Object.keys(publication.fonts).length;
+export const bundles: Record<DownloadKind, DownloadAsset[]> = {
+  webfonts: publication.bundles.webfonts,
+  npm: publication.bundles.original,
+};
 
 export function publishedFont(id: string, version: string) {
   const font = publication.fonts[id];

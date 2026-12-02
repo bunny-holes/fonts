@@ -22,6 +22,13 @@ export interface WebFont {
   stylesheets: readonly { weight: string; url: string; importPath: string }[];
 }
 
+export interface OfficialDownload {
+  url: string;
+  kind: "file" | "page";
+  formats: readonly string[];
+  provider?: string;
+}
+
 export interface FontFamily {
   id: string;
   name: string;
@@ -32,10 +39,9 @@ export interface FontFamily {
   aliases?: readonly string[];
   version: string;
   build?: string;
-  archive: string;
+  download?: OfficialDownload;
   downloads?: FontDownloads;
-  formats: readonly string[];
-  source: string;
+  source?: string;
   usageTerms?: UsageTerms;
   webfont?: WebFont;
   weights: readonly { label: string; value: number }[];

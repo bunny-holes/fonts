@@ -160,7 +160,7 @@ async function createBundles(
   const downloads = [];
   for (const [index, fonts] of groups.entries()) {
     const part = groups.length > 1 ? "-" + String(index + 1).padStart(2, "0") : "";
-    const label = variant === "original" ? "originals" : "webfonts";
+    const label = variant === "original" ? "npm-packages" : "webfonts";
     const path = join(root, "bundles", release, `bunny-holes-${label}${part}.zip`);
     const manifest = {
       release,

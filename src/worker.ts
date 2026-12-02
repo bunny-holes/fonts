@@ -7,7 +7,7 @@ import {
 } from "@modelcontextprotocol/server";
 import * as z from "zod";
 import { catalog, catalogHref, searchFonts } from "./catalog";
-import { publication, publishedFontCount } from "./fonts/downloads";
+import { bundles, publication, publishedFontCount } from "./fonts/downloads";
 import type { FontFamily } from "./fonts/types";
 
 const site = new URL("https://fonts.xiyo.dev/");
@@ -43,7 +43,7 @@ function describeFont(font: FontFamily) {
   return [
     `# ${font.name}`,
     `${font.family} · ${font.publisher} · ${font.script} · ${font.style}`,
-    `${font.webfont ? "패키지" : "원본"} ${font.version}${font.build ? " · 빌드 " + font.build : ""}`,
+    `${font.webfont ? "웹폰트 패키지" : "원본"} ${font.version}${font.build ? " · 빌드 " + font.build : ""}`,
     `굵기 ${font.weights.map(({ label, value }) => `${label} ${value}`).join(" · ")}`,
     `${font.webfont ? "공통" : "굵기당"} 코드포인트 ${font.codepoints.toLocaleString("ko-KR")}개`,
     "",
@@ -59,9 +59,15 @@ function describeFont(font: FontFamily) {
         ]
       : ["공개 이용 조건 미확인"]),
     "",
-    `[다운로드 (${font.formats.map((format) => format.toUpperCase()).join(", ")})](${font.archive})`,
+    ...(font.download
+      ? [
+          font.download.kind === "file"
+            ? `[원본 다운로드 (${font.download.formats.join(", ").toUpperCase()})](${font.download.url})`
+            : `[공식 다운로드](${font.download.url})`,
+        ]
+      : []),
     ...(font.downloads ? [`[웹폰트 ZIP](${font.downloads.webfonts.url})`] : []),
-    `[${font.publisher} 배포 안내](${font.source})`,
+    ...(font.source ? [`[${font.download?.provider ?? "공식"} 배포처](${font.source})`] : []),
     ...(font.webfont
       ? [
           "",
@@ -138,6 +144,7 @@ function createFontServer() {
           script: font.script,
           style: font.style,
           version: font.version,
+          versionKind: font.webfont ? "webfontPackage" : "original",
           ...(font.build ? { build: font.build } : {}),
           weights: font.weights,
           ...(font.webfont
@@ -146,7 +153,7 @@ function createFontServer() {
           coverage: font.coverage,
           usageTerms: font.usageTerms ?? null,
           sourceUrl: font.source,
-          download: { url: font.archive, formats: font.formats },
+          download: font.download,
           ...(font.downloads ? { downloads: font.downloads } : {}),
         },
       });
@@ -158,13 +165,13 @@ function createFontServer() {
     {
       title: "전체 글꼴 묶음 다운로드",
       description:
-        "Get the current release's versioned ZIP URLs, byte sizes, and SHA-256 hashes for hosted webfonts and original packages. The webfont archives include CSS, WOFF2 subsets, and licenses.",
+        "Get versioned ZIP URLs, byte sizes, and SHA-256 hashes for hosted CSS and WOFF2 assets or Fontsource npm packages. Use fetch for individual official downloads.",
       inputSchema: z.object({}),
       outputSchema: z.object({
         release: z.string(),
         fontCount: z.number().int(),
         webfonts: z.array(downloadAssetSchema),
-        originals: z.array(downloadAssetSchema),
+        npmPackages: z.array(downloadAssetSchema),
       }),
       annotations: readOnly,
     },
@@ -172,8 +179,8 @@ function createFontServer() {
       jsonResult({
         release: publication.release,
         fontCount: publishedFontCount,
-        webfonts: publication.bundles.webfonts,
-        originals: publication.bundles.original,
+        webfonts: bundles.webfonts,
+        npmPackages: bundles.npm,
       }),
   );
 
